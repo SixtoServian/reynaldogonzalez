@@ -175,7 +175,7 @@ Si un punto no aplica, escribir "No aplica" o "A definir".
 - ¿Quién tiene acceso? ________________________________________________
 - PHP en producción: _________________________________________________
 - PHP local: __________________________________________________________
-- ¿CI con SQLite y MariaDB? Sí / No: __________________________________
+- ¿CI con SQLite y PostgreSQL? Sí / No: ________________________________
 - ¿Deploy automático o manual? ________________________________________
 - ¿Backups: frecuencia y retención? ___________________________________
 - ¿Se requiere entorno de staging? Sí / No: ___________________________

@@ -517,7 +517,7 @@ Mantener la cadena:
 ### 8.1 Stack de referencia
 
 - **Backend:** Laravel 13 (o versión vigente acordada en ADR), PHP 8.5 en producción, `composer.json` con `^8.3` o superior según el proyecto.
-- **Base de datos:** MySQL 8.4 o MariaDB; SQLite para desarrollo/pruebas rápidas; CI con SQLite y MySQL/MariaDB.
+- **Base de datos:** PostgreSQL 16+ (estándar de la empresa); SQLite para desarrollo/pruebas rápidas; CI con SQLite y PostgreSQL. MySQL/MariaDB solo si el cliente lo exige y se documenta en un ADR.
 - **Frontend:** Blade + Tailwind CSS 4 + Vite; JS mínimo necesario.
 - **Servidor:** Nginx, PHP-FPM, HTTPS.
 - **Tests:** Pest como estándar de la empresa. El proyecto actual está con PHPUnit 12; si se migra, se hace con una HU y se documenta. No mezclar dos frameworks en el mismo proyecto sin decisión.
@@ -722,7 +722,7 @@ No usar `security by obscurity` como única defensa: una ruta `/logincampus` sin
 
 - **Estándar:** Pest (o PHPUnit si se documenta como excepción). Feature y unit tests; tests de autorización, validación, archivos, seguridad y reglas de negocio.
 - **Cobertura:** objetivo 85%; mínimo 80% para código nuevo; 90% en módulos críticos (auth, permisos, pagos, datos de menores).
-- **Bases:** SQLite para tests rápidos y MySQL/MariaDB en CI; no usar SQL específico de una base sin justificación.
+- **Bases:** SQLite para tests rápidos y PostgreSQL en CI; no usar SQL específico de una base sin justificación.
 - **Fixtures:** factories y seeders; datos anonimizados; nunca datos reales.
 - **Frontend:** pruebas manuales y, si el proyecto lo justifica, E2E (Dusk/Playwright) en flujos críticos. No es obligatorio E2E en todos los proyectos.
 - **Seguridad:** tests con payloads de SQLi/XSS/IDOR; pruebas de acceso por rol; validación de archivos; rate limit.
@@ -768,7 +768,7 @@ Cada PR y push a `develop` debe ejecutar:
 2. `composer install` (sin dev en producción, con dev en tests).
 3. Copiar `.env.example`, generar `APP_KEY`, configurar DB.
 4. `php artisan migrate` en DB de prueba.
-5. Tests (SQLite y MySQL/MariaDB).
+5. Tests (SQLite y PostgreSQL).
 6. `php artisan test` / Pest.
 7. Pint (`pint --test`).
 8. `composer audit`.
@@ -809,7 +809,7 @@ Cada PR y push a `develop` debe ejecutar:
 - El Proxmox casero se usa para staging/CI/CD/backup/laboratorio.
 - No comprar un dedicado por un solo cliente; mínimo 3 VMs para cubrir costos y tener margen, ideal 4–5.
 - No usar hosting compartido para proyectos que necesiten root, fail2ban/CrowdSec, backups propios, CI/CD o control total. Para sitios simples sin esos requisitos puede evaluarse, pero el estándar Laravel de la empresa va en VM/VPS/dedicado.
-- **Dimensionamiento mínimo para Laravel + MySQL/MariaDB + Nginx:** 2 vCPU, 2 GB RAM y 20 GB NVMe (4 GB de RAM si hay más tráfico, caché o MySQL). Un plan de 1 vCPU / 1 GB / 10 GB es de laboratorio, no de producción. Si el requisito es “1.000 usuarios concurrentes”, medir con prueba de carga y probablemente subir a 4 vCPU / 8 GB o más.
+- **Dimensionamiento mínimo para Laravel + PostgreSQL + Nginx:** 2 vCPU, 2 GB RAM y 20 GB NVMe (4 GB de RAM si hay más tráfico o caché). Un plan de 1 vCPU / 1 GB / 10 GB es de laboratorio, no de producción; una excepción debe quedar en ADR con mitigación y plan de upgrade. Si el requisito es “1.000 usuarios concurrentes”, medir con prueba de carga y probablemente subir a 4 vCPU / 8 GB o más.
 - No prometer servidor dedicado exclusivo si es una VM en infraestructura compartida.
 - Un solo IPv4 puede atender varios dominios web vía NPM. Para correo, usar un servidor central o proveedor externo; **no** un servidor de correo por VM con una sola IP.
 - Cloudflare: DNS, proxy web, WAF, rate limit; los registros MX no se proxean.

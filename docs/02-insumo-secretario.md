@@ -1,5 +1,7 @@
 # Insumo del secretario — pedidos nuevos (Fase 1, sin priorizar)
 
+> **Nota (2026-12-22):** las menciones a MariaDB son del prototipo histórico. La decisión vigente para producción es **PostgreSQL 16+**; ver `docs/06-adr-002-cloud-server-inicial.md`.
+
 Fecha: 2026-12-14. Fuente: mensaje que el secretario le pasó al presidente.
 Estado: **insumo crudo**. No es el backlog: hay que decidir qué entra en v1 y qué no.
 

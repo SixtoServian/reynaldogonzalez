@@ -14,6 +14,8 @@ no es una VM: no da root, no permite instalar `fail2ban` ni configurar el servid
 sistema, y los recursos de CPU/RAM son compartidos. Eso no cumple con el requisito de control
 total del sistema operativo.
 
+> **Nota (2026-12-22):** para el arranque del proyecto Campus/CIS se eligió un Cloud Server de DonWeb; ver [ADR-002](06-adr-002-cloud-server-inicial.md).
+
 ## Decisión
 
 - **Descartar el hosting compartido para la aplicación.**
@@ -27,7 +29,7 @@ total del sistema operativo.
 
 ### A favor
 
-- Root: se instala y configura lo que el proyecto necesite (PHP 8.5, MariaDB/MySQL, nginx,
+- Root: se instala y configura lo que el proyecto necesite (PHP 8.5, PostgreSQL, nginx,
   Redis, queue worker, fail2ban, UFW, Certbot, etc.).
 - Control de versiones de PHP, base de datos, PHP-FPM, límites de subida y caché.
 - Posibilidad de staging real, CI/CD por SSH, backups propios y restauración probada.
