@@ -809,6 +809,7 @@ Cada PR y push a `develop` debe ejecutar:
 - El Proxmox casero se usa para staging/CI/CD/backup/laboratorio.
 - No comprar un dedicado por un solo cliente; mínimo 3 VMs para cubrir costos y tener margen, ideal 4–5.
 - No usar hosting compartido para proyectos que necesiten root, fail2ban/CrowdSec, backups propios, CI/CD o control total. Para sitios simples sin esos requisitos puede evaluarse, pero el estándar Laravel de la empresa va en VM/VPS/dedicado.
+- **Dimensionamiento mínimo para Laravel + MySQL/MariaDB + Nginx:** 2 vCPU, 2 GB RAM y 20 GB NVMe (4 GB de RAM si hay más tráfico, caché o MySQL). Un plan de 1 vCPU / 1 GB / 10 GB es de laboratorio, no de producción. Si el requisito es “1.000 usuarios concurrentes”, medir con prueba de carga y probablemente subir a 4 vCPU / 8 GB o más.
 - No prometer servidor dedicado exclusivo si es una VM en infraestructura compartida.
 - Un solo IPv4 puede atender varios dominios web vía NPM. Para correo, usar un servidor central o proveedor externo; **no** un servidor de correo por VM con una sola IP.
 - Cloudflare: DNS, proxy web, WAF, rate limit; los registros MX no se proxean.
@@ -820,6 +821,7 @@ Cada PR y push a `develop` debe ejecutar:
 - Backup de base de datos y de archivos/imágenes/CV; no solo de la VM.
 - Frecuencia definida (por ejemplo diaria); retención (por ejemplo `keep-daily=7`, `keep-weekly=4`, `keep-monthly=2`).
 - No guardar el único backup en el mismo disco/host. Tener copia offsite y probar restauración periódicamente.
+- Un backup semanal del proveedor no reemplaza el backup diario/offsite ni la prueba de restore. Verificar frecuencia, retención y restauración.
 - Monitorear capacidad del disco de backup; el llenado silencioso es una falla.
 - Restaurar una VM/BD/archivo de prueba al menos cada 60 días; registrar fecha, resultado y responsable.
 - Backups cifrados si contienen datos personales.
@@ -834,6 +836,7 @@ Cada PR y push a `develop` debe ejecutar:
 - NPM puede manejar certificados de sitios web; no de servidores de correo.
 - No exponer datos de servidor en DNS/WHOIS más de lo necesario.
 - Registrar los cambios de DNS y quién los aprobó.
+- Los dominios gratis promocionales suelen limitar las extensiones (por ejemplo `.ONLINE`, `.SITE`, `.WEBSITE`, `.STORE`, `.UNO`) y excluir `.com.ar`/`.com`; verificar antes de comprar. Un dominio ya comprado se apunta con un registro A a la IP del servidor o se delega a los nameservers del proveedor.
 
 ### 13.4 Correo electrónico
 
