@@ -1,0 +1,123 @@
+# Campus de Vóley Reynaldo González — Club Independencia Star
+
+**Cliente:** Campus de Vóley Reynaldo González / Club Independencia Star  
+**Estado:** documentación / preimplementación. El código de producto todavía no empezó.  
+**Prototipo vigente:** v2.1  
+**Backlog vigente:** v0.2 (24 HUs)  
+**Tipo de repositorio:** interno de la empresa. El cliente accede al producto, no a este repositorio.  
+**Última actualización:** 2026-12-22
+
+---
+
+## 1. Qué es
+
+Sitio web del **Campus de Vóley Reynaldo González** y de su sección **Club Independencia Star (CIS)**. El campus es la marca principal; el CIS es el club de vóley dentro del campus, con equipos, agenda, actualidad, estadísticas y contacto.
+
+El proyecto incluye:
+
+- Sitio público del campus y página del Club Independencia Star.
+- Panel de administración con dos cuentas para el cliente.
+- Gestión de actividades, eventos, publicaciones, agenda, equipos, estadísticas, publicidad, contacto, CV y redes.
+- Protección contra inyección SQL, auditoría de acciones y backups.
+- Preparación para soportar **1.000 usuarios** (a definir: concurrentes o totales).
+
+No incluye (por ahora):
+
+- Inscripción online al club (es presencial).
+- Formulario de preinscripción a cursos sin aprobación expresa.
+- Pagos online, app móvil, multi-club.
+- Producción en un servidor dedicado; el staging/CI se hace en el Proxmox casero y la producción se define más adelante.
+
+## 2. Stack
+
+- Laravel 13.17 / PHP 8.5 en producción (local 8.4).
+- Blade + Tailwind CSS 4 + Vite.
+- Base de datos local con SQLite; producción MySQL/MariaDB (a definir).
+- Nginx + PHP-FPM.
+- Repositorio GitHub privado.
+- CI/CD previsto con GitHub Actions y staging en Proxmox casero.
+
+## 3. Documentación
+
+- [`docs/04-backlog-hus.md`](docs/04-backlog-hus.md) — HUs, criterios de aceptación y decisiones.
+- [`docs/05-ficha-datos-cliente.md`](docs/05-ficha-datos-cliente.md) — datos que debe completar el cliente.
+- [`docs/01-brief-cliente.md`](docs/01-brief-cliente.md) — brief.
+- [`docs/00-fase-0-entrevista.md`](docs/00-fase-0-entrevista.md) — descubrimiento.
+- [`docs/02-insumo-secretario.md`](docs/02-insumo-secretario.md) — pedidos iniciales.
+- [`docs/03-entrevista-presupuesto.md`](docs/03-entrevista-presupuesto.md) — entrevista y presupuesto.
+- [`docs/06-adr-001-infraestructura-vm.md`](docs/06-adr-001-infraestructura-vm.md) — ADR de infraestructura.
+- [`docs/07-auditoria-proxmox-casero.md`](docs/07-auditoria-proxmox-casero.md) — auditoría del servidor casero.
+- [`docs/prototipo/`](docs/prototipo/) — prototipos y registro de versiones.
+- [`docs/sop/README.md`](docs/sop/README.md) — SOP interno de la empresa (no compartir con el cliente).
+
+## 4. Cómo levantar el proyecto
+
+### Requisitos
+
+- PHP 8.4 o superior.
+- Composer.
+- Node.js y npm.
+- SQLite (por defecto) o MySQL/MariaDB.
+
+### Instalación
+
+```bash
+git clone git@github.com:SixtoServian/reynaldogonzalez.git
+cd reynaldogonzalez
+cp .env.example .env
+composer install
+npm install
+php artisan key:generate
+# Ajustar .env según la base de datos local
+php artisan migrate --seed
+npm run build
+```
+
+### Correr
+
+```bash
+php artisan serve
+npm run dev
+```
+
+### Tests y calidad
+
+```bash
+php artisan test
+./vendor/bin/pint --test
+composer audit
+```
+
+## 5. Estado del proyecto
+
+- Descubrimiento y brief: completos.
+- Prototipo: v2.1 aprobado por el cliente.
+- Backlog: v0.2, con HUs condicionales a cerrar.
+- MER, ADR y SOW: pendientes de cerrar antes de implementar.
+- Repositorio: inicializado.
+- CI/CD: a configurar.
+- Producción: diferida (VPS/dedicado a definir más adelante).
+
+## 6. Seguridad
+
+- No commitear `.env`, bases de datos locales, llaves, backups ni credenciales.
+- El cliente no recibe root; recibe dos cuentas de administrador del panel.
+- No hay formularios públicos sin aprobación, antispam y análisis de privacidad.
+- La seguridad se revisa en cada PR (SQL injection, XSS, CSRF, archivos, permisos, rate limit).
+- Las credenciales van por gestor de contraseñas; nunca por chat ni por este repositorio.
+
+## 7. Cómo contribuir
+
+1. Leer el SOP, el backlog y la HU.
+2. Crear rama `feat/HU-XXX-descripcion` o `fix/...`.
+3. Implementar con tests.
+4. Abrir PR usando la plantilla de la empresa.
+5. CI verde y revisión.
+6. Actualizar documentación y HU.
+7. Integrar con `develop`/`main` según corresponda.
+
+## 8. Contactos
+
+- Cliente: Campus de Vóley Reynaldo González.
+- Product Owner / técnico: SixtoServian.
+- Repositorio: `https://github.com/SixtoServian/reynaldogonzalez`.

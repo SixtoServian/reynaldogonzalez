@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de operadores · CIS Formosa — Prototipo v1.1</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a1628">
+<link rel="icon" href="assets/escudo.jpg">
+<style>
+  /* ============================================================
+     PROTOTIPO v1.0 — Panel de operadores (sin backend)
+     Demuestra cómo cargan contenido los 3 operadores del club
+     y cómo queda registrado quién hizo qué.
+     ============================================================ */
+  :root{
+    --ink:#0a1628; --ink-2:#12294a; --red:#d62839; --red-2:#a31824;
+    --gold:#f0b429; --paper:#f3efe8; --white:#fff; --muted:#5b6676;
+    --line:#e4ded4; --display:Georgia,"Iowan Old Style","Playfair Display","Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+  button{font:inherit}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+
+  .shell{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+
+  /* ---------- Sidebar ---------- */
+  .side{
+    background:#0a1628;color:#c6d3e3;padding:18px 14px 16px;
+    display:flex;flex-direction:column;gap:4px;
+    position:sticky;top:0;height:100vh;overflow:auto;
+  }
+  .side .logo{display:flex;align-items:center;gap:11px;padding:4px 8px 16px;margin-bottom:8px;border-bottom:1px solid rgba(255,255,255,.09)}
+  .side .logo img{width:38px;height:44px;object-fit:contain;border-radius:7px;background:#fff;padding:2px}
+  .side .logo strong{display:block;font-family:var(--display);font-size:16px;color:#fff;line-height:1.1}
+  .side .logo span{display:block;margin-top:3px;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:#7f95b0}
+  .side .lbl{padding:12px 10px 6px;font-size:9px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#6e829c}
+  .nav-item{
+    display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+    border:0;background:transparent;color:#c6d3e3;cursor:pointer;
+    padding:10px 11px;border-radius:10px;font-size:13px;font-weight:600;
+    transition:background .15s,color .15s;
+  }
+  .nav-item:hover{background:rgba(255,255,255,.07);color:#fff}
+  .nav-item.is-active{background:var(--red);color:#fff}
+  .nav-item svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;flex:0 0 auto}
+  .nav-item .count{margin-left:auto;font-size:10px;font-weight:800;opacity:.75}
+  .side .foot{margin-top:auto;padding:14px 8px 0;border-top:1px solid rgba(255,255,255,.09);font-size:10.5px;line-height:1.55;color:#7f95b0}
+  .side .foot a{color:#fff;font-weight:700;text-decoration:none}
+  .side .foot a:hover{text-decoration:underline}
+
+  /* ---------- Main ---------- */
+  .main{padding:22px 28px 70px;min-width:0}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+  .top h1{margin:0;font-family:var(--display);font-size:26px;letter-spacing:-.01em}
+  .top p{margin:4px 0 0;font-size:12px;color:var(--muted)}
+  .user{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px}
+  .avatar{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:800}
+  .user strong{display:block;font-size:12px;line-height:1.1}
+  .user span{display:block;font-size:10px;color:var(--muted);margin-top:2px}
+
+  .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .stat strong{display:block;font-family:var(--display);font-size:30px;line-height:1}
+  .stat span{display:block;margin-top:7px;font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .stat em{display:block;margin-top:10px;font-style:normal;font-size:10.5px;color:var(--muted)}
+
+  .panel{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:20px}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 18px;border-bottom:1px solid var(--line)}
+  .panel-head h2{margin:0;font-family:var(--display);font-size:20px}
+  .panel-head p{margin:3px 0 0;font-size:11px;color:var(--muted)}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    padding:10px 16px;border-radius:999px;border:1.5px solid transparent;
+    font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .btn-red{background:var(--red);color:#fff}
+  .btn-red:hover{background:var(--red-2)}
+  .btn-outline{border-color:var(--line);color:var(--ink);background:#fff}
+  .btn-outline:hover{border-color:var(--ink)}
+
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{text-align:left;padding:12px 18px;background:#faf8f4;border-bottom:1px solid var(--line);
+     font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  td{padding:13px 18px;border-bottom:1px solid #f0ece4;vertical-align:middle}
+  tr:last-child td{border-bottom:0}
+  td.title{font-weight:700}
+  td.muted{color:var(--muted)}
+  .pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+  .pill.ok{background:rgba(31,138,112,.13);color:#166b57}
+  .pill.draft{background:rgba(10,22,40,.08);color:#5b6676}
+  .pill.warn{background:rgba(240,180,41,.2);color:#8a5c00}
+  .row-actions{display:flex;gap:6px}
+  .icon-btn{border:1px solid var(--line);background:#fff;border-radius:8px;width:30px;height:30px;cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+  .icon-btn:hover{border-color:var(--ink)}
+  .icon-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8}
+
+  .two-col{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px;align-items:start}
+  .audit{list-style:none;margin:0;padding:0}
+  .audit li{display:flex;gap:12px;padding:14px 18px;border-bottom:1px solid #f0ece4}
+  .audit li:last-child{border:0}
+  .audit .dot{width:34px;height:34px;border-radius:50%;background:var(--paper);color:var(--ink-2);display:grid;place-items:center;font-size:10px;font-weight:800;flex:0 0 auto}
+  .audit p{margin:0;font-size:12px;line-height:1.5}
+  .audit span{display:block;margin-top:3px;font-size:10.5px;color:var(--muted)}
+
+  /* ---------- Drawer (alta de contenido) ---------- */
+  .drawer-back{position:fixed;inset:0;z-index:90;background:rgba(6,14,26,.55);display:none;justify-content:flex-end}
+  .drawer-back.is-open{display:flex}
+  .drawer{width:min(520px,100%);height:100%;background:#fff;padding:24px 24px 32px;overflow:auto;box-shadow:-30px 0 80px -30px rgba(0,0,0,.5)}
+  .drawer-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px}
+  .drawer-head h2{margin:0;font-family:var(--display);font-size:22px}
+  .drawer-head p{margin:4px 0 0;font-size:11px;color:var(--muted)}
+  .close-x{border:1px solid var(--line);background:#fff;border-radius:10px;width:34px;height:34px;cursor:pointer;font-size:16px;line-height:1}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+  .field label{font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .field input,.field select,.field textarea{
+    width:100%;font:inherit;font-size:13px;color:var(--ink);background:#fff;
+    border:1px solid var(--line);border-radius:10px;padding:11px 12px;
+  }
+  .field textarea{min-height:96px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--red);box-shadow:0 0 0 3px rgba(214,40,57,.12)}
+  .drop{
+    border:1.5px dashed #cdc5b7;border-radius:12px;padding:22px;text-align:center;
+    font-size:11.5px;color:var(--muted);background:#faf8f4;cursor:pointer;
+  }
+  .drop strong{display:block;color:var(--ink);font-size:12.5px;margin-bottom:4px}
+  .drawer-foot{display:flex;align-items:center;gap:10px;justify-content:flex-end;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+  .drawer-foot .who{margin-right:auto;font-size:10.5px;color:var(--muted)}
+
+  .toast{
+    position:fixed;right:22px;bottom:22px;z-index:120;background:var(--ink);color:#fff;
+    border-radius:12px;padding:12px 16px;font-size:12px;font-weight:600;
+    box-shadow:0 24px 60px -24px rgba(0,0,0,.7);opacity:0;transform:translateY(8px);
+    pointer-events:none;transition:opacity .25s, transform .25s;
+  }
+  .toast.is-on{opacity:1;transform:none}
+  .toast strong{color:var(--gold)}
+
+  .proto{position:fixed;right:12px;bottom:12px;z-index:100;margin:0;padding:6px 11px;border-radius:999px;background:rgba(10,22,40,.85);color:#ffe0a3;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(255,255,255,.18)}
+
+  @media (max-width:980px){
+    .shell{grid-template-columns:1fr}
+    .side{position:static;height:auto;flex-direction:row;align-items:center;gap:6px;overflow-x:auto;padding:12px}
+    .side .logo{border:0;margin:0;padding:0 8px 0 0}
+    .side .logo span,.side .lbl,.side .foot,.nav-item .count{display:none}
+    .nav-item{width:auto;white-space:nowrap;padding:9px 12px}
+    .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .two-col{grid-template-columns:1fr}
+    .main{padding:18px 16px 80px}
+  }
+  @media (max-width:560px){
+    .cards{grid-template-columns:1fr}
+    .top h1{font-size:22px}
+  }
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="side">
+    <div class="logo">
+      <img src="assets/escudo.jpg" alt="Escudo de CIS Formosa">
+      <div>
+        <strong>CIS Formosa</strong>
+        <span>Panel · operadores</span>
+      </div>
+    </div>
+
+    <p class="lbl">Contenido</p>
+    <button class="nav-item is-active" data-tab="resumen">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Resumen
+    </button>
+    <button class="nav-item" data-tab="publicaciones">
+      <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h8M8 17h5"/></svg>
+      Publicaciones <span class="count" id="count-publicaciones"></span>
+    </button>
+    <button class="nav-item" data-tab="avisos">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+      Avisos <span class="count" id="count-avisos"></span>
+    </button>
+    <button class="nav-item" data-tab="publicidades">
+      <svg viewBox="0 0 24 24"><path d="M3 10v4h4l6 4V6L7 10H3Z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>
+      Publicidades <span class="count" id="count-publicidades"></span>
+    </button>
+    <button class="nav-item" data-tab="equipos">
+      <svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 19c0-3 2.5-5 6-5s6 2 6 5M15 19c0-2 1.6-3.5 4-3.5"/></svg>
+      Equipos <span class="count" id="count-equipos"></span>
+    </button>
+    <button class="nav-item" data-tab="inscriptos">
+      <svg viewBox="0 0 24 24"><path d="M8 7h13M8 12h13M8 17h13M3 7h.01M3 12h.01M3 17h.01"/></svg>
+      Inscriptos <span class="count" id="count-inscriptos"></span>
+    </button>
+
+    <div class="foot">
+      <p style="margin:0 0 8px">Sesión: <strong>Operador 2</strong> · turno tarde</p>
+      <p style="margin:0 0 10px">El <strong>Técnico</strong> no carga contenido: administra usuarios, backups y servidor.</p>
+      <a href="index.html">← Volver al sitio público</a>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+    <div class="top">
+      <div>
+        <h1 id="pageTitle">Resumen</h1>
+        <p id="pageSub">Lo que pasó en el club y lo que hay que cargar.</p>
+      </div>
+      <div class="user">
+        <div class="avatar">O2</div>
+        <div>
+          <strong>Operador 2</strong>
+          <span>Turno tarde · <a href="index.html" style="color:var(--red);font-weight:700">Salir</a></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Tab: Resumen ===== -->
+    <section data-panel="resumen">
+      <div class="cards">
+        <div class="stat"><strong>24</strong><span>Publicaciones</span><em>5 este mes</em></div>
+        <div class="stat"><strong>3</strong><span>Avisos activos</span><em>1 con formulario</em></div>
+        <div class="stat"><strong>3</strong><span>Sponsors activos</span><em>1 por vencer</em></div>
+        <div class="stat"><strong>18</strong><span>Inscriptos del mes</span><em>4 nuevos hoy</em></div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Actividad reciente</h2>
+              <p>Quién hizo qué, en orden. Registro de auditoría.</p>
+            </div>
+          </div>
+          <ul class="audit" id="auditList"></ul>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Atajos</h2>
+              <p>Lo más usado en cada turno.</p>
+            </div>
+          </div>
+          <div style="padding:16px 18px;display:grid;gap:10px">
+            <button class="btn btn-red" data-new="publicaciones" style="justify-content:center">Nueva publicación</button>
+            <button class="btn btn-outline" data-new="avisos" style="justify-content:center">Nuevo aviso</button>
+            <button class="btn btn-outline" data-new="publicidades" style="justify-content:center">Nueva publicidad</button>
+            <button class="btn btn-outline" data-new="equipos" style="justify-content:center">Nuevo equipo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Tabs con tabla (se generan por JS) ===== -->
+    <section data-panel="publicaciones" hidden>
+      <div class="panel">
+        <div class="panel-head">
+          <div><h2>Publicaciones</h2><p>Partidos, eventos, videos y formativas.</p></div>
+          <button class="btn btn-red" data-new="publicaciones">+ Nueva publicación</button>
+        </div>
+        <div class="table-wrap"><table id="tabla-publicaciones"></table></div>
+      </div>
+    </section>
+
+    <section data-panel="avisos" hidden>
+      <div class="panel">
+        <div class="panel-head">
+          <div><h2>Avisos</h2><p>Próximos partidos y eventos. Algunos con formulario de inscripción.</p></div>
+          <button class="btn btn-red" data-new="avisos">+ Nuevo aviso</button>
+        </div>
+        <div class="table-wrap"><table id="tabla-avisos"></table></div>
+      </div>
+    </section>
+
+    <section data-panel="publicidades" hidden>
+      <div class="panel">
+        <div class="panel-head">
+          <div><h2>Publicidades</h2><p>Banners de sponsors: imagen, link y vigencia.</p></div>
+          <button class="btn btn-red" data-new="publicidades">+ Nueva publicidad</button>
+        </div>
+        <div class="table-wrap"><table id="tabla-publicidades"></table></div>
+      </div>
+    </section>
+
+    <section data-panel="equipos" hidden>
+      <div class="panel">
+        <div class="panel-head">
+          <div><h2>Equipos</h2><p>Nombre, categoría y foto de cada equipo.</p></div>
+          <button class="btn btn-red" data-new="equipos">+ Nuevo equipo</button>
+        </div>
+        <div class="table-wrap"><table id="tabla-equipos"></table></div>
+      </div>
+    </section>
+
+    <section data-panel="inscriptos" hidden>
+      <div class="panel">
+        <div class="panel-head">
+          <div><h2>Inscriptos</h2><p>Personas anotadas en eventos. Se exportan a CSV.</p></div>
+          <button class="btn btn-outline" id="exportCsv">Exportar CSV</button>
+        </div>
+        <div class="table-wrap"><table id="tabla-inscriptos"></table></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ============ DRAWER ============ -->
+<div class="drawer-back" id="drawerBack">
+  <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-head">
+      <div>
+        <h2 id="drawerTitle">Nueva publicación</h2>
+        <p>Se guarda con tu usuario: queda registrado quién la creó.</p>
+      </div>
+      <button class="close-x" id="drawerClose" aria-label="Cerrar">✕</button>
+    </div>
+
+    <form id="drawerForm">
+      <div id="drawerFields"></div>
+
+      <div class="field">
+        <label for="dEstado">Estado</label>
+        <select id="dEstado">
+          <option value="Borrador">Borrador</option>
+          <option value="Publicado" selected>Publicado</option>
+        </select>
+      </div>
+
+      <div class="drawer-foot">
+        <span class="who">Se va a guardar como <strong>Operador 2</strong></span>
+        <button type="button" class="btn btn-outline" id="drawerCancel">Cancelar</button>
+        <button type="submit" class="btn btn-red">Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<p class="proto">Prototipo v1.1 · datos de ejemplo</p>
+
+<script>
+/* ============================================================
+   Datos de ejemplo del panel. Sin backend.
+   ============================================================ */
+document.documentElement.classList.add('js');
+
+const DATOS = {
+  publicaciones: {
+    titulo: 'Publicaciones', sub: 'Partidos, eventos, videos y formativas.',
+    cols: ['Título', 'Tipo', 'Autor', 'Estado', 'Fecha'],
+    btn: 'Nueva publicación',
+    filas: [
+      ['Independencia 3 – 1 Rivadavia', 'Partido', 'Operador 2', 'Publicado', '12/12 · 22:10'],
+      ['El tie-break de la final, completo', 'Video', 'Operador 1', 'Publicado', '10/12 · 18:05'],
+      ['Cena aniversario: 38 años del club', 'Evento', 'Operador 3', 'Borrador', '09/12 · 10:12'],
+      ['Sub-16 debutó con victoria en el regional', 'Formativas', 'Operador 1', 'Publicado', '06/12 · 19:30']
+    ],
+    campos: [
+      {id:'titulo', label:'Título', tipo:'text', ph:'Ej. Independencia 3 – 1 Rivadavia'},
+      {id:'tipo', label:'Tipo', tipo:'select', opciones:['Partido','Evento','Video','Formativas']},
+      {id:'fecha', label:'Fecha', tipo:'date'},
+      {id:'resumen', label:'Resumen', tipo:'textarea', ph:'Una o dos líneas que expliquen qué pasó.'}
+    ],
+    media: true,
+    fila: (v, estado) => [v.titulo || 'Sin título', v.tipo || 'Partido', 'Operador 2', estado, 'hoy']
+  },
+  avisos: {
+    titulo: 'Avisos', sub: 'Próximos partidos y eventos. Algunos con formulario de inscripción.',
+    cols: ['Título', 'Fecha', 'Inscripción', 'Autor', 'Estado'],
+    btn: 'Nuevo aviso',
+    filas: [
+      ['CIS Formosa vs. San Martín', '20/12 · 21:00', '—', 'Operador 2', 'Activo'],
+      ['Charla de nutrición deportiva', '18/12 · 19:30', 'Con formulario', 'Operador 3', 'Activo'],
+      ['Cena de fin de año', '27/12 · 21:00', 'Con formulario', 'Operador 1', 'Activo']
+    ],
+    campos: [
+      {id:'titulo', label:'Título', tipo:'text', ph:'Ej. Charla de nutrición deportiva'},
+      {id:'cuando', label:'Fecha y hora', tipo:'text', ph:'Ej. 18/12 · 19:30'},
+      {id:'descripcion', label:'Descripción', tipo:'textarea', ph:'Dónde, para quién, qué hay que llevar.'}
+    ],
+    media: false,
+    fila: (v, estado) => [v.titulo || 'Sin título', v.cuando || '—', '—', 'Operador 2', estado === 'Publicado' ? 'Activo' : 'Borrador']
+  },
+  publicidades: {
+    titulo: 'Publicidades', sub: 'Banners de sponsors: imagen, link y vigencia.',
+    cols: ['Comercio', 'Rubro', 'Vigencia', 'Autor', 'Estado'],
+    btn: 'Nueva publicidad',
+    filas: [
+      ['Panadería La Espiga', 'Panadería', '01/12 – 31/12', 'Operador 2', 'Activo'],
+      ['Ferretería Torres', 'Ferretería', '01/11 – 30/11', 'Operador 1', 'Vencido'],
+      ['Kinesiología Deportiva Sur', 'Salud', '01/12 – 31/12', 'Operador 3', 'Activo'],
+      ['Seguros del Norte', 'Seguros', '01/12 – 31/12', 'Operador 2', 'Borrador']
+    ],
+    campos: [
+      {id:'titulo', label:'Nombre del comercio', tipo:'text', ph:'Ej. Panadería La Espiga'},
+      {id:'rubro', label:'Rubro', tipo:'text', ph:'Ej. Panadería'},
+      {id:'link', label:'Link', tipo:'url', ph:'https://…'},
+      {id:'vigencia', label:'Vigencia', tipo:'text', ph:'Ej. 01/12 – 31/12'}
+    ],
+    media: true,
+    fila: (v, estado) => [v.titulo || 'Sin nombre', v.rubro || '—', v.vigencia || '—', 'Operador 2', estado === 'Publicado' ? 'Activo' : 'Borrador']
+  },
+  equipos: {
+    titulo: 'Equipos', sub: 'Nombre, categoría y foto de cada equipo.',
+    cols: ['Equipo', 'Categoría', 'Foto', 'Autor', 'Estado'],
+    btn: 'Nuevo equipo',
+    filas: [
+      ['Primera', 'Torneo Oficial', 'Cargada', 'Operador 2', 'Publicado'],
+      ['Reserva', 'Torneo Oficial', 'Cargada', 'Operador 1', 'Publicado'],
+      ['Sub-16', 'Formativas', 'Cargada', 'Operador 3', 'Publicado']
+    ],
+    campos: [
+      {id:'titulo', label:'Nombre del equipo', tipo:'text', ph:'Ej. Sub-16'},
+      {id:'categoria', label:'Categoría', tipo:'select', opciones:['Torneo Oficial','Formativas','Escuelita']}
+    ],
+    media: true,
+    fila: (v, estado) => [v.titulo || 'Sin nombre', v.categoria || '—', 'Cargada', 'Operador 2', estado]
+  },
+  inscriptos: {
+    titulo: 'Inscriptos', sub: 'Personas anotadas en eventos. Se exportan a CSV.',
+    cols: ['Nombre', 'Evento', 'Fecha', 'Estado'],
+    btn: null,
+    filas: [
+      ['Sofía Aguirre', 'Nutrición deportiva', '12/12 · 11:20', 'Confirmada'],
+      ['Martina Benítez', 'Cena de fin de año', '12/12 · 09:15', 'Confirmada'],
+      ['Lucas Ferreyra', 'Cena de fin de año', '11/12 · 20:40', 'Pendiente'],
+      ['Valentina Ruiz', 'Nutrición deportiva', '11/12 · 18:05', 'Confirmada']
+    ]
+  }
+};
+
+const AUDITORIA = [
+  ['O2','Operador 2 publicó «Independencia 3 – 1 Rivadavia»','12/12 · 22:10'],
+  ['O3','Operador 3 editó el aviso «Charla de nutrición deportiva»','12/12 · 19:40'],
+  ['O1','Operador 1 subió 14 fotos a «Sub-16 debutó con victoria»','12/12 · 17:05'],
+  ['O2','Operador 2 creó la publicidad «Seguros del Norte»','11/12 · 09:20']
+];
+
+/* ---------- Helpers ---------- */
+const esEstadoOk = (t) => /publicado|activo|confirmada/i.test(t);
+const esEstadoWarn = (t) => /pendiente|vencido/i.test(t);
+const pill = (t) => {
+  const cls = esEstadoOk(t) ? 'ok' : esEstadoWarn(t) ? 'warn' : 'draft';
+  return `<span class="pill ${cls}">${t}</span>`;
+};
+
+/* ---------- Render de tablas ---------- */
+function renderTabla(seccion){
+  const cfg = DATOS[seccion];
+  const tabla = document.getElementById('tabla-' + seccion);
+  if (!tabla) return;
+  const head = '<thead><tr>' + cfg.cols.map(c => `<th>${c}</th>`).join('') + '<th></th></tr></thead>';
+  const body = '<tbody>' + cfg.filas.map((fila, i) => {
+    const celdas = fila.map((valor, j) => {
+      if (j === fila.length - 1) return `<td>${pill(valor)}</td>`;
+      if (j === fila.length - 2) return `<td class="muted">${valor}</td>`;
+      if (j === 0) return `<td class="title">${valor}</td>`;
+      return `<td>${valor}</td>`;
+    }).join('');
+    const accion = seccion === 'inscriptos'
+      ? `<td><button class="icon-btn" title="Ver" aria-label="Ver">👁</button></td>`
+      : `<td><div class="row-actions"><button class="icon-btn" title="Editar" aria-label="Editar" data-edit="${seccion}-${i}">✎</button><button class="icon-btn" title="Eliminar" aria-label="Eliminar" data-del="${seccion}-${i}">🗑</button></div></td>`;
+    return `<tr>${celdas}${accion}</tr>`;
+  }).join('') + '</tbody>';
+  tabla.innerHTML = head + body;
+  const cont = document.getElementById('count-' + seccion);
+  if (cont) cont.textContent = cfg.filas.length;
+}
+
+/* ---------- Navegación entre secciones ---------- */
+const botonesNav = [...document.querySelectorAll('.nav-item')];
+const paneles = [...document.querySelectorAll('[data-panel]')];
+function abrirTab(nombre){
+  paneles.forEach(p => { p.hidden = p.dataset.panel !== nombre; });
+  botonesNav.forEach(b => b.classList.toggle('is-active', b.dataset.tab === nombre));
+  const cfg = nombre === 'resumen'
+    ? {titulo:'Resumen', sub:'Lo que pasó en el club y lo que hay que cargar.'}
+    : DATOS[nombre];
+  document.getElementById('pageTitle').textContent = cfg.titulo;
+  document.getElementById('pageSub').textContent = cfg.sub;
+  if (nombre !== 'resumen') renderTabla(nombre);
+  window.scrollTo(0, 0);
+}
+botonesNav.forEach(b => b.addEventListener('click', () => abrirTab(b.dataset.tab)));
+
+/* ---------- Auditoría ---------- */
+document.getElementById('auditList').innerHTML = AUDITORIA.map(([ini, texto, hora]) =>
+  `<li><span class="dot">${ini}</span><div><p>${texto}</p><span>${hora}</span></div></li>`).join('');
+
+/* ---------- Drawer de alta ---------- */
+let seccionActual = 'publicaciones';
+const drawerBack = document.getElementById('drawerBack');
+const drawerFields = document.getElementById('drawerFields');
+const drawerTitle = document.getElementById('drawerTitle');
+
+function abrirDrawer(seccion){
+  seccionActual = seccion;
+  const cfg = DATOS[seccion];
+  drawerTitle.textContent = cfg.btn;
+  drawerFields.innerHTML = cfg.campos.map(campo => {
+    let control;
+    if (campo.tipo === 'select') {
+      control = `<select id="f-${campo.id}">${campo.opciones.map(o => `<option>${o}</option>`).join('')}</select>`;
+    } else if (campo.tipo === 'textarea') {
+      control = `<textarea id="f-${campo.id}" placeholder="${campo.ph || ''}"></textarea>`;
+    } else {
+      control = `<input id="f-${campo.id}" type="${campo.tipo}" placeholder="${campo.ph || ''}">`;
+    }
+    return `<div class="field"><label for="f-${campo.id}">${campo.label}</label>${control}</div>`;
+  }).join('') + (cfg.media ? `
+    <div class="field">
+      <label>Foto o video</label>
+      <div class="drop"><strong>Arrastrá archivos o hacé clic</strong>JPG, PNG o MP4 · hasta 20 MB</div>
+    </div>` : '');
+  drawerBack.classList.add('is-open');
+  document.body.style.overflow = 'hidden';
+  const primero = drawerFields.querySelector('input,select,textarea');
+  if (primero) primero.focus();
+}
+function cerrarDrawer(){
+  drawerBack.classList.remove('is-open');
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('[data-new]').forEach(b => b.addEventListener('click', () => abrirDrawer(b.dataset.new)));
+document.getElementById('drawerClose').addEventListener('click', cerrarDrawer);
+document.getElementById('drawerCancel').addEventListener('click', cerrarDrawer);
+drawerBack.addEventListener('click', (e) => { if (e.target === drawerBack) cerrarDrawer(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawerBack.classList.contains('is-open')) cerrarDrawer(); });
+
+document.getElementById('drawerForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const cfg = DATOS[seccionActual];
+  const valores = {};
+  cfg.campos.forEach(c => { const el = document.getElementById('f-' + c.id); if (el) valores[c.id] = el.value; });
+  const estado = document.getElementById('dEstado').value;
+  cfg.filas.unshift(cfg.fila(valores, estado));
+  renderTabla(seccionActual);
+  cerrarDrawer();
+  document.getElementById('drawerForm').reset();
+  mostrarToast(`<strong>${cfg.btn}</strong> guardada por Operador 2`);
+});
+
+/* ---------- Toast ---------- */
+let toastTimer = null;
+function mostrarToast(html){
+  const t = document.getElementById('toast');
+  t.innerHTML = html;
+  t.classList.add('is-on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('is-on'), 2600);
+}
+
+/* ---------- Acciones de fila (simuladas) ---------- */
+document.addEventListener('click', (e) => {
+  const editar = e.target.closest('[data-edit]');
+  if (editar) { mostrarToast('Abre el editor de la fila · <strong>simulado</strong>'); return; }
+  const borrar = e.target.closest('[data-del]');
+  if (borrar) {
+    const [sec] = borrar.dataset.del.split('-').map((x, i) => i === 0 ? x : x);
+    mostrarToast('Pide confirmación antes de borrar · <strong>simulado</strong>');
+  }
+});
+
+/* ---------- Exportar CSV (simulado) ---------- */
+document.getElementById('exportCsv').addEventListener('click', () => {
+  mostrarToast('Se descarga el CSV de inscriptos · <strong>simulado</strong>');
+});
+
+/* ---------- Init ---------- */
+Object.keys(DATOS).forEach(sec => {
+  const cont = document.getElementById('count-' + sec);
+  if (cont) cont.textContent = DATOS[sec].filas.length;
+});
+renderTabla('publicaciones');
+
+/* Abrir el alta directamente con ?nuevo=publicaciones (para demos y capturas) */
+const paramNuevo = new URLSearchParams(location.search).get('nuevo');
+if (paramNuevo && DATOS[paramNuevo]) {
+  abrirTab(paramNuevo);
+  setTimeout(() => abrirDrawer(paramNuevo), 80);
+}
+</script>
+</body>
+</html>

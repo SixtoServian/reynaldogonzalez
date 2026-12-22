@@ -1,0 +1,1250 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIS Formosa · Vóley — Prototipo v0.5</title>
+<meta name="description" content="Prototipo de la home de CIS Formosa. Datos de ejemplo.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a1628">
+<link rel="icon" href="assets/escudo.jpg">
+<style>
+  /* ============================================================
+     PROTOTIPO v0.2 — Home CIS Formosa
+     Rediseño visual inspirado en clubvoleyifach.es:
+     cabecera blanca, hero fotográfico con tarjeta que se monta,
+     tipografía serif, acento rojo del escudo.
+     Datos de ejemplo. Sin backend. Se abre sin internet.
+     ============================================================ */
+  :root{
+    --ink:#0a1628;
+    --ink-2:#12294a;
+    --red:#d62839;
+    --red-2:#a31824;
+    --gold:#f0b429;
+    --paper:#f3efe8;
+    --white:#fff;
+    --muted:#5b6676;
+    --line:#e4ded4;
+    --display:Georgia,"Iowan Old Style","Playfair Display","Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --header-h:76px;
+    --footer-h:64px;
+    --wrap:1320px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;font-family:var(--sans);color:var(--ink);
+    background:var(--paper);
+    padding-top:var(--header-h);
+    padding-bottom:calc(var(--footer-h) + 6px);
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  button{font:inherit}
+  img{display:block;max-width:100%}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+
+  .skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--ink);color:#fff;padding:12px 18px;border-radius:0 0 10px 0}
+  .skip:focus{left:0}
+
+  /* ---------- Cabecera ---------- */
+  .topbar{
+    position:fixed;top:0;left:0;right:0;height:var(--header-h);z-index:60;
+    display:flex;align-items:center;gap:20px;padding:0 24px;
+    background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(10,22,40,.08);
+    box-shadow:0 10px 30px -24px rgba(10,22,40,.7);
+  }
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:0 0 auto}
+  .brand-mark{
+    width:44px;height:51px;border-radius:9px;background:#fff;padding:2px;
+    display:grid;place-items:center;overflow:hidden;flex:0 0 auto;
+    box-shadow:inset 0 0 0 1px rgba(10,22,40,.12), 0 6px 16px -10px rgba(10,22,40,.8);
+  }
+  .brand-mark img{width:100%;height:100%;object-fit:contain;border-radius:7px}
+  .brand-text{display:flex;flex-direction:column;line-height:1.02}
+  .brand-text strong{font-family:var(--display);font-size:19px;font-weight:700;letter-spacing:-.01em}
+  .brand-text span{
+    font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:5px;
+  }
+  .nav{display:flex;align-items:center;gap:2px;margin-left:auto}
+  .nav a{
+    text-decoration:none;font-size:13px;font-weight:600;color:var(--ink);
+    padding:9px 13px;border-radius:8px;white-space:nowrap;
+    transition:color .15s, background .15s;
+  }
+  .nav a:hover,.nav a:focus-visible{color:var(--red);background:rgba(214,40,57,.06)}
+  .nav a.is-active{color:var(--red)}
+  .nav a.is-active::after{
+    content:"";display:block;height:2px;background:var(--red);border-radius:2px;margin-top:3px;
+  }
+  .nav .cta{margin-left:12px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:11px 20px;border-radius:999px;text-decoration:none;
+    font-size:12.5px;font-weight:700;letter-spacing:.02em;cursor:pointer;
+    border:1.5px solid transparent;transition:transform .15s, background .15s, color .15s, border-color .15s;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-red:hover{background:var(--red-2)}
+  .btn-outline{border-color:var(--red);color:var(--red);background:transparent}
+  .btn-outline:hover{background:var(--red);color:#fff}
+  .nav .cta{padding:10px 18px;border-radius:999px;border:1.5px solid var(--red);color:var(--red);background:transparent}
+  .nav .cta:hover{background:var(--red);color:#fff}
+  .btn-ghost{border-color:rgba(255,255,255,.45);color:#fff;background:transparent}
+  .btn-ghost:hover{background:#fff;color:var(--ink);border-color:#fff}
+  .btn-block{width:100%}
+
+  .burger{
+    display:none;margin-left:auto;width:44px;height:44px;border-radius:10px;cursor:pointer;
+    background:#fff;border:1px solid var(--line);color:var(--ink);font-size:19px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;color:#fff;padding-bottom:0}
+  .hero-clip{position:absolute;inset:0;overflow:hidden;z-index:0}
+  .hero-bg{
+    position:absolute;inset:0;
+    background:
+      radial-gradient(110% 110% at 88% 12%, #235a95 0%, transparent 55%),
+      radial-gradient(80% 90% at 6% 100%, #3a0d14 0%, transparent 60%),
+      linear-gradient(150deg,#06101f 0%, #0d2340 52%, #081627 100%);
+  }
+  .hero-bg::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg, rgba(4,10,20,.9) 0%, rgba(4,10,20,.62) 48%, rgba(4,10,20,.25) 100%),
+               linear-gradient(0deg, rgba(4,10,20,.75) 0%, transparent 45%);
+  }
+  .hero-net{position:absolute;right:-6%;top:0;height:100%;width:66%;opacity:.55}
+  .hero-word{
+    position:absolute;top:clamp(6px,2.5vw,34px);right:3vw;z-index:0;
+    font-family:var(--display);font-weight:700;
+    font-size:clamp(64px,15vw,210px);line-height:1;letter-spacing:.05em;
+    color:rgba(255,255,255,.075);white-space:nowrap;user-select:none;
+  }
+  .hero-inner{
+    position:relative;z-index:2;max-width:var(--wrap);margin:0 auto;
+    min-height:clamp(580px, calc(100vh - var(--header-h) - 40px), 840px);
+    padding:clamp(40px,6vw,72px) 24px clamp(60px,6vw,96px);
+    display:grid;grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr);
+    gap:clamp(28px,4vw,56px);align-items:end;
+  }
+  .hero-kicker{
+    display:inline-flex;align-items:center;gap:9px;margin:0 0 16px;
+    font-size:10.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;
+    color:rgba(255,255,255,.78);
+  }
+  .hero-kicker i{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(214,40,57,.25)}
+  .hero h1{
+    margin:0;font-family:var(--display);font-weight:700;
+    font-size:clamp(42px,6.4vw,86px);line-height:1.01;letter-spacing:-.015em;
+    text-wrap:balance;text-shadow:0 20px 60px rgba(0,0,0,.35);
+  }
+  .hero h1 em{font-style:italic;color:var(--gold)}
+  .hero .lead{
+    margin:20px 0 0;max-width:46ch;font-size:15.5px;line-height:1.65;
+    color:rgba(255,255,255,.78);
+  }
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+
+  .hero-card{
+    justify-self:end;width:100%;max-width:400px;
+    margin-bottom:calc(-1 * clamp(96px,10vw,150px));
+    background:#fff;color:var(--ink);border-radius:20px;padding:22px 22px 20px;
+    border-top:4px solid var(--red);
+    box-shadow:0 40px 90px -34px rgba(0,0,0,.85);
+  }
+  .hero-card-kicker{
+    margin:0 0 14px;font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--red);
+  }
+  .teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;text-align:center}
+  .team-name{display:block;font-family:var(--display);font-size:19px;font-weight:700;line-height:1.15}
+  .team-sub{display:block;margin-top:4px;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .vs{
+    font-family:var(--display);font-size:15px;font-weight:700;color:var(--red);
+    padding:6px 10px;border-radius:999px;background:rgba(214,40,57,.08);
+  }
+  .hero-when{
+    display:flex;align-items:center;justify-content:center;gap:9px;margin:16px 0 18px;
+    padding:11px 12px;border-radius:12px;background:var(--paper);
+    font-size:12px;font-weight:700;color:var(--ink-2);
+  }
+  .hero-when svg{width:15px;height:15px;stroke:var(--red);fill:none;stroke-width:1.8}
+
+  /* ---------- Cabecera de página interna ---------- */
+  .page-hero{position:relative;color:#fff}
+  .page-hero .hero-word{font-size:clamp(44px,10vw,150px);top:clamp(0px,1vw,14px)}
+  .page-hero-inner{
+    position:relative;z-index:2;max-width:var(--wrap);margin:0 auto;
+    min-height:clamp(250px,30vh,360px);
+    padding:clamp(36px,5vw,64px) 24px clamp(26px,4vw,44px);
+    display:flex;flex-direction:column;justify-content:flex-end;
+  }
+  .page-hero h1{
+    margin:0;font-family:var(--display);font-style:italic;font-weight:700;
+    font-size:clamp(38px,5vw,66px);line-height:1.02;letter-spacing:-.01em;
+  }
+
+  /* ---------- Grilla de equipos (según referencia /equipos) ---------- */
+  .team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 26px}
+  .team{margin:0;background:none;border:0}
+  .team-media{
+    position:relative;display:block;width:100%;aspect-ratio:4/5;
+    border:0;padding:0;cursor:zoom-in;overflow:hidden;border-radius:6px;
+  }
+  .team-photo{position:absolute;inset:0;display:grid;place-items:center;transition:transform .55s ease}
+  .team-media:hover .team-photo{transform:scale(1.04)}
+  .team-name{
+    display:block;margin-top:14px;text-align:center;
+    font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:-.01em;
+  }
+  .team-sub{
+    display:block;margin-top:5px;text-align:center;
+    font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  }
+
+
+  /* ---------- v0.5: hero con foto, agenda, sponsors y contacto ---------- */
+  .hero-photo{
+    position:relative;justify-self:end;width:100%;max-width:400px;
+    margin-bottom:calc(-1 * clamp(96px,10vw,150px));
+    aspect-ratio:4/5;border-radius:22px;overflow:hidden;border:5px solid #fff;
+    background-image:url('assets/equipo.jpg');background-size:cover;background-position:center 30%;
+    box-shadow:0 40px 90px -34px rgba(0,0,0,.85);
+  }
+  .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(4,10,20,.82))}
+  .hero-photo figcaption{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;color:#fff;font-family:var(--display);font-size:17px;line-height:1.2}
+  .hero-photo figcaption span{display:block;margin-bottom:5px;font-family:var(--sans);font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+
+  .agenda-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .agenda-grid .notice{margin:0;padding:20px}
+
+  .items.grid-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .grid-3 .card-media{height:200px}
+  .grid-3 .card-body{padding:15px 16px}
+  .grid-3 .card h3{font-size:18px}
+  .grid-3 .card p{font-size:12px}
+
+  .sponsor-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .sponsor-tile{
+    display:grid;place-items:center;text-align:center;text-decoration:none;color:#fff;
+    aspect-ratio:16/10;border-radius:16px;padding:16px;position:relative;overflow:hidden;
+    transition:transform .2s;
+  }
+  .sponsor-tile:hover{transform:translateY(-3px)}
+  .sponsor-tile strong{display:block;font-family:var(--display);font-size:20px;line-height:1.15}
+  .sponsor-tile em{display:block;margin-top:7px;font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+  .sponsor-tag{position:absolute;top:9px;left:11px;font-size:8px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+
+  .cta-band{position:relative;overflow:hidden;text-align:center}
+  .cta-band .wrap{position:relative;z-index:2}
+  .cta-band h2{margin:0 auto 14px;max-width:20ch;font-family:var(--display);font-size:clamp(32px,4.2vw,56px);line-height:1.05}
+  .cta-band p{margin:0 auto 24px;max-width:52ch;font-size:14px;line-height:1.6;color:rgba(255,255,255,.7)}
+
+  .contact-panel{
+    display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);
+    align-items:center;background:#fff;border:1px solid var(--line);border-radius:22px;
+    padding:clamp(22px,4vw,44px);
+  }
+  .contact-list{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+  .contact-list .lbl{display:block;margin-bottom:4px;font-size:9.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .contact-list .val{font-size:15px;font-weight:700;color:var(--ink);text-decoration:none}
+  a.val:hover{color:var(--red)}
+  .contact-social{display:flex;gap:8px;margin-top:9px}
+  .contact-social a{width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;transition:background .15s}
+  .contact-social a:hover{background:var(--red)}
+  .contact-social svg{width:17px;height:17px}
+  .contact-crest{display:grid;place-items:center}
+  .contact-crest img{width:min(230px,70%);border-radius:16px;box-shadow:0 24px 60px -30px rgba(10,22,40,.6)}
+
+  /* ---------- Bandas y títulos ---------- */
+  .band{padding:clamp(52px,6.5vw,92px) 0}
+  #youtube > .band, #estadisticas > .band{min-height:calc(100vh - var(--header-h) - var(--footer-h))}
+  .view{scroll-margin-top:var(--header-h)}
+  .band-paper{background:var(--paper)}
+  .band-white{background:#fff}
+  .band-dark{background:#08111f;color:#fff}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+  .sec-kicker{
+    display:inline-flex;align-items:center;gap:8px;margin:0 0 8px;
+    font-size:10.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--red);
+  }
+  .sec-kicker::before{content:"";width:22px;height:2px;background:var(--red)}
+  .band-dark .sec-kicker{color:var(--gold)}
+  .band-dark .sec-kicker::before{background:var(--gold)}
+  .sec-head h2{
+    margin:0;font-family:var(--display);font-weight:700;
+    font-size:clamp(30px,3.8vw,48px);line-height:1.08;letter-spacing:-.015em;
+  }
+  .sec-head p{margin:10px 0 0;font-size:13px;line-height:1.55;color:var(--muted);max-width:56ch}
+  .band-dark .sec-head p{color:rgba(255,255,255,.62)}
+  .sec-link{
+    text-decoration:none;font-size:12.5px;font-weight:700;color:var(--red);
+    white-space:nowrap;display:inline-flex;align-items:center;gap:6px;
+  }
+  .sec-link:hover{text-decoration:underline}
+  .band-dark .sec-link{color:var(--gold)}
+  .badge-ver{
+    display:inline-block;margin-left:8px;padding:3px 9px;border-radius:999px;
+    background:rgba(214,40,57,.1);color:var(--red);
+    font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    vertical-align:middle;
+  }
+
+  /* ---------- Layout de 3 columnas ---------- */
+  .layout{
+    display:grid;
+    grid-template-columns:132px minmax(0,1fr) 220px;
+    grid-template-areas:"ads feed news";
+    gap:16px;align-items:start;
+  }
+  .strip-title{
+    display:flex;align-items:center;gap:8px;margin:0 0 12px;
+    font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+  }
+  .strip-title::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  /* --- Publicidad --- */
+  .ads{grid-area:ads;position:sticky;top:calc(var(--header-h) + 20px)}
+  .ad-slide{
+    display:none;text-decoration:none;background:#fff;border-radius:16px;overflow:hidden;
+    border:1px solid var(--line);box-shadow:0 20px 40px -30px rgba(10,22,40,.55);
+    transition:transform .2s;
+  }
+  .ad-slide.is-on{display:block}
+  .ad-slide:hover{transform:translateY(-3px)}
+  .ad-art{
+    aspect-ratio:1/1.1;display:grid;place-items:center;padding:11px;text-align:center;
+    color:#fff;position:relative;
+  }
+  .ad-art span{font-family:var(--display);font-weight:700;font-size:12.5px;line-height:1.2;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+  .ad-art small{
+    display:block;margin-top:6px;font-family:var(--sans);font-size:8px;font-weight:600;
+    opacity:.85;text-transform:uppercase;letter-spacing:.14em;
+  }
+  .ad-tag{
+    position:absolute;top:9px;left:9px;font-size:8px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+    background:rgba(0,0,0,.4);padding:3px 7px;border-radius:999px;
+  }
+  .ad-body{padding:10px 12px;border-top:1px solid var(--line);background:#fff}
+  .ad-body b{display:block;font-size:11.5px}
+  .ad-body em{font-style:normal;font-size:10.5px;color:var(--muted)}
+  .dots{display:flex;gap:6px;justify-content:center;margin-top:11px}
+  .dots button{width:6px;height:6px;border-radius:50%;border:0;padding:0;cursor:pointer;background:#c9c1b4;transition:background .2s, transform .2s}
+  .dots button[aria-current="true"]{background:var(--red);transform:scale(1.5)}
+
+  /* --- Avisos --- */
+  .news{grid-area:news;position:sticky;top:calc(var(--header-h) + 20px)}
+  .notice{
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;
+    box-shadow:0 20px 40px -32px rgba(10,22,40,.5);margin-bottom:14px;
+  }
+  .notice.is-next{background:linear-gradient(180deg,#fff8ef,#fff);border-color:#ecd2a8}
+  .notice-kicker{display:inline-block;margin-bottom:8px;font-size:9.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+  .notice.is-next .notice-kicker{color:#9a6a00}
+  .notice h3{margin:0 0 7px;font-family:var(--display);font-size:17px;font-weight:700;line-height:1.25}
+  .notice p{margin:0;font-size:11.5px;line-height:1.5;color:var(--muted)}
+  .notice .when{display:flex;align-items:center;gap:8px;margin-top:11px;font-size:11px;font-weight:700;color:var(--ink-2)}
+  .notice .when svg{width:14px;height:14px;stroke:var(--red);fill:none;stroke-width:1.8}
+  .btn-mini{
+    display:flex;align-items:center;justify-content:center;width:100%;margin-top:12px;
+    padding:9px 12px;border-radius:10px;text-decoration:none;font-size:11.5px;font-weight:700;
+    background:var(--ink);color:#fff;transition:background .15s, transform .15s;
+  }
+  .btn-mini:hover{background:var(--red);transform:translateY(-1px)}
+  .btn-mini.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .btn-mini.ghost:hover{background:var(--red);border-color:var(--red);color:#fff}
+
+  /* --- Feed --- */
+  .feed{grid-area:feed;min-width:0}
+  .feed-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+  .feed-head h2{margin:0;font-family:var(--display);font-size:clamp(26px,3vw,38px);line-height:1.1;letter-spacing:-.015em}
+  .feed-head p{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:16px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 15px;border-radius:999px;
+    font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:all .15s;
+  }
+  .chip:hover{border-color:var(--red);color:var(--red)}
+  .chip[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+
+  .items{display:grid;gap:22px}
+  .card{
+    background:#fff;border-radius:18px;overflow:hidden;
+    box-shadow:0 1px 0 rgba(10,22,40,.04), 0 26px 60px -40px rgba(10,22,40,.55);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 1px 0 rgba(10,22,40,.04), 0 34px 70px -38px rgba(10,22,40,.6)}
+  .card-media{position:relative;height:clamp(200px,26vw,380px);width:100%;border:0;padding:0;display:block;cursor:zoom-in;overflow:hidden}
+  .card-media .art{position:absolute;inset:0;display:grid;place-items:center;transition:transform .6s ease}
+  .art::before{content:"";position:absolute;inset:0;z-index:0;background:repeating-linear-gradient(135deg, rgba(255,255,255,.055) 0 2px, transparent 2px 12px)}
+  .art::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 72% 8%, rgba(255,255,255,.18), transparent 62%)}
+  .card-media:hover .art{transform:scale(1.04)}
+  .art.has-foto::before{display:none}
+  .art-mark{
+    position:relative;z-index:1;font-family:var(--display);font-weight:700;
+    font-size:clamp(44px,6vw,86px);letter-spacing:.05em;color:rgba(255,255,255,.2);user-select:none;
+  }
+  .art-label{
+    position:absolute;bottom:10px;left:12px;z-index:2;
+    font-size:9px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.9);
+  }
+  .badge-type{
+    position:absolute;top:12px;left:12px;z-index:2;
+    display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;
+    background:rgba(10,22,40,.7);backdrop-filter:blur(3px);color:#fff;
+    font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  }
+  .badge-type.is-video{background:var(--red)}
+  .play{position:absolute;inset:0;z-index:2;display:grid;place-items:center;pointer-events:none}
+  .play span{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center;box-shadow:0 14px 40px -12px #000}
+  .play span::after{content:"";display:block;margin-left:5px;border-left:16px solid var(--ink);border-top:10px solid transparent;border-bottom:10px solid transparent}
+  .card-body{padding:18px 20px 17px}
+  .card-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .card-meta .sep{width:3px;height:3px;border-radius:50%;background:#b9b1a4}
+  .card h3{margin:9px 0 7px;font-family:var(--display);font-size:21px;font-weight:700;line-height:1.22;letter-spacing:-.01em}
+  .card p{margin:0;font-size:13px;line-height:1.6;color:#43506a}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+  .gall{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink-2)}
+  .gall svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8}
+  .read{text-decoration:none;font-weight:800;color:var(--red)}
+  .read:hover{text-decoration:underline}
+  .read::after{content:" →"}
+
+  .sentinel{display:flex;align-items:center;justify-content:center;gap:10px;padding:26px 0 6px;color:var(--muted);font-size:11.5px;font-weight:600}
+  .spinner{width:15px;height:15px;border-radius:50%;border:2px solid #d6cfc2;border-top-color:var(--red);animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .sentinel.is-done .spinner{display:none}
+
+  /* ---------- YouTube ---------- */
+  .yt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .yt-card{
+    display:block;text-decoration:none;color:#fff;border-radius:18px;overflow:hidden;
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+    transition:transform .25s, border-color .25s, background .25s;
+  }
+  .yt-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.07)}
+  .yt-thumb{position:relative;height:190px;display:grid;place-items:center}
+  .yt-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(4,10,20,.75))}
+  .yt-dur{
+    position:absolute;right:10px;bottom:10px;z-index:2;padding:3px 8px;border-radius:6px;
+    background:rgba(4,10,18,.82);font-size:10.5px;font-weight:700;letter-spacing:.04em;
+  }
+  .yt-play{position:absolute;z-index:2;width:64px;height:64px;border-radius:50%;background:rgba(214,40,57,.94);display:grid;place-items:center;box-shadow:0 18px 50px -14px rgba(0,0,0,.9)}
+  .yt-play::after{content:"";display:block;margin-left:4px;border-left:17px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
+  .yt-body{padding:15px 17px 17px}
+  .yt-body h3{margin:0 0 8px;font-family:var(--display);font-size:18px;line-height:1.28}
+  .yt-meta{font-size:11px;color:rgba(255,255,255,.55)}
+
+  /* ---------- Estadísticas ---------- */
+  .stats-grid{display:grid;grid-template-columns:1fr;gap:22px;align-items:start}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 26px 60px -46px rgba(10,22,40,.55)}
+  .panel h3{margin:0 0 14px;font-family:var(--display);font-size:19px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{text-align:left;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:0 0 9px;border-bottom:1px solid var(--line)}
+  td{padding:11px 0;border-bottom:1px solid #efeae0}
+  tr:last-child td{border-bottom:0}
+  .num{text-align:right;font-weight:800;color:var(--red)}
+  .stat-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}
+  .stat-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+  .stat-card strong{display:block;font-family:var(--display);font-size:30px;line-height:1;color:var(--ink)}
+  .stat-card span{display:block;margin-top:7px;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .note{
+    margin:16px 0 0;padding:12px 14px;border-radius:12px;background:rgba(214,40,57,.06);
+    border:1px solid rgba(214,40,57,.18);font-size:11.5px;line-height:1.55;color:#7a2a31;
+  }
+
+  /* ---------- Pie ---------- */
+  .bottombar{
+    position:fixed;left:0;right:0;bottom:0;height:var(--footer-h);z-index:60;
+    display:flex;align-items:center;gap:16px;padding:0 24px;
+    background:#060e1a;color:#b9c7d8;border-top:1px solid rgba(255,255,255,.08);font-size:11.5px;
+  }
+  .bottombar .copy b{color:#fff;font-family:var(--display);font-size:13px;letter-spacing:.01em}
+  .foot-links{display:flex;align-items:center;gap:4px;margin-left:auto;flex-wrap:wrap}
+  .foot-links a{text-decoration:none;color:#c6d3e3;padding:7px 10px;border-radius:8px;display:inline-flex;align-items:center;gap:6px;font-weight:600;transition:background .15s,color .15s}
+  .foot-links a:hover{background:rgba(255,255,255,.09);color:#fff}
+  .foot-links svg{width:15px;height:15px}
+  .foot-links .social{width:34px;height:34px;padding:0;justify-content:center;border-radius:50%;background:rgba(255,255,255,.07)}
+  .foot-links .social:hover{background:var(--red)}
+
+  /* ---------- Lightbox ---------- */
+  .lightbox{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:22px;background:rgba(4,10,18,.82);backdrop-filter:blur(3px)}
+  .lightbox[hidden]{display:none}
+  .lightbox-inner{width:min(960px,100%);background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 50px 140px -40px #000}
+  .lightbox-media{aspect-ratio:16/9;position:relative;display:grid;place-items:center}
+  .lightbox-cap{padding:16px 20px}
+  .lightbox-cap b{display:block;font-family:var(--display);font-size:17px;margin-bottom:3px}
+  .lightbox-cap span{font-size:12px;color:var(--muted)}
+  .lightbox-close{position:absolute;top:14px;right:14px;z-index:3;width:36px;height:36px;border-radius:50%;border:0;cursor:pointer;background:rgba(255,255,255,.94);font-size:17px}
+
+  /* ---------- Etiqueta de prototipo ---------- */
+  .proto{
+    position:fixed;left:12px;bottom:calc(var(--footer-h) + 10px);z-index:70;margin:0;
+    padding:6px 11px;border-radius:999px;background:rgba(10,22,40,.85);color:#ffe0a3;
+    font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+    border:1px solid rgba(255,255,255,.18);cursor:pointer;
+  }
+  .proto[hidden]{display:none}
+
+  /* ---------- Animación de aparición ---------- */
+  html.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease, transform .55s ease}
+  html.js .reveal.in{opacity:1;transform:none}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1120px){
+    .layout{grid-template-columns:118px minmax(0,1fr) 196px;gap:14px}
+  }
+  @media (max-width:900px){
+    :root{--header-h:68px}
+    .hero-inner{grid-template-columns:1fr;min-height:0;padding-top:48px;padding-bottom:56px;gap:30px}
+    .hero-card{justify-self:stretch;max-width:none;margin-bottom:0}
+    .hero-word{font-size:clamp(52px,17vw,120px);right:2vw}
+    .hero h1{font-size:clamp(38px,11vw,60px)}
+    .layout{grid-template-columns:1fr;grid-template-areas:"ads" "news" "feed";gap:18px}
+    .ads,.news{position:static}
+    .ad-viewport{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+    .ad-slide{display:block;flex:0 0 148px;scroll-snap-align:start}
+    .dots{display:none}
+    .news{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
+    .news .strip-title{display:none}
+    .notice{flex:0 0 236px;margin:0}
+    .burger{display:block}
+    .nav{
+      position:fixed;top:var(--header-h);left:0;right:0;z-index:59;
+      flex-direction:column;align-items:stretch;gap:2px;
+      background:#fff;padding:12px 16px 18px;display:none;
+      border-bottom:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(10,22,40,.5);
+    }
+    .nav.is-open{display:flex}
+    .nav a{padding:13px 12px;font-size:14px}
+    .nav a.is-active::after{display:none}
+    .nav .cta{margin:8px 0 0;text-align:center}
+    .team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}
+    .agenda-grid{grid-template-columns:1fr}
+    .sponsor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .items.grid-3{grid-template-columns:1fr}
+    .contact-panel{grid-template-columns:1fr}
+    .contact-crest img{width:min(180px,60%)}
+    .hero-photo{justify-self:stretch;max-width:none;margin-bottom:0}
+    .yt-grid{grid-template-columns:1fr}
+    .yt-thumb{height:200px}
+        .stat-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .stat-card{padding:13px}
+    .stat-card strong{font-size:24px}
+    .proto{display:none}
+    .bottombar .copy{display:none}
+    .bottombar{padding:0 14px;gap:10px}
+  }
+  @media (max-width:520px){
+    .team-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:480px){
+    .brand-text strong{font-size:16px}
+    .brand-text span{font-size:8.5px}
+    .hero-card{padding:18px}
+    .card-body{padding:15px 16px}
+    .card h3{font-size:19px}
+    .foot-links a span{display:none}
+    .foot-links .social{width:36px;height:36px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+    html.js .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#feed">Saltar al contenido</a>
+
+<!-- ================= CABECERA FIJA ================= -->
+<header class="topbar">
+  <a class="brand" href="#" aria-label="CIS Formosa, inicio">
+    <span class="brand-mark">
+      <img src="assets/escudo.jpg" alt="Escudo de CIS Formosa" width="40" height="46">
+    </span>
+    <span class="brand-text">
+      <strong>CIS Formosa</strong>
+      <span>Vóley · Primera</span>
+    </span>
+  </a>
+
+  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">☰</button>
+
+  <nav class="nav" id="nav" aria-label="Secciones">
+    <a href="#inicio" data-nav="inicio" data-tab="true" class="is-active">Inicio</a>
+    <a href="#ultimas" data-nav="inicio" data-anchor="ultimas">Noticias</a>
+    <a href="#equipos" data-nav="equipos" data-tab="true">Equipos</a>
+    <a href="#partidos" data-nav="partidos" data-tab="true">Partidos</a>
+    <a href="#estadisticas" data-nav="estadisticas" data-tab="true">Estadísticas</a>
+    <a href="#sponsors" data-nav="inicio" data-anchor="sponsors">Sponsors</a>
+    <a href="#contacto" data-nav="inicio" data-anchor="contacto" class="cta">Inscribite</a>
+  </nav>
+</header>
+
+<!-- ================= CONTENIDO ================= -->
+<main>
+
+<!-- Vista: Inicio -->
+<div class="view" data-view="inicio" id="contenido">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-clip" aria-hidden="true">
+    <div class="hero-bg"></div>
+    <svg class="hero-net" viewBox="0 0 900 800" preserveAspectRatio="xMidYMid slice">
+      <g stroke="rgba(255,255,255,.13)" fill="none" stroke-width="1">
+        <path d="M120 0V800M220 0V800M320 0V800M420 0V800M520 0V800M620 0V800M720 0V800M820 0V800"/>
+        <path d="M0 120H900M0 220H900M0 320H900M0 420H900M0 520H900M0 620H900M0 720H900"/>
+      </g>
+      <circle cx="620" cy="330" r="210" stroke="rgba(255,255,255,.1)" stroke-width="2" fill="none"/>
+      <path d="M410 330h420M620 120v420" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+    </svg>
+    <div class="hero-word">CIS FORMOSA</div>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-copy reveal">
+      <p class="hero-kicker"><i aria-hidden="true"></i> Bienvenido a la web oficial del club</p>
+      <h1>Vóley que se vive<br><em>en Formosa</em></h1>
+      <p class="lead">
+        Un club, una camiseta y una historia que se escribe cada fin de semana.
+        Mirá los partidos, enterate de los eventos y sumate a la familia.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-red" href="#ultimas">Últimas del club</a>
+        <a class="btn btn-ghost" href="#contacto">Unite al club</a>
+      </div>
+    </div>
+
+    <figure class="hero-photo reveal" aria-label="Equipo de CIS Formosa">
+      <figcaption>Equipo Sub-16<span>Formativas · Temporada 2026</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= AGENDA ================= -->
+<section class="band band-paper" id="agenda">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="sec-kicker">Agenda</p>
+        <h2>Próximos partidos y eventos</h2>
+        <p>Lo que viene esta semana en el club.</p>
+      </div>
+      <a class="sec-link" href="#">Ver toda la agenda →</a>
+    </div>
+
+    <div class="agenda-grid">
+      <article class="notice is-next reveal">
+        <span class="notice-kicker">Próximo partido</span>
+        <h3>CIS Formosa vs. San Martín</h3>
+        <p>Fecha 12 del torneo oficial. Primera división.</p>
+        <p class="when">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+          Sáb 20/12 · 21:00
+        </p>
+        <a class="btn-mini" href="#">Ver detalles</a>
+      </article>
+
+      <article class="notice reveal">
+        <span class="notice-kicker">Charla</span>
+        <h3>Nutrición deportiva</h3>
+        <p>Abierta a jugadores y familias. A cargo de la licenciada del club.</p>
+        <p class="when">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+          Jue 18/12 · 19:30
+        </p>
+        <a class="btn-mini ghost" href="#">Inscribirme</a>
+      </article>
+
+      <article class="notice reveal">
+        <span class="notice-kicker">Evento</span>
+        <h3>Cena de fin de año</h3>
+        <p>Sede central. Cupo limitado, inscripción previa obligatoria.</p>
+        <p class="when">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+          Sáb 27/12 · 21:00
+        </p>
+        <a class="btn-mini ghost" href="#">Inscribirme</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÚLTIMAS ================= -->
+<section class="band band-white" id="ultimas">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="sec-kicker">Actualidad</p>
+        <h2>Últimas del club</h2>
+        <p>Partidos, eventos y lo que pasó, con fotos y videos.</p>
+      </div>
+      <a class="sec-link" href="#">Ver todas →</a>
+    </div>
+
+    <div class="chips" role="group" aria-label="Filtrar publicaciones">
+      <button class="chip" aria-pressed="true">Todo</button>
+      <button class="chip" aria-pressed="false">Partidos</button>
+      <button class="chip" aria-pressed="false">Eventos</button>
+      <button class="chip" aria-pressed="false">Videos</button>
+      <button class="chip" aria-pressed="false">Formativas</button>
+    </div>
+
+    <div class="items grid-3" id="items"></div>
+
+    <div class="sentinel" id="sentinel" aria-live="polite">
+      <span class="spinner" aria-hidden="true"></span>
+      <span id="sentinelText">Cargando más publicaciones…</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EQUIPOS (preview) ================= -->
+<section class="band band-paper" id="equipos-preview">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="sec-kicker">Categorías</p>
+        <h2>Nuestros equipos</h2>
+        <p>De la escuelita a la primera.</p>
+      </div>
+      <a class="sec-link" href="#equipos" data-nav="equipos">Ver todos →</a>
+    </div>
+
+    <div class="team-grid">
+      <article class="team reveal">
+        <button class="team-media" data-art="linear-gradient(150deg,#1d4e89,#0b1729)" data-title="Primera división" data-meta="Torneo Oficial · 18 jugadoras" aria-label="Ampliar foto de Primera">
+          <span class="team-photo" style="background:linear-gradient(150deg,#1d4e89,#0b1729)">
+            <span class="art-mark" aria-hidden="true">CIS</span>
+            <span class="art-label">FOTO</span>
+          </span>
+        </button>
+        <span class="team-name">Primera</span>
+        <span class="team-sub">Torneo Oficial</span>
+      </article>
+
+      <article class="team reveal">
+        <button class="team-media" data-art="url('assets/equipo.jpg') center 32%/cover no-repeat" data-title="Sub-16" data-meta="Formativas · 16 jugadoras" aria-label="Ampliar foto de Sub-16">
+          <span class="team-photo" style="background-image:url('assets/equipo.jpg');background-size:cover;background-position:center 32%"></span>
+        </button>
+        <span class="team-name">Sub-16</span>
+        <span class="team-sub">Formativas</span>
+      </article>
+
+      <article class="team reveal">
+        <button class="team-media" data-art="linear-gradient(150deg,#1f8a70,#083a2f)" data-title="Mini" data-meta="Escuelita · 10 jugadoras" aria-label="Ampliar foto de Mini">
+          <span class="team-photo" style="background:linear-gradient(150deg,#1f8a70,#083a2f)">
+            <span class="art-mark" aria-hidden="true">CIS</span>
+            <span class="art-label">FOTO</span>
+          </span>
+        </button>
+        <span class="team-name">Mini</span>
+        <span class="team-sub">Escuelita</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SPONSORS ================= -->
+<section class="band band-white" id="sponsors">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="sec-kicker">Publicidad</p>
+        <h2>Nos acompañan</h2>
+        <p>Comercios y empresas que hacen posible el club.</p>
+      </div>
+      <a class="sec-link" href="#">Quiero ser sponsor →</a>
+    </div>
+
+    <div class="sponsor-grid">
+      <a class="sponsor-tile reveal" href="#" style="background:linear-gradient(155deg,#c47a1b,#7d4209)">
+        <span class="sponsor-tag">Sponsor</span><strong>Panadería<br>La Espiga</strong><em>Pan del día</em>
+      </a>
+      <a class="sponsor-tile reveal" href="#" style="background:linear-gradient(155deg,#2f6fb0,#0f355c)">
+        <span class="sponsor-tag">Sponsor</span><strong>Ferretería<br>Torres</strong><em>Desde 1987</em>
+      </a>
+      <a class="sponsor-tile reveal" href="#" style="background:linear-gradient(155deg,#1f8a70,#0a3c31)">
+        <span class="sponsor-tag">Sponsor</span><strong>Kinesiología<br>Deportiva Sur</strong><em>Rehabilitación</em>
+      </a>
+      <a class="sponsor-tile reveal" href="#" style="background:linear-gradient(155deg,#3c4a8c,#141a33)">
+        <span class="sponsor-tag">Sponsor</span><strong>Seguros<br>del Norte</strong><em>Cotizá online</em>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="band band-dark cta-band" id="unite">
+  <div class="wrap">
+    <p class="sec-kicker" style="justify-content:center">Unite ahora</p>
+    <h2>¿Te sumás al club?</h2>
+    <p>Escribinos y te contamos de entrenamientos, categorías e inscripciones.</p>
+    <a class="btn btn-red" href="#contacto">Escribinos</a>
+  </div>
+</section>
+
+<!-- ================= CONTACTO ================= -->
+<section class="band band-paper" id="contacto">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="sec-kicker">Contacto</p>
+        <h2>Hablemos</h2>
+      </div>
+    </div>
+
+    <div class="contact-panel reveal">
+      <ul class="contact-list">
+        <li>
+          <span class="lbl">WhatsApp</span>
+          <a class="val" href="#">+54 9 3704 123 456</a>
+        </li>
+        <li>
+          <span class="lbl">Correo electrónico</span>
+          <a class="val" href="#">contacto@cisformosa.org</a>
+        </li>
+        <li>
+          <span class="lbl">Dirección</span>
+          <span class="val">Formosa, Argentina</span>
+        </li>
+        <li>
+          <span class="lbl">Redes sociales</span>
+          <span class="contact-social">
+            <a href="#" aria-label="Facebook del club"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.4 21v-7.2h2.4l.4-2.8h-2.8V9.2c0-.8.2-1.4 1.4-1.4h1.5V5.3c-.3 0-1.2-.1-2.2-.1-2.2 0-3.6 1.3-3.6 3.7v2.1H8.1v2.8h2.4V21h2.9Z"/></svg></a>
+            <a href="#" aria-label="WhatsApp del club"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2.5A9.5 9.5 0 0 0 3.7 16.6L2.5 21.5l5-1.2a9.5 9.5 0 1 0 4.54-17.8Zm0 1.8a7.7 7.7 0 0 1 0 15.4 7.6 7.6 0 0 1-3.9-1.1l-.3-.2-2.9.7.7-2.8-.2-.3a7.7 7.7 0 0 1 6.6-11.7Zm-3 3.4c-.2 0-.5.1-.7.3-.3.3-1 .9-1 2.1s1 2.4 1.1 2.6c.1.2 1.9 3 4.7 4 .7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3l-1.9-.9c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a7.6 7.6 0 0 1-2.2-1.4 8.3 8.3 0 0 1-1.5-1.9c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.2-.3.2-.5s0-.4-.1-.5l-.8-1.9c-.2-.4-.4-.4-.6-.4h-.5Z"/></svg></a>
+            <a href="#" aria-label="Instagram del club"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r="1"/></svg></a>
+          </span>
+        </li>
+      </ul>
+
+      <div class="contact-crest">
+        <img src="assets/escudo.jpg" alt="Escudo de CIS Formosa" width="230" height="264">
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<!-- Vista: Equipos ================= -->
+<div class="view" data-view="equipos" id="equipos" hidden>
+
+<section class="page-hero">
+  <div class="hero-clip" aria-hidden="true">
+    <div class="hero-bg"></div>
+    <svg class="hero-net" viewBox="0 0 900 800" preserveAspectRatio="xMidYMid slice">
+      <g stroke="rgba(255,255,255,.13)" fill="none" stroke-width="1">
+        <path d="M120 0V800M220 0V800M320 0V800M420 0V800M520 0V800M620 0V800M720 0V800M820 0V800"/>
+        <path d="M0 120H900M0 220H900M0 320H900M0 420H900M0 520H900M0 620H900M0 720H900"/>
+      </g>
+      <circle cx="620" cy="330" r="210" stroke="rgba(255,255,255,.1)" stroke-width="2" fill="none"/>
+    </svg>
+    <div class="hero-word">EQUIPOS</div>
+  </div>
+  <div class="page-hero-inner">
+    <p class="hero-kicker"><i aria-hidden="true"></i> Nuestras categorías</p>
+    <h1>Equipos</h1>
+  </div>
+</section>
+
+<section class="band band-white">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="sec-kicker">Vóley</p>
+        <h2>Nuestros equipos</h2>
+        <p>De la escuelita a la primera. Cada categoría entrena en la sede y compite en el torneo oficial.</p>
+      </div>
+    </div>
+
+    <div class="team-grid">
+
+      <article class="team reveal">
+        <button class="team-media" data-art="linear-gradient(150deg,#1d4e89,#0b1729)" data-title="Primera división" data-meta="Torneo Oficial · 18 jugadoras" aria-label="Ampliar foto de Primera">
+          <span class="team-photo" style="background:linear-gradient(150deg,#1d4e89,#0b1729)">
+            <span class="art-mark" aria-hidden="true">CIS</span>
+            <span class="art-label">FOTO</span>
+          </span>
+        </button>
+        <span class="team-name">Primera</span>
+        <span class="team-sub">Torneo Oficial</span>
+      </article>
+
+      <article class="team reveal">
+        <button class="team-media" data-art="linear-gradient(150deg,#7a1a24,#2a070c)" data-title="Reserva" data-meta="Torneo Oficial · 14 jugadoras" aria-label="Ampliar foto de Reserva">
+          <span class="team-photo" style="background:linear-gradient(150deg,#7a1a24,#2a070c)">
+            <span class="art-mark" aria-hidden="true">CIS</span>
+            <span class="art-label">FOTO</span>
+          </span>
+        </button>
+        <span class="team-name">Reserva</span>
+        <span class="team-sub">Torneo Oficial</span>
+      </article>
+
+      <article class="team reveal">
+        <button class="team-media" data-art="url('assets/equipo.jpg') center 32%/cover no-repeat" data-title="Sub-16" data-meta="Formativas · 16 jugadoras" aria-label="Ampliar foto de Sub-16">
+          <span class="team-photo" style="background-image:url('assets/equipo.jpg');background-size:cover;background-position:center 32%"></span>
+        </button>
+        <span class="team-name">Sub-16</span>
+        <span class="team-sub">Formativas</span>
+      </article>
+
+      <article class="team reveal">
+        <button class="team-media" data-art="linear-gradient(150deg,#1f8a70,#083a2f)" data-title="Sub-14" data-meta="Formativas · 15 jugadoras" aria-label="Ampliar foto de Sub-14">
+          <span class="team-photo" style="background:linear-gradient(150deg,#1f8a70,#083a2f)">
+            <span class="art-mark" aria-hidden="true">CIS</span>
+            <span class="art-label">FOTO</span>
+          </span>
+        </button>
+        <span class="team-name">Sub-14</span>
+        <span class="team-sub">Formativas</span>
+      </article>
+
+      <article class="team reveal">
+        <button class="team-media" data-art="linear-gradient(150deg,#8a4b0c,#3a1f04)" data-title="Sub-12" data-meta="Formativas · 12 jugadoras" aria-label="Ampliar foto de Sub-12">
+          <span class="team-photo" style="background:linear-gradient(150deg,#8a4b0c,#3a1f04)">
+            <span class="art-mark" aria-hidden="true">CIS</span>
+            <span class="art-label">FOTO</span>
+          </span>
+        </button>
+        <span class="team-name">Sub-12</span>
+        <span class="team-sub">Formativas</span>
+      </article>
+
+      <article class="team reveal">
+        <button class="team-media" data-art="linear-gradient(150deg,#3c4a8c,#141a33)" data-title="Mini" data-meta="Escuelita · 10 jugadoras" aria-label="Ampliar foto de Mini">
+          <span class="team-photo" style="background:linear-gradient(150deg,#3c4a8c,#141a33)">
+            <span class="art-mark" aria-hidden="true">CIS</span>
+            <span class="art-label">FOTO</span>
+          </span>
+        </button>
+        <span class="team-name">Mini</span>
+        <span class="team-sub">Escuelita</span>
+      </article>
+
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- Vista: Partidos ================= -->
+<div class="view" data-view="partidos" id="youtube" hidden>
+<section class="band band-dark">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="sec-kicker">Partidos completos</p>
+        <h2>Vóley en YouTube</h2>
+        <p>Los partidos enteros, sin cortes. Se ven acá y se abren en el canal del club.</p>
+      </div>
+      <a class="sec-link" href="#">Ver el canal →</a>
+    </div>
+
+    <div class="yt-grid">
+      <a class="yt-card reveal" href="#">
+        <div class="yt-thumb" style="background:linear-gradient(150deg,#1d4e89,#0a1b33)">
+          <span class="yt-play" aria-hidden="true"></span>
+          <span class="yt-dur">1:52:30</span>
+        </div>
+        <div class="yt-body">
+          <h3>Final Copa Formosa: partido completo</h3>
+          <p class="yt-meta">Primera división · 10 de diciembre</p>
+        </div>
+      </a>
+      <a class="yt-card reveal" href="#">
+        <div class="yt-thumb" style="background:linear-gradient(150deg,#7a1a24,#2a070c)">
+          <span class="yt-play" aria-hidden="true"></span>
+          <span class="yt-dur">24:08</span>
+        </div>
+        <div class="yt-body">
+          <h3>Sub-16 vs. Rivadavia: los mejores puntos</h3>
+          <p class="yt-meta">Formativas · 6 de diciembre</p>
+        </div>
+      </a>
+      <a class="yt-card reveal" href="#">
+        <div class="yt-thumb" style="background:linear-gradient(150deg,#1f8a70,#08382d)">
+          <span class="yt-play" aria-hidden="true"></span>
+          <span class="yt-dur">6:40</span>
+        </div>
+        <div class="yt-body">
+          <h3>Entrevista a la capitana tras el título</h3>
+          <p class="yt-meta">Entrevistas · 2 de diciembre</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- Vista: Estadísticas ================= -->
+<div class="view" data-view="estadisticas" id="estadisticas" hidden>
+<section class="band band-white">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="sec-kicker">Números del club</p>
+        <h2>Estadísticas <span class="badge-ver">v1.1</span></h2>
+        <p>Puntos, rankings y campaña de cada jugadora. Vista previa del módulo que va en la próxima entrega.</p>
+      </div>
+      <a class="sec-link" href="#">Ver todo →</a>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-cards reveal">
+        <div class="stat-card"><strong>128</strong><span>Partidos</span></div>
+        <div class="stat-card"><strong>64</strong><span>Jugadoras</span></div>
+        <div class="stat-card"><strong>8</strong><span>Temporadas</span></div>
+      </div>
+      <div class="panel reveal">
+        <h3>Máximas anotadoras · Primera</h3>
+        <table>
+          <thead><tr><th>Jugadora</th><th class="num">Puntos</th></tr></thead>
+          <tbody>
+            <tr><td>María Ledesma</td><td class="num">184</td></tr>
+            <tr><td>Julieta Cabrera</td><td class="num">171</td></tr>
+            <tr><td>Romina Ayala</td><td class="num">158</td></tr>
+            <tr><td>Camila Ríos</td><td class="num">149</td></tr>
+            <tr><td>Antonella Vega</td><td class="num">143</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="note">
+      Este módulo se carga por partido (totales por jugadora), nunca punto por punto.
+      Queda para la v1.1 y su modelo de datos se diseña junto con el resto.
+    </p>
+  </div>
+</section>
+</div>
+</main>
+
+<!-- ================= PIE FIJO ================= -->
+<footer class="bottombar">
+  <span class="copy"><b>CIS Formosa</b> · Vóley</span>
+  <nav class="foot-links" aria-label="Enlaces del club">
+    <a href="#">Información</a>
+    <a href="#" class="social" aria-label="Facebook del club">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.4 21v-7.2h2.4l.4-2.8h-2.8V9.2c0-.8.2-1.4 1.4-1.4h1.5V5.3c-.3 0-1.2-.1-2.2-.1-2.2 0-3.6 1.3-3.6 3.7v2.1H8.1v2.8h2.4V21h2.9Z"/></svg>
+    </a>
+    <a href="#" class="social" aria-label="WhatsApp del club">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2.5A9.5 9.5 0 0 0 3.7 16.6L2.5 21.5l5-1.2a9.5 9.5 0 1 0 4.54-17.8Zm0 1.8a7.7 7.7 0 0 1 0 15.4 7.6 7.6 0 0 1-3.9-1.1l-.3-.2-2.9.7.7-2.8-.2-.3a7.7 7.7 0 0 1 6.6-11.7Zm-3 3.4c-.2 0-.5.1-.7.3-.3.3-1 .9-1 2.1s1 2.4 1.1 2.6c.1.2 1.9 3 4.7 4 .7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3l-1.9-.9c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a7.6 7.6 0 0 1-2.2-1.4 8.3 8.3 0 0 1-1.5-1.9c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.2-.3.2-.5s0-.4-.1-.5l-.8-1.9c-.2-.4-.4-.4-.6-.4h-.5Z"/></svg>
+    </a>
+    <a href="#" class="social" aria-label="Twitter / X del club">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </a>
+    <a href="#" class="social" aria-label="Instagram del club">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r="1"/></svg>
+    </a>
+  </nav>
+</footer>
+
+<!-- ================= LIGHTBOX ================= -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Vista ampliada">
+  <div class="lightbox-inner">
+    <div class="lightbox-media" id="lbMedia">
+      <button class="lightbox-close" id="lbClose" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="lightbox-cap"><b id="lbTitle"></b><span id="lbMeta"></span></div>
+  </div>
+</div>
+
+<p class="proto" id="protoTag" title="Clic para ocultar">Prototipo v0.5 · datos de ejemplo</p>
+
+<script>
+/* ============================================================
+   Prototipo: datos de ejemplo y comportamiento de la interfaz.
+   No hay backend, no hay persistencia. Solo demuestra la UX.
+   ============================================================ */
+document.documentElement.classList.add('js');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const VOL = '<span class="art-mark" aria-hidden="true">CIS</span>';
+
+const POSTS = [
+  {tipo:'Partido', titulo:'Independencia 3 – 1 Rivadavia: triunfo en casa', fecha:'12 de diciembre', resumen:'Con un cierre ajustado en el cuarto set, la primera se quedó con los tres puntos y sigue en la pelea por el título.', media:'14 fotos · 2 videos', art:'linear-gradient(150deg,#1d4e89,#0b1729)'},
+  {tipo:'Video', titulo:'El tie-break de la final, completo', fecha:'10 de diciembre', resumen:'Los últimos 15 puntos del partido, con la reacción desde el banco y el festejo final.', media:'1 video · 4:12', art:'linear-gradient(150deg,#d62839,#5a0b14)'},
+  {tipo:'Evento', titulo:'Cena aniversario: 38 años del club', fecha:'8 de diciembre', resumen:'Más de 200 personas en la sede. Reconocimiento a los fundadores y a la comisión directiva.', media:'32 fotos', art:'linear-gradient(150deg,#8a4b0c,#3a1f04)'},
+  {tipo:'Formativas', titulo:'Sub-16 debutó con victoria en el regional', fecha:'6 de diciembre', resumen:'Primer partido oficial del equipo formativo después de la pretemporada.', media:'9 fotos · 1 video', art:'linear-gradient(150deg,#1f8a70,#083a2f)', foto:'assets/equipo.jpg'},
+  {tipo:'Partido', titulo:'Reserva: empate en sets pero victoria en el global', fecha:'4 de diciembre', resumen:'El equipo de reserva sostuvo la diferencia y se llevó el punto bonus del torneo.', media:'11 fotos', art:'linear-gradient(150deg,#3c4a8c,#141a33)'},
+  {tipo:'Video', titulo:'Entrevista al capitán: "Este equipo no se rinde"', fecha:'2 de diciembre', resumen:'Charla de vestuario después del partido más difícil del semestre.', media:'1 video · 6:40', art:'linear-gradient(150deg,#2f6fb0,#0d2440)'},
+];
+
+/* --- Render de una publicación --- */
+function cardHTML(p){
+  const isVideo = p.tipo === 'Video';
+  const play = isVideo ? '<span class="play" aria-hidden="true"><span></span></span>' : '';
+  const esFoto = !!p.foto;
+  const estilo = esFoto
+    ? `background-image:url('${p.foto}');background-size:cover;background-position:center 32%`
+    : `background:${p.art}`;
+  const marca = esFoto ? '' : VOL;
+  return `
+    <article class="card">
+      <button class="card-media" aria-label="Ampliar: ${p.titulo}">
+        <span class="art${esFoto ? ' has-foto' : ''}" style="${estilo}">${marca}</span>
+        <span class="badge-type${isVideo ? ' is-video' : ''}">${p.tipo}</span>
+        ${play}
+        <span class="art-label">${isVideo ? 'VIDEO' : 'FOTO'}</span>
+      </button>
+      <div class="card-body">
+        <div class="card-meta">
+          <span>${p.fecha}</span><span class="sep"></span><span>CIS Formosa</span>
+        </div>
+        <h3>${p.titulo}</h3>
+        <p>${p.resumen}</p>
+        <div class="card-foot">
+          <span class="gall"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 15 5-4 4 3 3-2 6 5"/></svg>${p.media}</span>
+          <a class="read" href="#" aria-label="Leer ${p.titulo}">Leer</a>
+        </div>
+      </div>
+    </article>`;
+}
+
+/* --- Scroll infinito simulado --- */
+const itemsEl = document.getElementById('items');
+const sentinel = document.getElementById('sentinel');
+const sentinelText = document.getElementById('sentinelText');
+let page = 0;
+const MAX_PAGES = 4;
+
+function addBatch(){
+  const holder = document.createElement('div');
+  holder.innerHTML = POSTS.map(cardHTML).join('');
+  [...holder.children].forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(14px)';
+    el.style.transition = 'opacity .45s ease, transform .45s ease';
+    setTimeout(() => { el.style.opacity = '1'; el.style.transform = 'none'; }, 40 + i * 55);
+    itemsEl.append(el);
+  });
+  page++;
+  if (page >= MAX_PAGES){
+    sentinel.classList.add('is-done');
+    sentinelText.textContent = 'Fin del prototipo · en el sitio real, la galería sigue con las publicaciones anteriores';
+    observer.disconnect();
+  }
+}
+const observer = new IntersectionObserver((entries) => {
+  if (entries.some(e => e.isIntersecting)) setTimeout(addBatch, 320);
+}, {rootMargin: '300px'});
+addBatch();
+observer.observe(sentinel);
+
+/* --- Menú móvil --- */
+const burger = document.getElementById('burger');
+const nav = document.getElementById('nav');
+burger.addEventListener('click', () => {
+  const open = nav.classList.toggle('is-open');
+  burger.setAttribute('aria-expanded', String(open));
+  burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+});
+
+/* --- Lightbox --- */
+const lb = document.getElementById('lightbox');
+const lbMedia = document.getElementById('lbMedia');
+let lastFocus = null;
+itemsEl.addEventListener('click', (e) => {
+  const btn = e.target.closest('.card-media');
+  if (!btn) return;
+  const card = btn.closest('.card');
+  const p = POSTS.find(x => card.querySelector('h3').textContent === x.titulo);
+  lbMedia.style.background = p && p.foto ? `url('${p.foto}') center/cover no-repeat` : (p ? p.art : '#0b1729');
+  lbMedia.innerHTML = '<button class="lightbox-close" id="lbClose" aria-label="Cerrar">✕</button>' + VOL;
+  document.getElementById('lbTitle').textContent = p ? p.titulo : '';
+  document.getElementById('lbMeta').textContent = p ? p.fecha + ' · ' + p.media : '';
+  lb.hidden = false;
+  lastFocus = btn;
+  lbMedia.querySelector('#lbClose').addEventListener('click', closeLb);
+  lbMedia.querySelector('#lbClose').focus();
+});
+function closeLb(){ lb.hidden = true; if (lastFocus) lastFocus.focus(); }
+lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
+
+/* --- Lightbox de equipos --- */
+document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.team-media');
+    if (!btn) return;
+    lbMedia.style.background = btn.dataset.art;
+    lbMedia.innerHTML = '<button class="lightbox-close" id="lbClose" aria-label="Cerrar">✕</button>' + VOL;
+    document.getElementById('lbTitle').textContent = btn.dataset.title;
+    document.getElementById('lbMeta').textContent = btn.dataset.meta;
+    lb.hidden = false;
+    lastFocus = btn;
+    lbMedia.querySelector('#lbClose').addEventListener('click', closeLb);
+    lbMedia.querySelector('#lbClose').focus();
+});
+
+/* --- Chips (solo estado visual en el prototipo) --- */
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', 'false'));
+    chip.setAttribute('aria-pressed', 'true');
+  });
+});
+
+/* --- Aparición al hacer scroll --- */
+const revealEls = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window && !reduce){
+  const ro = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting){ en.target.classList.add('in'); ro.unobserve(en.target); }
+    });
+  }, {threshold: .12});
+  revealEls.forEach(el => ro.observe(el));
+} else {
+  revealEls.forEach(el => el.classList.add('in'));
+}
+
+// Red de seguridad: si el observer no dispara, el contenido se muestra igual.
+setTimeout(() => revealEls.forEach(el => el.classList.add('in')), 1500);
+
+/* --- Vistas (Inicio / Partidos / Estadísticas) --- */
+const views = [...document.querySelectorAll('.view')];
+function showView(name){
+  let target = views.find(v => v.dataset.view === name);
+  if (!target){ name = 'inicio'; target = views.find(v => v.dataset.view === 'inicio'); }
+  views.forEach(v => { v.hidden = v !== target; });
+  document.querySelectorAll('.nav a[data-nav]').forEach(a => {
+    if (a.dataset.tab === 'true') a.classList.toggle('is-active', a.dataset.nav === name);
+  });
+  target.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  const abrirMenu = document.getElementById('nav');
+  if (abrirMenu.classList.contains('is-open')) abrirMenu.classList.remove('is-open');
+  window.scrollTo({top: 0, behavior: reduce ? 'auto' : 'smooth'});
+}
+document.querySelectorAll('[data-nav]').forEach(a => {
+  a.addEventListener('click', (e) => {
+    e.preventDefault();
+    showView(a.dataset.nav);
+    history.replaceState(null, '', '#' + a.dataset.nav);
+    if (a.dataset.anchor){
+      const destino = document.getElementById(a.dataset.anchor);
+      if (destino) setTimeout(() => destino.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}), 60);
+    }
+  });
+});
+window.addEventListener('hashchange', () => {
+  const h = location.hash.replace('#', '');
+  if (views.some(v => v.dataset.view === h)) showView(h);
+});
+const hashInicial = location.hash.replace('#', '');
+if (views.some(v => v.dataset.view === hashInicial)) {
+  showView(hashInicial);
+  setTimeout(() => window.scrollTo(0, 0), 0);
+}
+
+/* --- Etiqueta de prototipo --- */
+document.getElementById('protoTag').addEventListener('click', (e) => { e.currentTarget.hidden = true; });
+</script>
+</body>
+</html>
