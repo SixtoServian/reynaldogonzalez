@@ -1,0 +1,70 @@
+name: Deploy prototype
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/prototipo/v2.0/**'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-prototype
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare deploy folder
+        run: |
+          mkdir -p deploy/assets
+          cp docs/prototipo/v2.0/index.html deploy/
+          cp docs/prototipo/v2.0/club.html deploy/
+          cp docs/prototipo/v2.0/actividades.html deploy/
+          cp docs/prototipo/v2.0/eventos.html deploy/
+          cp docs/prototipo/v2.0/admin.html deploy/
+          cp docs/prototipo/v2.0/diagnostico.html deploy/
+          cp docs/prototipo/v2.0/campus.css deploy/
+          cp -r docs/prototipo/v2.0/assets/. deploy/assets/
+
+      - name: Check deploy key
+        id: key
+        env:
+          PROTO_SSH_KEY: ${{ secrets.PROTO_SSH_KEY }}
+        run: |
+          if [ -n "$PROTO_SSH_KEY" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::PROTO_SSH_KEY no está configurado; deploy omitido."
+          fi
+
+      - name: Install deploy key
+        if: steps.key.outputs.available == 'true'
+        env:
+          PROTO_SSH_KEY: ${{ secrets.PROTO_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$PROTO_SSH_KEY" > ~/.ssh/proto_deploy
+          chmod 600 ~/.ssh/proto_deploy
+          ssh-keyscan -p 22114 cis-for.sytes.net >> ~/.ssh/known_hosts
+
+      - name: Deploy by rsync
+        if: steps.key.outputs.available == 'true'
+        run: |
+          rsync -az --delete \
+            -e "ssh -p 22114 -i ~/.ssh/proto_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            deploy/ deployproto@cis-for.sytes.net:/var/www/prototipo/
+
+      - name: Verify
+        if: steps.key.outputs.available == 'true'
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' https://cis-for.sytes.net/)
+          test "$code" = "200"

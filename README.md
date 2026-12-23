@@ -1,7 +1,7 @@
 # Campus de Vóley Reynaldo González — Club Independencia Star
 
 **Cliente:** Campus de Vóley Reynaldo González / Club Independencia Star  
-**Estado:** documentación / preimplementación. El código de producto todavía no empezó. Servidor Cloud configurado y dominio con HTTPS y página provisional; aplicación Laravel pendiente de deploy.  
+**Estado:** documentación / preimplementación. El código de producto todavía no empezó. Servidor Cloud configurado, CI listo y dominio con HTTPS y página provisional; aplicación Laravel pendiente de deploy. CD del prototipo pendiente de cargar el secret en GitHub.  
 **Prototipo vigente:** v2.1  
 **Backlog vigente:** v0.2 (24 HUs)  
 **Tipo de repositorio:** interno de la empresa. El cliente accede al producto, no a este repositorio.  
@@ -32,16 +32,18 @@ No incluye (por ahora):
 
 ## 2. Stack
 
-- Laravel 13.17 / PHP 8.5 en producción (local 8.4).
+- Laravel 13.49 / PHP 8.5 en producción (servidor 8.5.4, local 8.5.13).
 - Blade + Tailwind CSS 4 + Vite.
 - Base de datos local con SQLite; producción **PostgreSQL 18** (no MySQL/MariaDB).
 - Nginx + PHP-FPM.
 - Repositorio GitHub privado.
-- CI/CD previsto con GitHub Actions y staging en Proxmox casero.
+- CI con GitHub Actions: PHP 8.5, Node 22, tests SQLite, migraciones PostgreSQL 18, Pint, `composer audit` y build de Vite.
+- CD del prototipo con GitHub Actions hacia `cis-for.sytes.net` (secret `PROTO_SSH_KEY`).
 
 ## 3. Documentación
 
 - [`docs/04-backlog-hus.md`](docs/04-backlog-hus.md) — HUs, criterios de aceptación y decisiones.
+- [`docs/hus/`](docs/hus/README.md) — HUs en ejecución (I-01 CI, I-02 CD del prototipo).
 - [`docs/05-ficha-datos-cliente.md`](docs/05-ficha-datos-cliente.md) — datos que debe completar el cliente.
 - [`docs/01-brief-cliente.md`](docs/01-brief-cliente.md) — brief.
 - [`docs/00-fase-0-entrevista.md`](docs/00-fase-0-entrevista.md) — descubrimiento.
@@ -102,6 +104,7 @@ composer audit
 - **Seguridad:** root solo con llave; contraseña SSH deshabilitada; UFW; fail2ban; Postfix deshabilitado.
 - **Dominio:** `reynaldogonzalez.com.ar` y `www` con HTTPS y renovación automática.
 - **Usuario de deploy:** `deploy` (con llave).
+- **Prototipo/staging:** `https://cis-for.sytes.net` (VM del Proxmox casero; usuario de CD `deployproto`).
 
 ## 6. Estado del proyecto
 
@@ -110,13 +113,16 @@ composer audit
 - Backlog: v0.2, con HUs condicionales a cerrar.
 - MER, ADR y SOW: pendientes de cerrar antes de implementar.
 - Repositorio: inicializado.
-- CI/CD: a configurar.
+- CI: workflow `.github/workflows/ci.yml` creado; primer run pendiente de verificación en GitHub.
+- CD del prototipo: workflow `.github/workflows/deploy-prototype.yml` creado; pendiente cargar `PROTO_SSH_KEY` en GitHub.
+- CD de producción y deploy de la app Laravel: pendientes.
 - Servidor: configurado; página provisional con HTTPS.
 - Aplicación Laravel: pendiente de deploy.
 
 ## 7. Seguridad
 
-- No commitear `.env`, bases de datos locales, llaves, backups ni credenciales.
+- No commitear `.env`, bases de datos locales, llaves, backups, credenciales ni perfiles de navegador (cookies/sesiones).
+- El perfil `.ref-prof` que se había subido por error fue eliminado del árbol y de todo el historial; se agregó a `.gitignore`. Si ese navegador tenía sesiones abiertas, conviene rotar sus contraseñas.
 - El cliente no recibe root; recibe dos cuentas de administrador del panel.
 - No hay formularios públicos sin aprobación, antispam y análisis de privacidad.
 - La seguridad se revisa en cada PR (SQL injection, XSS, CSRF, archivos, permisos, rate limit).

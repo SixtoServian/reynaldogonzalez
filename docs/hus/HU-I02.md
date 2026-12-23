@@ -1,0 +1,52 @@
+# HU-I02 · CD del prototipo / staging
+
+**Épica:** Infraestructura, CI y seguridad  
+**Prioridad:** M · **Release:** v1  
+**Estado:** En progreso — usuario y llave de deploy configurados; falta cargar el secret en GitHub y ejecutar el primer deploy verde  
+**Última actualización:** 2026-12-22
+
+## Como
+
+Equipo técnico.
+
+## Quiero
+
+Que cada cambio aprobado del prototipo se publique automáticamente en la VM de staging, sin copias manuales sobre archivos.
+
+## Para
+
+Tener una página de prototipo actualizada y auditable, separada de producción.
+
+## Contexto
+
+- Destino: `https://cis-for.sytes.net` (VM del Proxmox casero, puerto SSH `22114`).
+- Usuario de deploy dedicado: `deployproto`; solo escribe en `/var/www/prototipo`; no tiene sudo.
+- La llave pública está en `/home/deployproto/.ssh/authorized_keys`.
+- La llave privada está en la máquina local: `~/.ssh/id_ed25519_proto_gh` (no se agrega al repo).
+- GitHub Actions usa el secret `PROTO_SSH_KEY`.
+
+## Criterios de aceptación
+
+- [x] Usuario de deploy con permisos mínimos y llave dedicada.
+- [x] Workflow [`.github/workflows/deploy-prototype.yml`](../../.github/workflows/deploy-prototype.yml) creado.
+- [x] Deploy con `rsync -az --delete` de un conjunto explícito de archivos web; no se publican capturas ni documentación interna.
+- [x] Ruta y puerto de destino documentados.
+- [ ] Secret `PROTO_SSH_KEY` cargado en GitHub.
+- [ ] Un push a `main` que modifique `docs/prototipo/v2.0/**` (o una ejecución manual) deja el sitio actualizado y el job verde.
+- [ ] Verificación HTTPS posterior al deploy.
+- [ ] Base de datos y app Laravel en staging (pendiente de las HUs funcionales).
+- [ ] Producción con backups fuera del servidor, monitoreo y Cloudflare (HU-I03).
+
+## Evidencia
+
+- Sitio actual: `https://cis-for.sytes.net` (prototipo v2.1).
+- Archivos publicados: `index.html`, `club.html`, `actividades.html`, `eventos.html`, `admin.html`, `diagnostico.html`, `campus.css` y `assets/`.
+- Acceso de deploy probado con `deployproto` y la llave dedicada.
+- Workflow sin secretos embebidos.
+
+## Pendiente operativo
+
+1. En GitHub: **Settings → Secrets and variables → Actions → New repository secret**.
+2. Nombre: `PROTO_SSH_KEY`; valor: contenido completo de `~/.ssh/id_ed25519_proto_gh` (incluidas las líneas BEGIN/END).
+3. Ejecutar el workflow **Deploy prototype** manualmente para el primer deploy.
+4. Confirmar que `https://cis-for.sytes.net` responde y que `/var/www/prototipo` muestra la versión esperada.

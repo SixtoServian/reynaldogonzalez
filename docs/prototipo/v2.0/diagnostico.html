@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Diagnóstico · CIS Formosa (prototipo)</title>
+<style>
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#0a1628;color:#fff;padding:20px}
+  h1{font-family:Georgia,serif;font-size:22px;margin:0 0 6px}
+  p{font-size:13px;line-height:1.5;color:#b9c9dd;margin:0 0 16px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.12);vertical-align:top}
+  th{width:44%;color:#8fa7c1;font-weight:600}
+  code{word-break:break-all;font-size:12px;color:#ffd98a}
+  .ok{color:#7fe0c0}.bad{color:#ff8b99}
+</style>
+</head>
+<body>
+<h1>Diagnóstico del navegador</h1>
+<p>Esta página no es parte del sitio: sirve para ver por qué tu navegador muestra el prototipo distinto.
+Mandale una captura de esto a quien te lo pasó.</p>
+<table id="datos"></table>
+<script>
+const rows = [];
+function add(k,v){ rows.push([k,v]); }
+add('Versión del prototipo', 'v1.2 (la etiqueta dorada abajo a la derecha debe decir PROTOTIPO V1.2)');
+add('Ancho de ventana (CSS px)', String(innerWidth));
+add('Alto de ventana (CSS px)', String(innerHeight));
+add('Zoom / densidad (devicePixelRatio)', String(devicePixelRatio));
+add('Escala visual (visualViewport.scale)', window.visualViewport ? String(visualViewport.scale) : 'no disponible');
+add('Pantalla (screen.width x height)', screen.width + ' x ' + screen.height);
+add('Navegador', navigator.userAgent);
+add('Idioma', navigator.language);
+add('¿Soporta aspect-ratio?', CSS.supports('aspect-ratio','4/5') ? '<span class="ok">sí</span>' : '<span class="bad">NO</span>');
+add('¿Soporta clamp()?', CSS.supports('width','clamp(1px,2vw,3px)') ? '<span class="ok">sí</span>' : '<span class="bad">NO</span>');
+add('¿Soporta variables CSS?', CSS.supports('color','var(--x)') ? '<span class="ok">sí</span>' : '<span class="bad">NO</span>');
+add('¿JavaScript activo?', '<span class="ok">sí</span> (estás viendo esto)');
+const img = new Image();
+img.onload = () => add('Imagen del escudo', '<span class="ok">carga</span> (' + img.naturalWidth + '×' + img.naturalHeight + ' px)');
+img.onerror = () => add('Imagen del escudo', '<span class="bad">NO carga</span>');
+img.src = 'assets/escudo.jpg';
+fetch(location.pathname.replace(/diagnostico\.html.*$/,'')).then(r => r.text()).then(t => add('HTML de la home', 'HTTP ' + r.status + ', ' + t.length + ' bytes, título: ' + (t.match(/<title>([^<]*)/)||[])[1])).catch(e => add('HTML de la home', 'error: ' + e));
+const tabla = document.getElementById('datos');
+setTimeout(() => {
+  tabla.innerHTML = rows.map(([k,v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('');
+}, 900);
+</script>
+</body>
+</html>
