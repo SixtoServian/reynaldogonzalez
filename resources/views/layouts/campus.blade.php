@@ -34,8 +34,8 @@
 
     <nav class="nav" id="nav" aria-label="Secciones del campus">
         <a href="{{ route('home') }}#inicio" @if (request()->routeIs('home')) class="is-active" aria-current="page" @endif>Inicio</a>
-        <a href="{{ route('home') }}#actividades">Actividades</a>
-        <a href="{{ route('home') }}#eventos">Eventos</a>
+        <a href="{{ route('activities.index') }}" @if (request()->routeIs('activities.*')) class="is-active" aria-current="page" @endif>Actividades</a>
+        <a href="{{ route('events.index') }}" @if (request()->routeIs('events.*')) class="is-active" aria-current="page" @endif>Eventos</a>
         <a href="{{ route('home') }}#contacto">Contacto</a>
     </nav>
 </header>

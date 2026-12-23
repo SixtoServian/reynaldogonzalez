@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ActivityController;
 use App\Http\Controllers\AdminActivityController;
 use App\Http\Controllers\AdminAdvertisementController;
 use App\Http\Controllers\AdminContactSettingsController;
@@ -10,10 +11,13 @@ use App\Http\Controllers\AdminLoginController;
 use App\Http\Controllers\AdminPasswordController;
 use App\Http\Controllers\AdminSocialLinkController;
 use App\Http\Controllers\ClubController;
+use App\Http\Controllers\EventController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
+Route::get('/actividades', [ActivityController::class, 'index'])->name('activities.index');
+Route::get('/eventos', [EventController::class, 'index'])->name('events.index');
 Route::get('/club', [ClubController::class, 'index'])->name('club.index');
 
 Route::get('/logincampus', [AdminLoginController::class, 'create'])->name('login');
