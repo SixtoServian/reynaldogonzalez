@@ -66,6 +66,13 @@ jobs:
           chmod 600 ~/.ssh/staging_deploy
           ssh-keyscan -p 22114 cis-for.sytes.net >> ~/.ssh/known_hosts
 
+      - name: Put app in maintenance mode
+        if: steps.key.outputs.available == 'true'
+        run: |
+          ssh -p 22114 -i ~/.ssh/staging_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            deployproto@cis-for.sytes.net \
+            'cd /var/www/cis-for && php artisan down --retry=30'
+
       - name: Deploy app
         if: steps.key.outputs.available == 'true'
         run: |
@@ -97,9 +104,16 @@ jobs:
         run: |
           ssh -p 22114 -i ~/.ssh/staging_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
             deployproto@cis-for.sytes.net \
-            'cd /var/www/cis-for && php artisan migrate --force && php artisan optimize'
+            'cd /var/www/cis-for && php artisan migrate --force && php artisan optimize && php artisan up'
 
       - name: Verify
         run: |
           code=$(curl -sS -o /dev/null -w '%{http_code}' https://cis-for.sytes.net/)
           test "$code" = "200"
+
+      - name: Bring app back up on failure
+        if: failure() && steps.key.outputs.available == 'true'
+        run: |
+          ssh -p 22114 -i ~/.ssh/staging_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            deployproto@cis-for.sytes.net \
+            'cd /var/www/cis-for && php artisan up' || true
