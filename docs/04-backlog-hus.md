@@ -464,7 +464,7 @@ El cliente pidió que las burbujas de actividades puedan ser próximos cursos y 
 - **Compatibilidad con el servidor:** PHP 8.5; PostgreSQL 18 en producción (Ubuntu 26.04); local PHP 8.4.27; acordar estándar.
 - **No** se almacenan fotos/videos propios en Actualidad; solo links/embeds.
 - **No** hay formularios públicos de inscripción al club; solo cursos si se aprueba.
-- **Capacidad:** soportar **1.000 usuarios** (⚠️ definir si son concurrentes o totales/mensuales). Si son concurrentes, incluir prueba de carga y estrategia de caché/CDN.
+- **Capacidad:** supuesto propuesto para el SOW: **1.000 usuarios registrados/totales, no 1.000 concurrentes**. Sin WebSockets en v1. La arquitectura actual (Nginx + PHP-FPM + PostgreSQL + CDN/caché) se dimensiona para tráfico de club; si el monitoreo o una prueba de carga muestran saturación, se escala verticalmente el Cloud Server y, si hace falta, se suma Redis. Confirmar el supuesto con el cliente en el SOW.
 - **Seguridad — inyección SQL:** todas las consultas mediante Eloquent/Query Builder con bindings; prohibido concatenar input en SQL; validación; errores SQL no expuestos; usuario de BD con privilegios mínimos; pruebas automáticas con payloads de inyección; si el SOP lo exige, pruebas OWASP.
 - **CI/CD:** CI con GitHub Actions; producción en Cloud Server DonWeb; CD del prototipo en `cis-for.sytes.net`. `main` sin branch protection por GitHub Free (ADR-003).
 
@@ -531,7 +531,7 @@ No cierres el SOW con el precio anterior (4–5 M) sin revisar este alcance: se 
 13. **Contenido inicial:** quién carga, cuándo, quién entrena a los administradores, fecha de lanzamiento.
 14. **Precio y plazo:** revalidar el SOW por el alcance agregado.
 15. **Nomenclatura:** el cliente dice "administrador"; el dev había pedido "operador". Propongo "Administrador" (contenido) y "Técnico" (dev) o confirmar.
-16. **Capacidad 1.000 usuarios:** ¿son concurrentes o totales/mensuales? Es el dato que falta para dimensionar la prueba de carga.
+16. **Capacidad 1.000 usuarios:** supuesto propuesto: registrados/totales, no concurrentes; pico a medir y escalado si hace falta. Confirmar con el cliente en el SOW.
 
 ### Documentos a completar por el cliente
 1. **Ficha de datos del campus y del CIS** (nombres, contactos, redes, CV, fotos, autorizaciones).

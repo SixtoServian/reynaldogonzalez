@@ -1,7 +1,7 @@
 # Campus de Vóley Reynaldo González — Club Independencia Star
 
 **Cliente:** Campus de Vóley Reynaldo González / Club Independencia Star  
-**Estado:** documentación / preimplementación. El código de producto todavía no empezó. Servidor Cloud configurado, CI listo y dominio con HTTPS y página provisional; aplicación Laravel pendiente de deploy. CD del prototipo pendiente de cargar el secret en GitHub.  
+**Estado:** documentación / preimplementación. El código de producto todavía no empezó. Servidor Cloud configurado, CI y CD del prototipo activos, dominio con HTTPS y página provisional; aplicación Laravel pendiente de deploy.  
 **Prototipo vigente:** v2.1  
 **Backlog vigente:** v0.2 (24 HUs)  
 **Tipo de repositorio:** interno de la empresa. El cliente accede al producto, no a este repositorio.  
@@ -20,7 +20,7 @@ El proyecto incluye:
 - Panel de administración con dos cuentas para el cliente.
 - Gestión de actividades, eventos, publicaciones, agenda, equipos, estadísticas, publicidad, contacto, CV y redes.
 - Protección contra inyección SQL, auditoría de acciones y backups.
-- Preparación para soportar **1.000 usuarios** (a definir: concurrentes o totales).
+- Preparación para soportar **1.000 usuarios** (supuesto propuesto: usuarios registrados/totales, no 1.000 concurrentes; si la medición lo exige, se escala el servidor).
 
 No incluye (por ahora):
 
@@ -114,8 +114,8 @@ composer audit
 - Backlog: v0.2, con HUs condicionales a cerrar.
 - MER, ADR y SOW: pendientes de cerrar antes de implementar.
 - Repositorio: inicializado.
-- CI: workflow `.github/workflows/ci.yml` creado; primer run pendiente de verificación en GitHub.
-- CD del prototipo: workflow `.github/workflows/deploy-prototype.yml` creado; pendiente cargar `PROTO_SSH_KEY` en GitHub.
+- CI: workflow `.github/workflows/ci.yml` activo y en verde (runs #1 y #2).
+- CD del prototipo: workflow `.github/workflows/deploy-prototype.yml` activo; Deploy prototype #2 en verde y `cis-for.sytes.net` verificado.
 - CD de producción y deploy de la app Laravel: pendientes.
 - Servidor: configurado; página provisional con HTTPS.
 - Aplicación Laravel: pendiente de deploy.

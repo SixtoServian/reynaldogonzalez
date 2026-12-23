@@ -2,7 +2,7 @@
 
 **Épica:** Infraestructura, CI y seguridad  
 **Prioridad:** M · **Release:** v1  
-**Estado:** En progreso — usuario y llave de deploy configurados; falta cargar el secret en GitHub y ejecutar el primer deploy verde  
+**Estado:** CD del prototipo cerrado (2026-12-22); la app Laravel y su base de staging quedan pendientes de las HUs funcionales  
 **Última actualización:** 2026-12-22
 
 ## Como
@@ -31,9 +31,9 @@ Tener una página de prototipo actualizada y auditable, separada de producción.
 - [x] Workflow [`.github/workflows/deploy-prototype.yml`](../../.github/workflows/deploy-prototype.yml) creado.
 - [x] Deploy con `rsync -az --delete` de un conjunto explícito de archivos web; no se publican capturas ni documentación interna.
 - [x] Ruta y puerto de destino documentados.
-- [ ] Secret `PROTO_SSH_KEY` cargado en GitHub.
-- [ ] Un push a `main` que modifique `docs/prototipo/v2.0/**` (o una ejecución manual) deja el sitio actualizado y el job verde.
-- [ ] Verificación HTTPS posterior al deploy.
+- [x] Secret `PROTO_SSH_KEY` cargado en GitHub.
+- [x] Una ejecución manual del workflow deja el sitio actualizado y el job verde (Deploy prototype #2).
+- [x] Verificación HTTPS posterior al deploy (`cis-for.sytes.net` responde 200).
 - [ ] Base de datos y app Laravel en staging (pendiente de las HUs funcionales).
 - [ ] Producción con backups fuera del servidor, monitoreo y Cloudflare (HU-I03).
 
@@ -42,6 +42,7 @@ Tener una página de prototipo actualizada y auditable, separada de producción.
 - Sitio actual: `https://cis-for.sytes.net` (prototipo v2.1).
 - Archivos publicados: `index.html`, `club.html`, `actividades.html`, `eventos.html`, `admin.html`, `diagnostico.html`, `campus.css` y `assets/`.
 - Acceso de deploy probado con `deployproto` y la llave dedicada.
+- GitHub Actions: CI #1/#2 en verde y Deploy prototype #2 en verde (2026-12-22).
 - Workflow sin secretos embebidos.
 
 ## Pendiente operativo

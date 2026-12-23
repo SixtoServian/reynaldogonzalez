@@ -1,8 +1,8 @@
-# HU-I01 · Repositorio público/privado y CI
+# HU-I01 · Repositorio privado y CI
 
 **Épica:** Infraestructura, CI y seguridad  
 **Prioridad:** M · **Release:** v1  
-**Estado:** En revisión — workflow creado; falta ver el primer run verde en GitHub Actions. `main` queda sin branch protection por decisión (GitHub Free; ver ADR-003).  
+**Estado:** Cerrada (2026-12-22) — CI verde. `main` queda sin branch protection por decisión (GitHub Free; ver ADR-003).  
 **Última actualización:** 2026-12-22
 
 ## Como
@@ -32,7 +32,7 @@ Asegurar que cada PR pase tests, estilo y auditoría de dependencias antes de in
 - [x] CI ejecuta tests del proyecto con SQLite, Pint y `composer audit`.
 - [x] CI compila los assets con Vite.
 - [x] CI hace un smoke test de migraciones contra PostgreSQL 18.
-- [ ] El primer run del workflow en GitHub Actions queda verde.
+- [x] El primer run del workflow en GitHub Actions queda verde (CI #1 y #2, 2026-12-22).
 - [x] Decisión (2026-12-22): se continúa con GitHub Free; **no se activa branch protection** en `main`. El control es por proceso (ramas, PR, CI y revisión). Ver [ADR-003](../06-adr-003-github-free.md).
 - [x] Secrets fuera del repo; `.env.example` se mantiene documentado.
 - [x] `.ref-prof` (perfil de navegador con cookies/credenciales) fue eliminado del árbol y del historial; se agregó a `.gitignore`.
