@@ -32,11 +32,15 @@
 
     <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">☰</button>
 
-    <nav class="nav" id="nav" aria-label="Secciones del campus">
-        <a href="{{ route('home') }}#inicio" @if (request()->routeIs('home')) class="is-active" aria-current="page" @endif>Inicio</a>
-        <a href="{{ route('activities.index') }}" @if (request()->routeIs('activities.*')) class="is-active" aria-current="page" @endif>Actividades</a>
-        <a href="{{ route('events.index') }}" @if (request()->routeIs('events.*')) class="is-active" aria-current="page" @endif>Eventos</a>
-        <a href="{{ route('home') }}#contacto">Contacto</a>
+    <nav class="nav" id="nav" aria-label="@yield('nav_label', 'Secciones del campus')">
+        @hasSection('nav')
+            @yield('nav')
+        @else
+            <a href="{{ route('home') }}#inicio" @if (request()->routeIs('home')) class="is-active" aria-current="page" @endif>Inicio</a>
+            <a href="{{ route('activities.index') }}" @if (request()->routeIs('activities.*')) class="is-active" aria-current="page" @endif>Actividades</a>
+            <a href="{{ route('events.index') }}" @if (request()->routeIs('events.*')) class="is-active" aria-current="page" @endif>Eventos</a>
+            <a href="{{ route('home') }}#contacto">Contacto</a>
+        @endif
     </nav>
 </header>
 
