@@ -1,10 +1,10 @@
 # ADR-002 — Cloud Server inicial: 2 vCPU / 2 GB / 20 GB, Ubuntu 26.04 LTS y PostgreSQL
 
 **Fecha:** 2026-12-22  
-**Estado:** Aceptado por el dueño del proyecto; compra realizada, pendiente de aprovisionamiento/configuración  
+**Estado:** Compra realizada; servidor aprovisionado; DNS configurado; pendiente cargar la llave SSH y completar la instalación  
 **Proyecto:** Campus de Vóley Reynaldo González / Club Independencia Star  
 **Relacionado:** ADR-001 (infraestructura VM), `docs/sop/README.md`  
-**Dominio:** `reynaldogonzalez.com.ar`
+**Dominio:** `reynaldogonzalez.com.ar` (A `@` → `201.32.138.220`; CNAME `www` → dominio; NS `ns3.hostmar.com` / `ns4.hostmar.com`). El correo no está incluido; si se pide, se cotiza aparte.
 
 ---
 
@@ -22,7 +22,8 @@ El dueño decidió arrancar con un **Cloud Server de DonWeb de 2 vCPU, 2 GB RAM,
 4. Stack: **Nginx + PHP 8.5 (PHP-FPM) + PostgreSQL + Laravel 13**. Sin NPM, Docker ni Node en producción; los assets se compilan en CI/Proxmox casero. No elegir las opciones “Laravel en Ubuntu 22.04”, “LEMP”, “LAMP”, CloudPanel/Easypanel/cPanel/Ferozo ni “PostgreSQL en Ubuntu 22.04”: instalan paneles/MySQL o versiones que no queremos.
 5. Usar el **Proxmox casero** para staging/CI/CD y builds. La producción va en el Cloud Server.
 6. Usar el dominio **`reynaldogonzalez.com.ar`** ya comprado, apuntando su DNS a la IP del servidor. El dominio gratis de la promo de DonWeb solo aplica a determinadas extensiones (`.ONLINE`, `.SITE`, `.WEBSITE`, `.STORE`, `.UNO`), no a `.com.ar`; consultar si se puede reclamar para otro dominio/staging.
-7. Cuando aparezca un segundo proyecto o el tráfico lo justifique, migrar a un **Proxmox dedicado** (64 GB RAM / 240 GB SSD) o a una VPS más grande. El Cloud Server puede quedar como staging, backup o servicio secundario.
+7. **Correo:** no se incluye configuración de casillas en este proyecto. Si el cliente lo pide más adelante, se cotiza y se desarrolla/configura aparte.
+8. Cuando aparezca un segundo proyecto o el tráfico lo justifique, migrar a un **Proxmox dedicado** (64 GB RAM / 240 GB SSD) o a una VPS más grande. El Cloud Server puede quedar como staging, backup o servicio secundario.
 
 ## Justificación
 
@@ -66,8 +67,11 @@ El dueño decidió arrancar con un **Cloud Server de DonWeb de 2 vCPU, 2 GB RAM,
 ## Pendiente
 
 - [ ] Confirmar compra del Cloud Server (2 vCPU / 2 GB / 20 GB) y elegir Ubuntu 26.04 LTS.
-- [ ] Configurar el dominio `reynaldogonzalez.com.ar` y SSL.
-- [ ] Instalar y endurecer Ubuntu 26.04, PHP 8.5, PostgreSQL 18, Nginx.
+- [x] Configurar el dominio `reynaldogonzalez.com.ar` (A/CNAME/NS en DonWeb; DNS delegado a hostmar).
+- [ ] Configurar SSL cuando el servidor esté instalado.
+- [ ] Cargar la llave SSH pública en `/root/.ssh/authorized_keys` (pendiente; la autenticación por llave todavía no entra).
+- [ ] Sacar snapshot inicial antes de instalar.
+- [ ] Instalar y endurecer Ubuntu 26.04, PHP 8.5, PostgreSQL 18, Nginx (pendiente de acceso SSH).
 - [ ] Conectar CI/CD y deploy de staging/producción.
 - [ ] Definir si “1.000 usuarios” son concurrentes o totales y medir.
 - [ ] Planificar upgrade (RAM/CPU/disco) o migración a dedicado.

@@ -51,6 +51,8 @@ No incluye (por ahora):
 - [`docs/prototipo/`](docs/prototipo/) — prototipos y registro de versiones.
 - [`docs/sop/README.md`](docs/sop/README.md) — SOP interno de la empresa (no compartir con el cliente).
 
+**Dominio:** `reynaldogonzalez.com.ar` → A `201.32.138.220`; CNAME `www`; NS `ns3.hostmar.com` / `ns4.hostmar.com`. El correo no está incluido; se cotiza aparte.
+
 ## 4. Cómo levantar el proyecto
 
 ### Requisitos
