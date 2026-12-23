@@ -47,7 +47,7 @@ Tener una página de prototipo actualizada y auditable, separada de producción.
 
 ## Pendiente operativo
 
-1. En GitHub: **Settings → Secrets and variables → Actions → New repository secret**.
-2. Nombre: `PROTO_SSH_KEY`; valor: contenido completo de `~/.ssh/id_ed25519_proto_gh` (incluidas las líneas BEGIN/END).
-3. Ejecutar el workflow **Deploy prototype** manualmente para el primer deploy.
-4. Confirmar que `https://cis-for.sytes.net` responde y que `/var/www/prototipo` muestra la versión esperada.
+1. App Laravel y base de datos de staging (cuando existan las HUs funcionales).
+2. Deploy de producción de la app y su CD (después de las HUs funcionales).
+3. Backups fuera del servidor, monitoreo y Cloudflare.
+4. Prueba de carga y medición de concurrencia para validar el supuesto de capacidad.
