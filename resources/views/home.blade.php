@@ -43,7 +43,7 @@
         @endif
 
         <div class="campus-main">
-            <section class="block" id="actividades">
+            <section class="content-block" id="actividades">
                 <div class="sec-head">
                     <div>
                         <p class="sec-kicker">Actividades</p>
@@ -66,7 +66,7 @@
                 @endif
             </section>
 
-            <section class="block" id="eventos">
+            <section class="content-block" id="eventos">
                 <div class="sec-head">
                     <div>
                         <p class="sec-kicker">Agenda</p>
@@ -101,7 +101,7 @@
                 @endif
             </section>
 
-            <section class="block" id="club">
+            <section class="content-block" id="club">
                 <div class="cis-band">
                     @if ($hero?->cisShield)
                         <img src="{{ $hero->cisShield->url() }}" alt="Escudo del Club Independencia Star" width="150" height="172">
@@ -120,7 +120,7 @@
                 </div>
             </section>
 
-            <section class="block" id="contacto">
+            <section class="content-block" id="contacto">
                 <div class="sec-head">
                     <div>
                         <p class="sec-kicker">Contacto</p>

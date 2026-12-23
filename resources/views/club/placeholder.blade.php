@@ -6,7 +6,7 @@
 @section('content')
     <main class="campus-body" id="contenido" style="grid-template-columns:minmax(0,1fr)">
         <div class="campus-main">
-            <section class="block">
+            <section class="content-block">
                 <div class="cis-band">
                     @if ($hero?->cisShield)
                         <img src="{{ $hero->cisShield->url() }}" alt="Escudo del Club Independencia Star" width="150" height="172">
