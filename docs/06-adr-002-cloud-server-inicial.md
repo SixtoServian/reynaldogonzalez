@@ -1,7 +1,7 @@
 # ADR-002 — Cloud Server inicial: 2 vCPU / 2 GB / 20 GB, Ubuntu 26.04 LTS y PostgreSQL
 
 **Fecha:** 2026-12-22  
-**Estado:** Compra realizada; servidor aprovisionado; DNS configurado; pendiente cargar la llave SSH y completar la instalación  
+**Estado:** Servidor configurado y operativo; dominio con HTTPS y página provisional; **pendiente el deploy de la aplicación Laravel y CI/CD**  
 **Proyecto:** Campus de Vóley Reynaldo González / Club Independencia Star  
 **Relacionado:** ADR-001 (infraestructura VM), `docs/sop/README.md`  
 **Dominio:** `reynaldogonzalez.com.ar` (A `@` → `201.32.138.220`; CNAME `www` → dominio; NS `ns3.hostmar.com` / `ns4.hostmar.com`). El correo no está incluido; si se pide, se cotiza aparte.
@@ -64,14 +64,27 @@ El dueño decidió arrancar con un **Cloud Server de DonWeb de 2 vCPU, 2 GB RAM,
 - DNS: si el dominio está en DonWeb, administrar en **Mis Servicios → Cloud & IaaS → Dominios y DNS**; si está en otro registrador, crear un registro A apuntando a la IP del servidor. Esperar propagación.
 - Verificar el precio final y el plazo de 12 meses antes de pagar.
 
+## Estado de ejecución (2026-12-22)
+
+- Hostname `vps-6818110-x`, IP `201.32.138.220`, SSH en puerto **5128**.
+- Ubuntu 26.04.1 LTS, kernel 7.0.0-48; 2 GB nominales (1.6 GiB visibles), disco 26 GB, swap 2 GB.
+- Nginx 1.28.3, PHP 8.5.4, PostgreSQL 18.7, Composer 2.9.5, Certbot 4.
+- Base `campusvoley`, usuario `campusvoley`; credenciales en `/root/campusvoley-db.env` (600, fuera del repo).
+- Root solo con llave; `PasswordAuthentication no`; `PermitRootLogin prohibit-password`. Usuario `deploy` creado con la misma llave.
+- UFW activo: 5128, 80, 443; fail2ban activo; Postfix deshabilitado; puerto 25 cerrado.
+- HTTPS con Let's Encrypt para `reynaldogonzalez.com.ar` y `www`; renovación automática; HSTS.
+- Página provisional en `/var/www/reynaldogonzalez/public`; la aplicación Laravel todavía no está desplegada.
+
 ## Pendiente
 
-- [ ] Confirmar compra del Cloud Server (2 vCPU / 2 GB / 20 GB) y elegir Ubuntu 26.04 LTS.
+- [x] Confirmar compra del Cloud Server (2 vCPU / 2 GB / 20 GB) y elegir Ubuntu 26.04 LTS.
 - [x] Configurar el dominio `reynaldogonzalez.com.ar` (A/CNAME/NS en DonWeb; DNS delegado a hostmar).
-- [ ] Configurar SSL cuando el servidor esté instalado.
-- [ ] Cargar la llave SSH pública en `/root/.ssh/authorized_keys` (pendiente; la autenticación por llave todavía no entra).
-- [ ] Sacar snapshot inicial antes de instalar.
-- [ ] Instalar y endurecer Ubuntu 26.04, PHP 8.5, PostgreSQL 18, Nginx (pendiente de acceso SSH).
-- [ ] Conectar CI/CD y deploy de staging/producción.
+- [x] Configurar SSL con Let's Encrypt para el dominio y www.
+- [x] Cargar la llave SSH pública en `/root/.ssh/authorized_keys`; autenticación por llave funcionando.
+- [x] Sacar snapshot inicial antes de instalar.
+- [x] Instalar y endurecer Ubuntu 26.04, PHP 8.5, PostgreSQL 18, Nginx.
+- [ ] Conectar CI/CD y deploy de la aplicación Laravel.
+- [ ] Configurar backup diario/offsite y probar restore.
+- [ ] Configurar monitoreo y alertas.
 - [ ] Definir si “1.000 usuarios” son concurrentes o totales y medir.
 - [ ] Planificar upgrade (RAM/CPU/disco) o migración a dedicado.

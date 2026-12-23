@@ -1,10 +1,11 @@
 # Campus de Vóley Reynaldo González — Club Independencia Star
 
 **Cliente:** Campus de Vóley Reynaldo González / Club Independencia Star  
-**Estado:** documentación / preimplementación. El código de producto todavía no empezó. Producción inicial prevista en Cloud Server DonWeb 2 vCPU / 2 GB / 20 GB (Ubuntu 26.04 LTS, PostgreSQL 18).  
+**Estado:** documentación / preimplementación. El código de producto todavía no empezó. Servidor Cloud configurado y dominio con HTTPS y página provisional; aplicación Laravel pendiente de deploy.  
 **Prototipo vigente:** v2.1  
 **Backlog vigente:** v0.2 (24 HUs)  
 **Tipo de repositorio:** interno de la empresa. El cliente accede al producto, no a este repositorio.  
+**Sitio:** https://reynaldogonzalez.com.ar (página provisional)  
 **Última actualización:** 2026-12-22
 
 ---
@@ -26,7 +27,8 @@ No incluye (por ahora):
 - Inscripción online al club (es presencial).
 - Formulario de preinscripción a cursos sin aprobación expresa.
 - Pagos online, app móvil, multi-club.
-- Producción en un servidor dedicado; el staging/CI se hace en el Proxmox casero y la producción se define más adelante.
+- La aplicación Laravel todavía no está desplegada en el servidor; el dominio muestra una página provisional.
+- El staging/CI se hace en el Proxmox casero; producción en el Cloud Server DonWeb.
 
 ## 2. Stack
 
@@ -91,7 +93,17 @@ php artisan test
 composer audit
 ```
 
-## 5. Estado del proyecto
+## 5. Servidor actual
+
+- **Cloud Server DonWeb:** 2 vCPU / 2 GB RAM / 20 GB, IP `201.32.138.220`, SSH puerto `5128`.
+- **Sistema:** Ubuntu 26.04.1 LTS, kernel 7.0.0-48, swap 2 GB.
+- **Stack:** Nginx 1.28.3, PHP 8.5.4, PostgreSQL 18.7, Composer 2.9.5, Certbot.
+- **Base de datos:** `campusvoley`; credenciales en `/root/campusvoley-db.env` (600), fuera del repo.
+- **Seguridad:** root solo con llave; contraseña SSH deshabilitada; UFW; fail2ban; Postfix deshabilitado.
+- **Dominio:** `reynaldogonzalez.com.ar` y `www` con HTTPS y renovación automática.
+- **Usuario de deploy:** `deploy` (con llave).
+
+## 6. Estado del proyecto
 
 - Descubrimiento y brief: completos.
 - Prototipo: v2.1 aprobado por el cliente.
@@ -99,9 +111,10 @@ composer audit
 - MER, ADR y SOW: pendientes de cerrar antes de implementar.
 - Repositorio: inicializado.
 - CI/CD: a configurar.
-- Producción: diferida (VPS/dedicado a definir más adelante).
+- Servidor: configurado; página provisional con HTTPS.
+- Aplicación Laravel: pendiente de deploy.
 
-## 6. Seguridad
+## 7. Seguridad
 
 - No commitear `.env`, bases de datos locales, llaves, backups ni credenciales.
 - El cliente no recibe root; recibe dos cuentas de administrador del panel.
@@ -109,7 +122,7 @@ composer audit
 - La seguridad se revisa en cada PR (SQL injection, XSS, CSRF, archivos, permisos, rate limit).
 - Las credenciales van por gestor de contraseñas; nunca por chat ni por este repositorio.
 
-## 7. Cómo contribuir
+## 8. Cómo contribuir
 
 1. Leer el SOP, el backlog y la HU.
 2. Crear rama `feat/HU-XXX-descripcion` o `fix/...`.
@@ -119,7 +132,7 @@ composer audit
 6. Actualizar documentación y HU.
 7. Integrar con `develop`/`main` según corresponda.
 
-## 8. Contactos
+## 9. Contactos
 
 - Cliente: Campus de Vóley Reynaldo González.
 - Product Owner / técnico: SixtoServian.
