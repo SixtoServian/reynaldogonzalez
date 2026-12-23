@@ -46,7 +46,7 @@ El dueño decidió arrancar con un **Cloud Server de DonWeb de 2 vCPU, 2 GB RAM,
 
 ### Riesgos
 
-- **Capacidad:** 2 GB no es un plan para 1.000 usuarios concurrentes; si el requisito es concurrencia alta, subir a 4 vCPU / 8 GB o más y hacer prueba de carga. Si son totales/mensuales, 2 GB puede alcanzar.
+- **Capacidad:** acordado (2026-12-23): **dos cuentas de administrador y hasta 1.000 visitantes por mes**, sin cuentas de visitante ni registro público; no son 1.000 usuarios concurrentes. El plan de 2 vCPU / 2 GB está holgado para ese volumen. Si el tráfico crece, subir a 4 vCPU / 8 GB o más y hacer prueba de carga.
 - **Disco:** 20 GB es aceptable, pero no para almacenar videos; usar medios externos y controlar logs/backups.
 - **Renovación:** verificar el precio promocional y el de renovación (la promo es 55% off).
 - **Backups:** el backup semanal estándar no reemplaza un backup diario/offsite ni la prueba de restore.
@@ -83,8 +83,8 @@ El dueño decidió arrancar con un **Cloud Server de DonWeb de 2 vCPU, 2 GB RAM,
 - [x] Cargar la llave SSH pública en `/root/.ssh/authorized_keys`; autenticación por llave funcionando.
 - [x] Sacar snapshot inicial antes de instalar.
 - [x] Instalar y endurecer Ubuntu 26.04, PHP 8.5, PostgreSQL 18, Nginx.
-- [ ] Conectar CI/CD y deploy de la aplicación Laravel.
+- [ ] Deploy de la aplicación Laravel (CI y CD del prototipo ya activos).
 - [ ] Configurar backup diario/offsite y probar restore.
 - [ ] Configurar monitoreo y alertas.
-- [ ] Definir si “1.000 usuarios” son concurrentes o totales y medir.
+- [x] Capacidad definida: 2 administradores y hasta 1.000 visitantes por mes; sin 1.000 concurrentes.
 - [ ] Planificar upgrade (RAM/CPU/disco) o migración a dedicado.
