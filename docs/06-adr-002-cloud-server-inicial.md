@@ -1,7 +1,7 @@
-# ADR-002 — Cloud Server inicial: 2 vCPU / 2 GB / 20 GB, Ubuntu 24.04 LTS y PostgreSQL
+# ADR-002 — Cloud Server inicial: 2 vCPU / 2 GB / 20 GB, Ubuntu 26.04 LTS y PostgreSQL
 
 **Fecha:** 2026-12-22  
-**Estado:** Aceptado por el dueño del proyecto; compra pendiente  
+**Estado:** Aceptado por el dueño del proyecto; compra realizada, pendiente de aprovisionamiento/configuración  
 **Proyecto:** Campus de Vóley Reynaldo González / Club Independencia Star  
 **Relacionado:** ADR-001 (infraestructura VM), `docs/sop/README.md`  
 **Dominio:** `reynaldogonzalez.com.ar`
@@ -17,8 +17,8 @@ El dueño decidió arrancar con un **Cloud Server de DonWeb de 2 vCPU, 2 GB RAM,
 ## Decisión
 
 1. Contratar el **Cloud Server de DonWeb** de **2 vCPU / 2 GB RAM / 20 GB SSD/NVMe / 1 TB**, con **20 GB de copia de seguridad Standard** incluida y **acceso root/SSH**.
-2. Instalar **Ubuntu Server 24.04 LTS** con la opción **“Instalación Mínima en Ubuntu 24.04”** (Linux, sin Windows, sin panel ni stack preinstalado).
-3. Base de datos: **PostgreSQL 16+**. No usar MySQL ni MariaDB en este proyecto.
+2. Instalar **Ubuntu Server 26.04 LTS** con la opción **“Instalación mínima en Ubuntu 26.04”** (Linux, sin Windows, sin panel ni stack preinstalado).
+3. Base de datos: **PostgreSQL 18** (incluido en Ubuntu 26.04). No usar MySQL ni MariaDB en este proyecto.
 4. Stack: **Nginx + PHP 8.5 (PHP-FPM) + PostgreSQL + Laravel 13**. Sin NPM, Docker ni Node en producción; los assets se compilan en CI/Proxmox casero. No elegir las opciones “Laravel en Ubuntu 22.04”, “LEMP”, “LAMP”, CloudPanel/Easypanel/cPanel/Ferozo ni “PostgreSQL en Ubuntu 22.04”: instalan paneles/MySQL o versiones que no queremos.
 5. Usar el **Proxmox casero** para staging/CI/CD y builds. La producción va en el Cloud Server.
 6. Usar el dominio **`reynaldogonzalez.com.ar`** ya comprado, apuntando su DNS a la IP del servidor. El dominio gratis de la promo de DonWeb solo aplica a determinadas extensiones (`.ONLINE`, `.SITE`, `.WEBSITE`, `.STORE`, `.UNO`), no a `.com.ar`; consultar si se puede reclamar para otro dominio/staging.
@@ -30,7 +30,7 @@ El dueño decidió arrancar con un **Cloud Server de DonWeb de 2 vCPU, 2 GB RAM,
 - 20 GB da un margen razonable para SO, PHP, PostgreSQL, Nginx, código, imágenes y logs; 10 GB era demasiado ajustado.
 - El Cloud Server incluye root, SSH, IPv4 + IPv6, backups semanales, snapshots y RAID 1.
 - PostgreSQL es la base elegida por el cliente; Laravel lo soporta con `pdo_pgsql`.
-- Ubuntu 24.04 LTS es estable y tiene PostgreSQL 16; PHP 8.5 se instala desde repositorio externo (por ejemplo Sury).
+- Ubuntu 26.04 LTS es una LTS con soporte hasta 2031 y trae **PHP 8.5** y **PostgreSQL 18** de forma nativa; no requiere agregar un PPA para PHP 8.5.
 - El build de assets no se hace en el VPS: se compila en CI/Proxmox casero y se despliega el artefacto.
 
 ## Consecuencias y riesgos
@@ -38,7 +38,7 @@ El dueño decidió arrancar con un **Cloud Server de DonWeb de 2 vCPU, 2 GB RAM,
 ### A favor
 
 - Mejor margen de RAM/CPU que el plan de 1 GB; sirve para arrancar con tráfico bajo y moderado.
-- Control total del SO y posibilidad de instalar PHP 8.5, PostgreSQL y Nginx.
+- Control total del SO y posibilidad de instalar PHP 8.5, PostgreSQL 18 y Nginx.
 - Separación de staging (casero) y producción (datacenter).
 - Camino de crecimiento claro: ampliar recursos o migrar a dedicado.
 - Dominio propio `.com.ar` para el cliente.
@@ -65,9 +65,9 @@ El dueño decidió arrancar con un **Cloud Server de DonWeb de 2 vCPU, 2 GB RAM,
 
 ## Pendiente
 
-- [ ] Confirmar compra del Cloud Server (2 vCPU / 2 GB / 20 GB) y elegir Ubuntu 24.04 LTS.
+- [ ] Confirmar compra del Cloud Server (2 vCPU / 2 GB / 20 GB) y elegir Ubuntu 26.04 LTS.
 - [ ] Configurar el dominio `reynaldogonzalez.com.ar` y SSL.
-- [ ] Instalar y endurecer Ubuntu, PHP 8.5, PostgreSQL, Nginx.
+- [ ] Instalar y endurecer Ubuntu 26.04, PHP 8.5, PostgreSQL 18, Nginx.
 - [ ] Conectar CI/CD y deploy de staging/producción.
 - [ ] Definir si “1.000 usuarios” son concurrentes o totales y medir.
 - [ ] Planificar upgrade (RAM/CPU/disco) o migración a dedicado.

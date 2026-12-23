@@ -24,7 +24,7 @@
 ## Dónde está publicado
 
 **https://cis-for.sytes.net/** — raíz del dominio, servida por nginx 1.26.3 en la VM `CISFORVM`
-(Debian 13, PHP 8.5, MariaDB). HTTPS lo termina un OpenResty delante de la VM. Nota (2026-12-22): el prototipo es estático; la base de datos de producción definida para el proyecto es PostgreSQL 16+.
+(Debian 13, PHP 8.5, MariaDB). HTTPS lo termina un OpenResty delante de la VM. Nota (2026-12-22): el prototipo es estático; la base de datos de producción definida para el proyecto es PostgreSQL 18.
 
 - Document root: `/var/www/prototipo/` (`index.html` + `assets/escudo.jpg`)
 - Virtual host: `/etc/nginx/sites-available/prototipo` (`default_server`, `Cache-Control: no-store`)

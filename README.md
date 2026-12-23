@@ -1,7 +1,7 @@
 # Campus de Vóley Reynaldo González — Club Independencia Star
 
 **Cliente:** Campus de Vóley Reynaldo González / Club Independencia Star  
-**Estado:** documentación / preimplementación. El código de producto todavía no empezó. Producción inicial prevista en Cloud Server DonWeb 2 vCPU / 2 GB / 20 GB (Ubuntu 24.04 LTS, PostgreSQL 16).  
+**Estado:** documentación / preimplementación. El código de producto todavía no empezó. Producción inicial prevista en Cloud Server DonWeb 2 vCPU / 2 GB / 20 GB (Ubuntu 26.04 LTS, PostgreSQL 18).  
 **Prototipo vigente:** v2.1  
 **Backlog vigente:** v0.2 (24 HUs)  
 **Tipo de repositorio:** interno de la empresa. El cliente accede al producto, no a este repositorio.  
@@ -32,7 +32,7 @@ No incluye (por ahora):
 
 - Laravel 13.17 / PHP 8.5 en producción (local 8.4).
 - Blade + Tailwind CSS 4 + Vite.
-- Base de datos local con SQLite; producción **PostgreSQL 16+** (no MySQL/MariaDB).
+- Base de datos local con SQLite; producción **PostgreSQL 18** (no MySQL/MariaDB).
 - Nginx + PHP-FPM.
 - Repositorio GitHub privado.
 - CI/CD previsto con GitHub Actions y staging en Proxmox casero.
@@ -58,7 +58,7 @@ No incluye (por ahora):
 - PHP 8.4 o superior.
 - Composer.
 - Node.js y npm.
-- SQLite (por defecto) o PostgreSQL 16+.
+- SQLite (por defecto) o PostgreSQL 18+.
 
 ### Instalación
 

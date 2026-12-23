@@ -461,7 +461,7 @@ El cliente pidió que las burbujas de actividades puedan ser próximos cursos y 
 - **Disponibilidad:** backups, monitoreo, SLA de mantenimiento definido en el SOW.
 - **SEO técnico:** títulos, meta descripciones, sitemap, datos estructurados, dominio propio; **no** se garantiza el primer puesto de Google.
 - **Accesibilidad:** foco visible, contraste, alt, navegación por teclado en menús y formularios.
-- **Compatibilidad con el servidor:** PHP 8.5; PostgreSQL 16+ en producción; local PHP 8.4.27; acordar estándar.
+- **Compatibilidad con el servidor:** PHP 8.5; PostgreSQL 18 en producción (Ubuntu 26.04); local PHP 8.4.27; acordar estándar.
 - **No** se almacenan fotos/videos propios en Actualidad; solo links/embeds.
 - **No** hay formularios públicos de inscripción al club; solo cursos si se aprueba.
 - **Capacidad:** soportar **1.000 usuarios** (⚠️ definir si son concurrentes o totales/mensuales). Si son concurrentes, incluir prueba de carga y estrategia de caché/CDN.
