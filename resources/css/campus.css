@@ -289,6 +289,27 @@
   .gal-name{display:block;margin-top:14px;text-align:center;font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:-.01em}
   .gal-sub{display:block;margin-top:4px;text-align:center;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 
+  /* ---------- Club Independencia Star ---------- */
+  .cis-match-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .cis-match{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .cis-match-date{margin:0 0 8px;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-2)}
+  .cis-match h3{margin:0;font-family:var(--display);font-size:22px;line-height:1.15}
+  .cis-match-meta{margin:10px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
+  .cis-post-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .cis-post{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;align-items:flex-start}
+  .cis-post-meta{margin:0 0 10px;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-2)}
+  .cis-post h3{margin:0 0 8px;font-family:var(--display);font-size:21px;line-height:1.15}
+  .cis-post-body{margin:0;font-size:13px;line-height:1.6;color:var(--muted)}
+  .cis-post-link{margin-top:14px;font-size:12px;font-weight:700;color:var(--teal-2);text-decoration:none}
+  .cis-post-link:hover{text-decoration:underline}
+  .cis-table-wrap{overflow-x:auto}
+  .cis-stats-table{width:100%;border-collapse:collapse;font-size:13px}
+  .cis-stats-table th{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .cis-stats-table th,.cis-stats-table td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left}
+  .cis-stats-table th:not(:first-child),.cis-stats-table td:not(:first-child){text-align:center}
+  .cis-stats-table tbody tr:last-child td{border-bottom:0}
+  .cis-empty{margin:0;font-size:13px;color:var(--muted)}
+
   /* ---------- Responsive ---------- */
   @media (max-width:1120px){
     .campus-body{grid-template-columns:160px minmax(0,1fr);gap:16px}
@@ -330,6 +351,12 @@
     .content-block{padding:20px 16px}
     .foot-links a span{display:none}
     .foot-links .social{width:36px;height:36px}
+  }
+  @media (max-width:1120px){
+    .cis-post-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:900px){
+    .cis-match-grid,.cis-post-grid{grid-template-columns:1fr}
   }
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}

@@ -126,13 +126,13 @@ class HomePageTest extends TestCase
         $response->assertDontSee($inactive->title);
     }
 
-    public function test_club_placeholder_page_renders_from_home_link(): void
+    public function test_club_home_renders_from_home_link(): void
     {
         $response = $this->get('/club');
 
         $response->assertOk();
         $response->assertSee('Club Independencia Star');
-        $response->assertSee('Volver al campus');
+        $response->assertSee('Próximos partidos');
     }
 
     public function test_home_activity_cards_show_images_actions_and_page_links(): void
