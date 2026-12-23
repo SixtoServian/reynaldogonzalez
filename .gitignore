@@ -38,3 +38,7 @@ Thumbs.db
 # Perfiles de navegador usados para capturas
 **/.bravehome/
 **/.brave2/
+
+# Known hosts local
+.ssh_known_hosts
+.ssh_known_hosts.old
