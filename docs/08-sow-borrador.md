@@ -5,9 +5,10 @@
 **Proyecto:** Sitio web del Campus de Vóley Reynaldo González y sección Club Independencia Star  
 **Fecha:** 2026-12-23  
 **Versión:** 0.3 — para firma  
-**Estado:** Pago recibido; Opción B seleccionada; el cliente no requiere factura. Completar monto/fecha de pago y datos legales antes de la firma.
+**Estado:** Versión para imprimir y completar a mano. Pago recibido; Opción B seleccionada; el cliente no requiere factura. Los campos legales, de contacto, montos/fechas, valor de dominio y firma se completan en la copia impresa.
 
-> Documento para el cliente. El alcance de referencia es el prototipo aprobado v2.1 y el backlog v0.3.
+> Documento para el cliente. El alcance de referencia es el prototipo aprobado v2.1, el backlog v0.3 y el MER.  
+> Los campos con líneas en blanco se completan a mano en la copia impresa; no se cargan en el repositorio.
 
 ---
 
@@ -113,6 +114,7 @@ Quedan descartadas para este SOW las opciones A (sin Estadísticas) y C (con cur
 
 - Prototipo aprobado v2.1.
 - Backlog de HUs v0.3.
+- MER y diccionario de datos (documento técnico; anexo).
 - Ficha de datos del cliente (a completar).
 - Política de privacidad y autorizaciones de imagen (a completar).
 
@@ -193,7 +195,7 @@ Los plazos se cuentan desde la firma, el pago recibido y la disponibilidad de co
 ### 9.2 Servicios recurrentes
 
 - **Alojamiento administrado y mantenimiento de infraestructura:** ARS **100.000 por mes** (a confirmar), para la VM de 2 vCPU / 2 GB / 20 GB. Incluye actualizaciones del sistema, backups, monitoreo básico, SSL y soporte de infraestructura. No incluye cambios funcionales ni nuevas secciones.
-- **Configuración de dominio/DNS/SSL:** ARS **50.000 a 100.000** (según alcance; a confirmar).
+- **Configuración de dominio/DNS/SSL:** ARS ____________________ (a completar en la copia impresa).
 - **Correo:** no incluido; se cotiza aparte.
 - **Dominio:** registro/renovación a nombre del cliente; costo y gestión a definir.
 - **Modificaciones fuera de alcance:** ARS __________ por hora, mínimo 1 hora, presupuesto previo.
@@ -234,3 +236,4 @@ Los plazos se cuentan desde la firma, el pago recibido y la disponibilidad de co
 - C. Ficha de datos del cliente.
 - D. Política de privacidad y autorizaciones.
 - E. Plan de deploy / SLA / backups (a completar).
+- F. MER y diccionario de datos (documento técnico).
