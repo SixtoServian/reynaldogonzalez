@@ -1,7 +1,7 @@
 # Campus de Vóley Reynaldo González — Club Independencia Star
 
 **Cliente:** Campus de Vóley Reynaldo González / Club Independencia Star  
-**Estado:** documentación / preimplementación. El código de producto todavía no empezó. Producción inicial prevista en Cloud Server DonWeb (Ubuntu 24.04 LTS, PostgreSQL 16).  
+**Estado:** documentación / preimplementación. El código de producto todavía no empezó. Producción inicial prevista en Cloud Server DonWeb 2 vCPU / 2 GB / 20 GB (Ubuntu 24.04 LTS, PostgreSQL 16).  
 **Prototipo vigente:** v2.1  
 **Backlog vigente:** v0.2 (24 HUs)  
 **Tipo de repositorio:** interno de la empresa. El cliente accede al producto, no a este repositorio.  
@@ -46,7 +46,7 @@ No incluye (por ahora):
 - [`docs/02-insumo-secretario.md`](docs/02-insumo-secretario.md) — pedidos iniciales.
 - [`docs/03-entrevista-presupuesto.md`](docs/03-entrevista-presupuesto.md) — entrevista y presupuesto.
 - [`docs/06-adr-001-infraestructura-vm.md`](docs/06-adr-001-infraestructura-vm.md) — ADR de infraestructura.
-- [`docs/06-adr-002-cloud-server-inicial.md`](docs/06-adr-002-cloud-server-inicial.md) — decisión de arranque en Cloud Server 1 vCPU / 1 GB / 10 GB.
+- [`docs/06-adr-002-cloud-server-inicial.md`](docs/06-adr-002-cloud-server-inicial.md) — decisión de arranque en Cloud Server 2 vCPU / 2 GB / 20 GB.
 - [`docs/07-auditoria-proxmox-casero.md`](docs/07-auditoria-proxmox-casero.md) — auditoría del servidor casero.
 - [`docs/prototipo/`](docs/prototipo/) — prototipos y registro de versiones.
 - [`docs/sop/README.md`](docs/sop/README.md) — SOP interno de la empresa (no compartir con el cliente).

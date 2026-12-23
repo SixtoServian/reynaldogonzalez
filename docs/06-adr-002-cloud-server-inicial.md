@@ -1,9 +1,10 @@
-# ADR-002 — Cloud Server inicial: 1 vCPU / 1 GB / 10 GB, Ubuntu 24.04 LTS y PostgreSQL
+# ADR-002 — Cloud Server inicial: 2 vCPU / 2 GB / 20 GB, Ubuntu 24.04 LTS y PostgreSQL
 
 **Fecha:** 2026-12-22  
-**Estado:** Aceptado por el dueño del proyecto; pendiente de compra/configuración  
+**Estado:** Aceptado por el dueño del proyecto; compra pendiente  
 **Proyecto:** Campus de Vóley Reynaldo González / Club Independencia Star  
-**Relacionado:** ADR-001 (infraestructura VM), `docs/sop/README.md`
+**Relacionado:** ADR-001 (infraestructura VM), `docs/sop/README.md`  
+**Dominio:** `reynaldogonzalez.com.ar`
 
 ---
 
@@ -11,57 +12,61 @@
 
 Se necesita una primera máquina de producción para el sitio del Campus/CIS mientras se mantiene el Proxmox casero para staging/CI. El proyecto es un Laravel 13 con PHP 8.5, panel de administración, base de datos relacional y medios externos (Instagram/Facebook/YouTube). El cliente pagará un servicio de alojamiento mensual; el costo del hardware/proveedor es interno.
 
-El dueño decidió arrancar con el **Cloud Server de DonWeb de 1 vCPU, 1 GB RAM y 10 GB de disco**, con posibilidad de ampliar CPU/RAM más adelante. La alternativa de un servidor dedicado con Proxmox se evaluará cuando exista un segundo proyecto.
+El dueño decidió arrancar con un **Cloud Server de DonWeb de 2 vCPU, 2 GB RAM, 20 GB de disco y 1 TB de transferencia**, con Ubuntu Server y acceso root. Se evaluó primero el plan de 1 vCPU / 1 GB / 10 GB, pero se descartó como producción por ser demasiado justo para Laravel + PostgreSQL + PHP-FPM + Nginx + panel y por el riesgo de llenar el disco.
 
 ## Decisión
 
-1. Contratar el **Cloud Server de DonWeb** de 1 vCPU / 1 GB RAM / 10 GB NVMe, plan de 12 meses, **con acceso root y SSH**.
+1. Contratar el **Cloud Server de DonWeb** de **2 vCPU / 2 GB RAM / 20 GB SSD/NVMe / 1 TB**, con **20 GB de copia de seguridad Standard** incluida y **acceso root/SSH**.
 2. Instalar **Ubuntu Server 24.04 LTS** (Linux, sin Windows).
 3. Base de datos: **PostgreSQL 16+**. No usar MySQL ni MariaDB en este proyecto.
-4. Stack: **Nginx + PHP 8.5 (PHP-FPM) + PostgreSQL + Laravel 13**. Sin NPM, Docker ni Node en producción; los assets se compilan en CI/home.
-5. Usar el **Proxmox casero** para staging/CI/CD y builds. La producción del club va en el Cloud Server.
-6. Cuando aparezca un segundo proyecto o el tráfico lo justifique, migrar a un **Proxmox dedicado** (64 GB RAM / 240 GB SSD) o a una VPS más grande. El Cloud Server puede quedar como staging, backup o servicio secundario.
+4. Stack: **Nginx + PHP 8.5 (PHP-FPM) + PostgreSQL + Laravel 13**. Sin NPM, Docker ni Node en producción; los assets se compilan en CI/Proxmox casero.
+5. Usar el **Proxmox casero** para staging/CI/CD y builds. La producción va en el Cloud Server.
+6. Usar el dominio **`reynaldogonzalez.com.ar`** ya comprado, apuntando su DNS a la IP del servidor. El dominio gratis de la promo de DonWeb solo aplica a determinadas extensiones (`.ONLINE`, `.SITE`, `.WEBSITE`, `.STORE`, `.UNO`), no a `.com.ar`; consultar si se puede reclamar para otro dominio/staging.
+7. Cuando aparezca un segundo proyecto o el tráfico lo justifique, migrar a un **Proxmox dedicado** (64 GB RAM / 240 GB SSD) o a una VPS más grande. El Cloud Server puede quedar como staging, backup o servicio secundario.
 
 ## Justificación
 
-- El Cloud Server permite **root, SSH, IPv4 + IPv6, backups semanales, snapshots y RAID 1**; es una base razonable para empezar.
-- El plan de 1 GB es el mínimo de DonWeb para Linux; DonWeb recomienda 2 vCPU / 2 GB para aplicaciones web. Se acepta como **piso de arranque** por decisión comercial, con riesgo conocido.
-- PostgreSQL es la base elegida por el cliente. Laravel lo soporta con `pdo_pgsql`; no hay dependencia de MySQL.
-- Ubuntu 24.04 LTS es estable y soportado; PHP 8.5 se instala desde repositorio externo (por ejemplo Sury).
-- El trabajo de build no debe hacerse en la VPS de 1 GB: se compila en el Proxmox casero/CI y se despliega el artefacto.
+- 2 vCPU / 2 GB es la configuración que DonWeb recomienda para Linux con aplicaciones web o paneles (1 vCPU / 1 GB es para Linux mínimo).
+- 20 GB da un margen razonable para SO, PHP, PostgreSQL, Nginx, código, imágenes y logs; 10 GB era demasiado ajustado.
+- El Cloud Server incluye root, SSH, IPv4 + IPv6, backups semanales, snapshots y RAID 1.
+- PostgreSQL es la base elegida por el cliente; Laravel lo soporta con `pdo_pgsql`.
+- Ubuntu 24.04 LTS es estable y tiene PostgreSQL 16; PHP 8.5 se instala desde repositorio externo (por ejemplo Sury).
+- El build de assets no se hace en el VPS: se compila en CI/Proxmox casero y se despliega el artefacto.
 
 ## Consecuencias y riesgos
 
 ### A favor
 
-- Costo inicial bajo (~$61.977 ARS por 12 meses, según captura; verificar renovación/impuestos).
-- Control total del SO y posibilidad de instalar PHP 8.5 y PostgreSQL.
+- Mejor margen de RAM/CPU que el plan de 1 GB; sirve para arrancar con tráfico bajo y moderado.
+- Control total del SO y posibilidad de instalar PHP 8.5, PostgreSQL y Nginx.
 - Separación de staging (casero) y producción (datacenter).
 - Camino de crecimiento claro: ampliar recursos o migrar a dedicado.
+- Dominio propio `.com.ar` para el cliente.
 
 ### Riesgos
 
-- **Memoria:** 1 GB puede ser insuficiente para PHP-FPM + PostgreSQL + Nginx + sistema; riesgo de lentitud o OOM.
-- **Disco:** 10 GB es ajustado para sistema, dependencias, DB, imágenes, logs y backups. No almacenar videos; usar medios externos.
-- **Capacidad:** no es un plan para 1.000 usuarios concurrentes; si el requisito es concurrencia alta, subir a 4 vCPU / 8 GB o más y hacer prueba de carga.
-- **Renovación:** el precio promocional puede cambiar al renovar.
-- **Sin administración de servidor:** el root es del proyecto; hay que instalar, actualizar y proteger.
+- **Capacidad:** 2 GB no es un plan para 1.000 usuarios concurrentes; si el requisito es concurrencia alta, subir a 4 vCPU / 8 GB o más y hacer prueba de carga. Si son totales/mensuales, 2 GB puede alcanzar.
+- **Disco:** 20 GB es aceptable, pero no para almacenar videos; usar medios externos y controlar logs/backups.
+- **Renovación:** verificar el precio promocional y el de renovación (la promo es 55% off).
+- **Backups:** el backup semanal estándar no reemplaza un backup diario/offsite ni la prueba de restore.
+- **Root:** la seguridad del sistema operativo queda a cargo del proyecto; hay que configurarla y monitorearla.
+- **Dominio:** el dominio gratis de la promo no incluye `.com.ar`; usar el dominio comprado y confirmar con DonWeb si el gratis se puede usar aparte.
 
 ### Mitigación obligatoria
 
-- Crear **swap** (2 GB) y monitorear `free`, `dmesg`/OOM, disco y PHP-FPM.
-- Ajustar PHP-FPM (`pm.max_children` bajo, por ejemplo 3–4) y PostgreSQL (`shared_buffers` ~128 MB, `max_connections` bajo).
-- Build de assets en CI/home; en producción solo `composer install --no-dev`, caches y Laravel optimizado.
-- Nginx directo, no NPM; evitar Docker, Node runtime, Redis si no hace falta.
-- Backups: el semanal del proveedor no es suficiente; agregar backup diario/offsite y probar restore.
+- Swap de 2 GB y monitoreo de memoria/OOM, disco y CPU.
+- Ajustar PHP-FPM (`pm.max_children` bajo, por ejemplo 3–4) y PostgreSQL (`shared_buffers` moderado, pocas conexiones).
+- Build de assets en CI/Proxmox; en producción solo `composer install --no-dev`, caches y Laravel optimizado.
+- Nginx directo con Certbot/Let's Encrypt; no NPM, Docker, Node runtime ni Redis si no hace falta.
+- Backups: agregar backup diario/offsite y probar restore.
 - Seguridad: SSH con llaves, deshabilitar password, firewall, fail2ban/CrowdSec, actualizaciones, Cloudflare.
-- Configurar el dominio del cliente: A record a la IP; si está en DonWeb, gestionar DNS desde Mis Servicios → Cloud & IaaS → Dominios y DNS.
-- Revisar el dominio gratis de la promo: solo `.ONLINE`, `.SITE`, `.WEBSITE`, `.STORE` o `.UNO`, por un año; no `.com.ar`/`.com`.
+- DNS: si el dominio está en DonWeb, administrar en **Mis Servicios → Cloud & IaaS → Dominios y DNS**; si está en otro registrador, crear un registro A apuntando a la IP del servidor. Esperar propagación.
+- Verificar el precio final y el plazo de 12 meses antes de pagar.
 
 ## Pendiente
 
-- [ ] Confirmar compra del Cloud Server y sistema operativo Ubuntu 24.04.
-- [ ] Configurar el dominio existente o el dominio gratis.
+- [ ] Confirmar compra del Cloud Server (2 vCPU / 2 GB / 20 GB) y elegir Ubuntu 24.04 LTS.
+- [ ] Configurar el dominio `reynaldogonzalez.com.ar` y SSL.
 - [ ] Instalar y endurecer Ubuntu, PHP 8.5, PostgreSQL, Nginx.
 - [ ] Conectar CI/CD y deploy de staging/producción.
 - [ ] Definir si “1.000 usuarios” son concurrentes o totales y medir.
