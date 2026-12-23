@@ -2,7 +2,7 @@
 
 **Épica:** Infraestructura, CI y seguridad  
 **Prioridad:** M · **Release:** v1  
-**Estado:** En revisión — workflow creado; falta ver el primer run verde en GitHub Actions y proteger `main`  
+**Estado:** En revisión — workflow creado; falta ver el primer run verde en GitHub Actions. `main` queda sin branch protection por decisión (GitHub Free; ver ADR-003).  
 **Última actualización:** 2026-12-22
 
 ## Como
@@ -33,7 +33,7 @@ Asegurar que cada PR pase tests, estilo y auditoría de dependencias antes de in
 - [x] CI compila los assets con Vite.
 - [x] CI hace un smoke test de migraciones contra PostgreSQL 18.
 - [ ] El primer run del workflow en GitHub Actions queda verde.
-- [ ] `main` protegida: sin merge sin CI verde.
+- [x] Decisión (2026-12-22): se continúa con GitHub Free; **no se activa branch protection** en `main`. El control es por proceso (ramas, PR, CI y revisión). Ver [ADR-003](../06-adr-003-github-free.md).
 - [x] Secrets fuera del repo; `.env.example` se mantiene documentado.
 - [x] `.ref-prof` (perfil de navegador con cookies/credenciales) fue eliminado del árbol y del historial; se agregó a `.gitignore`.
 
@@ -43,9 +43,10 @@ Asegurar que cada PR pase tests, estilo y auditoría de dependencias antes de in
 - Lockfiles actualizados: `composer.lock` y `package-lock.json`.
 - Local: `php artisan test` (2 tests), Pint, `composer audit`, `npm ci` y `npm run build` pasan.
 - Los secretos de CD no están en el repo.
+- Decisión de plan: [ADR-003](../06-adr-003-github-free.md).
 
 ## Pendiente / fuera de alcance
 
-- Activar branch protection en GitHub (requiere configuración web del repo).
+- Branch protection no disponible en GitHub Free para repos privados; si el proyecto lo exige, revisar el pasaje a un plan pago.
 - Tests de aplicación contra PostgreSQL cuando existan modelos y migraciones funcionales; por ahora el CI hace un smoke test de migraciones.
 - La versión exacta de PHP de producción (8.5.4 en el servidor por paquete de Ubuntu) se monitorea con las actualizaciones del sistema; el estándar local es 8.5.13.

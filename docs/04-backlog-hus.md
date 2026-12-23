@@ -466,7 +466,7 @@ El cliente pidió que las burbujas de actividades puedan ser próximos cursos y 
 - **No** hay formularios públicos de inscripción al club; solo cursos si se aprueba.
 - **Capacidad:** soportar **1.000 usuarios** (⚠️ definir si son concurrentes o totales/mensuales). Si son concurrentes, incluir prueba de carga y estrategia de caché/CDN.
 - **Seguridad — inyección SQL:** todas las consultas mediante Eloquent/Query Builder con bindings; prohibido concatenar input en SQL; validación; errores SQL no expuestos; usuario de BD con privilegios mínimos; pruebas automáticas con payloads de inyección; si el SOP lo exige, pruebas OWASP.
-- **CI/CD:** staging y despliegue continuo en el Proxmox casero; la infraestructura de producción (VM/dedicado) queda diferida.
+- **CI/CD:** CI con GitHub Actions; producción en Cloud Server DonWeb; CD del prototipo en `cis-for.sytes.net`. `main` sin branch protection por GitHub Free (ADR-003).
 
 ---
 
@@ -525,8 +525,8 @@ No cierres el SOW con el precio anterior (4–5 M) sin revisar este alcance: se 
 7. **Imagen y datos de menores:** autorizaciones de padres/tutores; ¿se publican nombres completos en jugadores/posiciones? ¿Quién es el responsable de datos?
 8. **Actualidad:** ¿embed oficial de IG/FB/YouTube o solo enlace? ¿Son cuentas públicas? ¿Cómo se cargan las publicaciones? ¿Se usa una portada?
 9. **Partidos completos:** ¿queda la página? ¿Dónde va en el menú?
-10. **Hosting/CI-CD:** staging y CI/CD en el Proxmox casero; producción (VM/dedicado) diferida. No bloquea HUs. Dominio, DNS y SLA a definir.
-11. **Repo/CI:** URL del repo, quién lo crea, accesos; versión de PHP; ramas; estándar de tests.
+10. **Hosting/CI-CD:** resuelto: Cloud Server DonWeb 2 vCPU / 2 GB / 20 GB, Ubuntu 26.04, PHP 8.5, PostgreSQL 18 y dominio con HTTPS; CI en GitHub Actions y CD del prototipo. Branch protection no disponible en GitHub Free (ADR-003). SLA pendiente.
+11. **Repo/CI:** resuelto: repo privado `SixtoServian/reynaldogonzalez`; CI con PHP 8.5, Node 22, SQLite y PostgreSQL. `serg2336` fue agregado como colaborador. `main` sin protección técnica (ADR-003).
 12. **SOP:** pasarlo para leerlo e integrar lo que ya esté decidido.
 13. **Contenido inicial:** quién carga, cuándo, quién entrena a los administradores, fecha de lanzamiento.
 14. **Precio y plazo:** revalidar el SOW por el alcance agregado.

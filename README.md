@@ -44,6 +44,7 @@ No incluye (por ahora):
 
 - [`docs/04-backlog-hus.md`](docs/04-backlog-hus.md) — HUs, criterios de aceptación y decisiones.
 - [`docs/hus/`](docs/hus/README.md) — HUs en ejecución (I-01 CI, I-02 CD del prototipo).
+- [`docs/06-adr-003-github-free.md`](docs/06-adr-003-github-free.md) — decisión de seguir con GitHub Free sin branch protection.
 - [`docs/05-ficha-datos-cliente.md`](docs/05-ficha-datos-cliente.md) — datos que debe completar el cliente.
 - [`docs/01-brief-cliente.md`](docs/01-brief-cliente.md) — brief.
 - [`docs/00-fase-0-entrevista.md`](docs/00-fase-0-entrevista.md) — descubrimiento.
@@ -123,6 +124,7 @@ composer audit
 
 - No commitear `.env`, bases de datos locales, llaves, backups, credenciales ni perfiles de navegador (cookies/sesiones).
 - El perfil `.ref-prof` que se había subido por error fue eliminado del árbol y de todo el historial; se agregó a `.gitignore`. Si ese navegador tenía sesiones abiertas, conviene rotar sus contraseñas.
+- **GitHub Free:** `main` no tiene branch protection técnica; el equipo debe trabajar con ramas y PR. El CI corre, pero no bloquea un push directo. Ver [ADR-003](docs/06-adr-003-github-free.md).
 - El cliente no recibe root; recibe dos cuentas de administrador del panel.
 - No hay formularios públicos sin aprobación, antispam y análisis de privacidad.
 - La seguridad se revisa en cada PR (SQL injection, XSS, CSRF, archivos, permisos, rate limit).
