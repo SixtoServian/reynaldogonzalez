@@ -135,6 +135,34 @@ class HomePageTest extends TestCase
         $response->assertSee('Volver al campus');
     }
 
+    public function test_home_activity_cards_show_images_actions_and_page_links(): void
+    {
+        $activity = Activity::factory()->featured()->create([
+            'title' => 'Actividad con imagen',
+            'image_url' => 'https://example.com/actividad.jpg',
+            'home_order' => 1,
+        ]);
+
+        Activity::factory()->featured()->course()->create([
+            'title' => 'Curso abierto',
+            'registration_open' => true,
+            'home_order' => 2,
+        ]);
+
+        Event::factory()->create(['title' => 'Evento visible']);
+
+        $response = $this->get('/');
+
+        $response->assertOk();
+        $response->assertSee('https://example.com/actividad.jpg', false);
+        $response->assertSee('Ver más →');
+        $response->assertSee('Anotarme →');
+        $response->assertSee('href="'.route('activities.index').'#actividad-'.$activity->id.'"', false);
+        $response->assertSee('href="'.route('activities.index').'"', false);
+        $response->assertSee('href="'.route('events.index').'"', false);
+        $response->assertSee('Ver todos los eventos →');
+    }
+
     public function test_home_shows_only_active_and_current_advertisements(): void
     {
         $active = Advertisement::factory()->create(['title' => 'Anuncio activo']);

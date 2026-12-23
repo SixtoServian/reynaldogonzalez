@@ -50,16 +50,36 @@
                         <h2>Qué se hace en el campus</h2>
                         <p>Formación para jugadoras, capacitación para docentes y competencia federada.</p>
                     </div>
+                    <a class="sec-link" href="{{ route('activities.index') }}">Ver todas las actividades →</a>
                 </div>
 
                 @if ($activities->isNotEmpty())
                     <div class="act-grid">
                         @foreach ($activities as $activity)
-                            <a class="act-card" href="#contacto">
-                                <p class="act-kicker">{{ $activity->type === 'curso' ? 'Curso' : 'Actividad' }}</p>
-                                <h3>{{ $activity->title }}</h3>
-                                <p>{{ \Illuminate\Support\Str::limit($activity->description ?? '', 150) }}</p>
-                                <span class="act-link">{{ $activity->type === 'curso' && $activity->registration_open ? 'Anotarme →' : 'Consultar →' }}</span>
+                            @php
+                                $isCourse = $activity->type === 'curso';
+                                $actionLabel = $isCourse
+                                    ? ($activity->registration_open ? 'Anotarme →' : 'Consultar →')
+                                    : 'Ver más →';
+                                $actionUrl = $isCourse
+                                    ? route('home').'#contacto'
+                                    : route('activities.index').'#actividad-'.$activity->id;
+                            @endphp
+
+                            <a @class(['act-card', 'act-card--curso' => $isCourse]) href="{{ $actionUrl }}">
+                                <div class="act-media">
+                                    @if ($activity->image_url)
+                                        <img src="{{ $activity->image_url }}" alt="{{ $activity->title }}" loading="lazy">
+                                    @else
+                                        <span class="act-word">{{ $isCourse ? 'CURSO' : 'VÓLEY' }}</span>
+                                    @endif
+                                </div>
+                                <div class="act-body">
+                                    <p class="act-kicker">{{ $isCourse ? 'Curso' : 'Actividad' }}</p>
+                                    <h3>{{ $activity->title }}</h3>
+                                    <p>{{ \Illuminate\Support\Str::limit($activity->description ?? '', 150) }}</p>
+                                    <span class="act-link">{{ $actionLabel }}</span>
+                                </div>
                             </a>
                         @endforeach
                     </div>
@@ -75,6 +95,7 @@
                     </div>
                     @if ($events->isNotEmpty())
                         <div class="eventos-actions">
+                            <a class="sec-link" href="{{ route('events.index') }}">Ver todos los eventos →</a>
                             <div class="carousel-nav">
                                 <button type="button" class="carousel-btn" id="evPrev" aria-label="Evento anterior">←</button>
                                 <button type="button" class="carousel-btn" id="evNext" aria-label="Evento siguiente">→</button>
