@@ -42,3 +42,7 @@ Thumbs.db
 # Known hosts local
 .ssh_known_hosts
 .ssh_known_hosts.old
+
+# Perfil de navegador usado para referencias
+.ref-prof/
+**/.ref-prof/
