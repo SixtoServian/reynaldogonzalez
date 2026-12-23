@@ -1,15 +1,15 @@
 # Campus de Vóley Reynaldo González — Club Independencia Star
 
-**Cliente:** Campus de Vóley Reynaldo González / Club Independencia Star  
-**Estado:** documentación / preimplementación. El código de producto todavía no empezó. Servidor Cloud configurado, CI y CD del prototipo activos, dominio con HTTPS y página provisional; aplicación Laravel pendiente de deploy.  
-**Prototipo vigente:** v2.1  
-**Backlog vigente:** v0.3 (24 HUs; Opción B)  
-**SOW:** v0.4 — pago recibido; versión para imprimir y completar a mano.  
-**MER:** v0.2 — normalización y medios aplicados.  
-**Tipo de repositorio:** interno de la empresa. El cliente accede al producto, no a este repositorio.  
-**Sitio:** https://reynaldogonzalez.com.ar (página provisional)  
-**Producción:** `main`  
-**Integración/staging:** `develop`  
+**Cliente:** Campus de Vóley Reynaldo González / Club Independencia Star
+**Estado:** en desarrollo. Home y panel de administración implementados. Staging de Laravel activo en https://cis-for.sytes.net; producción pendiente.
+**Prototipo vigente:** v2.1
+**Backlog vigente:** v0.3 (24 HUs; Opción B)
+**SOW:** v0.4 — pago recibido; versión para imprimir y completar a mano.
+**MER:** v0.2 — normalización y medios aplicados.
+**Tipo de repositorio:** interno de la empresa. El cliente accede al producto, no a este repositorio.
+**Sitio:** https://reynaldogonzalez.com.ar (página provisional)
+**Producción:** `main`
+**Integración/staging:** `develop`
 **Última actualización:** 2026-12-23
 
 ---
@@ -31,7 +31,7 @@ No incluye (por ahora):
 - Inscripción online al club (es presencial).
 - Formulario de preinscripción a cursos sin aprobación expresa.
 - Pagos online, app móvil, multi-club.
-- La aplicación Laravel todavía no está desplegada en el servidor; el dominio muestra una página provisional.
+- La producción todavía no está desplegada; el dominio muestra una página provisional. La aplicación está disponible en staging.
 - El staging/CI se hace en el Proxmox casero; producción en el Cloud Server DonWeb.
 
 ## 2. Stack
@@ -42,12 +42,12 @@ No incluye (por ahora):
 - Nginx + PHP-FPM.
 - Repositorio GitHub privado.
 - CI con GitHub Actions: PHP 8.5, Node 22, tests SQLite, migraciones PostgreSQL 18, Pint, `composer audit` y build de Vite.
-- CD del prototipo con GitHub Actions hacia `cis-for.sytes.net` (secret `PROTO_SSH_KEY`).
+- CD de staging con GitHub Actions hacia `cis-for.sytes.net` (secret `PROTO_SSH_KEY`); los assets se compilan en CI.
 
 ## 3. Documentación
 
 - [`docs/04-backlog-hus.md`](docs/04-backlog-hus.md) — HUs, criterios de aceptación y decisiones.
-- [`docs/hus/`](docs/hus/README.md) — HUs en ejecución (I-01 CI, I-02 CD del prototipo).
+- [`docs/hus/`](docs/hus/README.md) — HUs en ejecución (I-01 CI, I-02 staging/CD).
 - [`docs/06-adr-003-github-free.md`](docs/06-adr-003-github-free.md) — decisión de seguir con GitHub Free sin branch protection.
 - [`docs/08-sow-borrador.md`](docs/08-sow-borrador.md) — SOW v0.4 para imprimir y completar a mano.
 - [`docs/09-mer.md`](docs/09-mer.md) — MER y diccionario de datos v0.2.
@@ -111,7 +111,7 @@ composer audit
 - **Seguridad:** root solo con llave; contraseña SSH deshabilitada; UFW; fail2ban; Postfix deshabilitado.
 - **Dominio:** `reynaldogonzalez.com.ar` y `www` con HTTPS y renovación automática.
 - **Usuario de deploy:** `deploy` (con llave).
-- **Prototipo/staging:** `https://cis-for.sytes.net` (VM del Proxmox casero; usuario de CD `deployproto`).
+- **Staging:** `https://cis-for.sytes.net` (VM del Proxmox casero; app Laravel con PostgreSQL 18 y usuario de CD `deployproto`). El prototipo estático está archivado en `docs/prototipo/`.
 
 ## 6. Estado del proyecto
 
@@ -121,10 +121,10 @@ composer audit
 - MER: v0.2 (4NF y política de medios aplicadas). ADR: cerrados. SOW: v0.4 para imprimir y firmar.
 - Repositorio: inicializado.
 - CI: workflow `.github/workflows/ci.yml` activo y en verde (runs #1 y #2).
-- CD del prototipo: workflow `.github/workflows/deploy-prototype.yml` activo; Deploy prototype #2 en verde y `cis-for.sytes.net` verificado.
-- CD de producción y deploy de la app Laravel: pendientes.
-- Servidor: configurado; página provisional con HTTPS.
-- Aplicación Laravel: pendiente de deploy.
+- CD de staging: workflow `.github/workflows/deploy-staging.yml`; app Laravel desplegada en `cis-for.sytes.net`.
+- CD y deploy de producción: pendientes.
+- Servidor de producción: configurado; página provisional con HTTPS.
+- Aplicación Laravel: desplegada en staging; producción pendiente.
 
 ## 7. Seguridad
 
@@ -143,7 +143,7 @@ composer audit
 - `main`: producción. Solo recibe releases/merges revisados desde `develop`; no se pushea directo.
 - `develop`: integración y staging. Base de las ramas de trabajo; el CI corre acá.
 - `feat/HU-XXX-descripcion`, `fix/...`, `chore/...`: ramas cortas creadas desde `develop`.
-- El CD del prototipo se dispara desde `develop`; `main` queda para la versión estable y el deploy de producción.
+- El CD de staging se dispara desde `develop`; `main` queda para la versión estable y el deploy de producción.
 - GitHub Free no bloquea push directo a `main` (decisión ADR-003). El cumplimiento del flujo es acordado; no usar el permiso de escritura para saltearlo.
 
 ### Pasos
