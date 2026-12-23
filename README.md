@@ -4,8 +4,8 @@
 **Estado:** documentación / preimplementación. El código de producto todavía no empezó. Servidor Cloud configurado, CI y CD del prototipo activos, dominio con HTTPS y página provisional; aplicación Laravel pendiente de deploy.  
 **Prototipo vigente:** v2.1  
 **Backlog vigente:** v0.3 (24 HUs; Opción B)  
-**SOW:** v0.3 — pago recibido; versión para imprimir y completar a mano.  
-**MER:** v0.1 — borrador para revisión.  
+**SOW:** v0.4 — pago recibido; versión para imprimir y completar a mano.  
+**MER:** v0.2 — normalización y medios aplicados.  
 **Tipo de repositorio:** interno de la empresa. El cliente accede al producto, no a este repositorio.  
 **Sitio:** https://reynaldogonzalez.com.ar (página provisional)  
 **Producción:** `main`  
@@ -49,8 +49,8 @@ No incluye (por ahora):
 - [`docs/04-backlog-hus.md`](docs/04-backlog-hus.md) — HUs, criterios de aceptación y decisiones.
 - [`docs/hus/`](docs/hus/README.md) — HUs en ejecución (I-01 CI, I-02 CD del prototipo).
 - [`docs/06-adr-003-github-free.md`](docs/06-adr-003-github-free.md) — decisión de seguir con GitHub Free sin branch protection.
-- [`docs/08-sow-borrador.md`](docs/08-sow-borrador.md) — SOW v0.3 para imprimir y completar a mano.
-- [`docs/09-mer.md`](docs/09-mer.md) — MER y diccionario de datos v0.1.
+- [`docs/08-sow-borrador.md`](docs/08-sow-borrador.md) — SOW v0.4 para imprimir y completar a mano.
+- [`docs/09-mer.md`](docs/09-mer.md) — MER y diccionario de datos v0.2.
 - [`docs/05-ficha-datos-cliente.md`](docs/05-ficha-datos-cliente.md) — datos que debe completar el cliente.
 - [`docs/01-brief-cliente.md`](docs/01-brief-cliente.md) — brief.
 - [`docs/00-fase-0-entrevista.md`](docs/00-fase-0-entrevista.md) — descubrimiento.
@@ -118,7 +118,7 @@ composer audit
 - Descubrimiento y brief: completos.
 - Prototipo: v2.1 aprobado por el cliente.
 - Backlog: v0.3. Opción B: v1 con Estadísticas; cursos/planilla en v1.1.
-- MER: v0.1 (a revisar). ADR: cerrados. SOW: v0.3 para imprimir y firmar.
+- MER: v0.2 (4NF y política de medios aplicadas). ADR: cerrados. SOW: v0.4 para imprimir y firmar.
 - Repositorio: inicializado.
 - CI: workflow `.github/workflows/ci.yml` activo y en verde (runs #1 y #2).
 - CD del prototipo: workflow `.github/workflows/deploy-prototype.yml` activo; Deploy prototype #2 en verde y `cis-for.sytes.net` verificado.

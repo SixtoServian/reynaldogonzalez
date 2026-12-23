@@ -516,7 +516,7 @@ No cierres el SOW con el precio anterior (4–5 M) sin revisar este alcance: se 
 2. **Cuentas:** ¿los dos usuarios son solo de contenido y el dev tiene un tercer usuario técnico, o el dev entra por servidor? ¿Mismos permisos para los dos administradores?
 3. **Login:** confirmar `/logincampus`; ¿MFA obligatorio? ¿Quién resetea contraseñas? ¿Cloudflare Access/VPN o solo 2FA?
 4. **Cursos/planilla:** ¿formulario online (Opción A), link a WhatsApp (B) o Google Forms (C)? Si es A: campos, cupo, consentimiento, antispam, responsable de datos.
-5. **Estadísticas:** resuelto: incluidas en v1 (Opción B). Falta definir campos de jugador, quién carga, frecuencia y si los partidos de Agenda alimentan las estadísticas.
+5. **Estadísticas:** resuelto: incluidas en v1 (Opción B). Agenda y Estadísticas comparten `matches` (mismo partido; la Agenda usa programados y Estadísticas usa jugados). Falta definir campos de jugador, quién carga y frecuencia.
 6. **Imágenes editables:** **resuelto** (2026-12-22): logo y fondo del campus y logo/escudo/fondo del CIS se editan desde el panel. Falta confirmar si el logo de Contacto es el mismo archivo y cuáles fotos de Contacto se cambian.
 7. **Imagen y datos de menores:** autorizaciones de padres/tutores; ¿se publican nombres completos en jugadores/posiciones? ¿Quién es el responsable de datos?
 8. **Actualidad:** ¿embed oficial de IG/FB/YouTube o solo enlace? ¿Son cuentas públicas? ¿Cómo se cargan las publicaciones? ¿Se usa una portada?

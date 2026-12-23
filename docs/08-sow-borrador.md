@@ -4,10 +4,10 @@
 **Cliente:** Campus de Vóley Reynaldo González / Club Independencia Star (razón social y CUIT a completar)  
 **Proyecto:** Sitio web del Campus de Vóley Reynaldo González y sección Club Independencia Star  
 **Fecha:** 2026-12-23  
-**Versión:** 0.3 — para firma  
+**Versión:** 0.4 — para firma  
 **Estado:** Versión para imprimir y completar a mano. Pago recibido; Opción B seleccionada; el cliente no requiere factura. Los campos legales, de contacto, montos/fechas, valor de dominio y firma se completan en la copia impresa.
 
-> Documento para el cliente. El alcance de referencia es el prototipo aprobado v2.1, el backlog v0.3 y el MER.  
+> Documento para el cliente. El alcance de referencia es el prototipo aprobado v2.1, el backlog v0.3 y el MER v0.2.  
 > Los campos con líneas en blanco se completan a mano en la copia impresa; no se cargan en el repositorio.
 
 ---
@@ -68,9 +68,10 @@ Quedan descartadas para este SOW las opciones A (sin Estadísticas) y C (con cur
 - Dos cuentas de administrador para el cliente; no recibe root del servidor.
 - Login con usuario y contraseña; el acceso no depende de una URL secreta.
 - CRUD de actividades, eventos, publicidades, publicaciones de Actualidad, agenda, equipos, contacto, redes y CV.
+- Los datos de contacto (email, teléfono, WhatsApp, dirección y horario) son editables desde el panel.
 - Publicidades compartidas entre Campus y CIS, con vigencia, orden y enlace.
 - Edición de logo y fondo del hero del Campus, y logo/escudo/fondo del CIS desde el panel, según lo acordado.
-- Administración de imágenes con validación de tipo, peso y dimensiones; almacenamiento fuera de rutas ejecutables.
+- Administración de las imágenes locales permitidas (hero/central, logos, foto del dueño, CV y banners de publicidad) con validación de tipo, peso y dimensiones; almacenamiento fuera de rutas ejecutables.
 - Auditoría de acciones de los administradores.
 
 **Técnico**
@@ -102,7 +103,9 @@ Quedan descartadas para este SOW las opciones A (sin Estadísticas) y C (con cur
 - Módulo de cursos con planilla de inscripción (v1.1; la v1 puede anunciar cursos próximos dentro de las 4 burbujas).
 - App móvil, multi-club, chat, comentarios o mensajería en tiempo real.
 - WebSockets en v1. El sitio es de contenido y no necesita tiempo real.
+- 2FA obligatorio para administradores (no incluido en v1); se puede incorporar como mejora posterior.
 - Subida de fotos/videos propios para Actualidad; se usan enlaces/embeds de IG, Facebook y YouTube.
+- Almacenamiento local de fotos/videos de actividades, eventos, equipos o Actualidad. Solo se almacenan localmente hero/central, logos, foto del dueño, CV y banners de publicidad; el resto se enlaza desde redes. Si el cliente pide alojar más medios, se renegocia almacenamiento y costo.
 - Email/casillas y configuración de correo; se cotizan aparte.
 - Compra, registro o renovación del dominio; el dominio queda a nombre del cliente.
 - Carga de contenido, diseño de banners/publicidades y gestión comercial de sponsors.
@@ -147,7 +150,8 @@ Quedan descartadas para este SOW las opciones A (sin Estadísticas) y C (con cur
 - El contenido, el dominio y las autorizaciones de imagen y datos son responsabilidad del cliente.
 - El sitio tiene dos cuentas de administrador. La capacidad prevista es de hasta **1.000 visitantes por mes**, sin cuentas de visitante ni registro público. No se garantiza un número de visitantes concurrentes; si el tráfico crece, se escala.
 - Sin WebSockets en v1.
-- Las fotografías y videos de Actualidad se publican mediante embeds o enlaces externos.
+- Las fotografías y videos de Actualidad, actividades, eventos y equipos se publican mediante embeds o enlaces de redes. Solo hero/central, logos, contacto, CV y banners de publicidad se almacenan localmente.
+- Los datos de contacto son editables desde el panel.
 - El cliente no recibe acceso al repositorio ni root del servidor; recibe el producto y los accesos de administrador.
 - El presupuesto se basa en este SOW; todo cambio se cotiza por escrito.
 
