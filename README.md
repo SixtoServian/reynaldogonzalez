@@ -6,6 +6,8 @@
 **Backlog vigente:** v0.2 (24 HUs)  
 **Tipo de repositorio:** interno de la empresa. El cliente accede al producto, no a este repositorio.  
 **Sitio:** https://reynaldogonzalez.com.ar (página provisional)  
+**Producción:** `main`  
+**Integración/staging:** `develop`  
 **Última actualización:** 2026-12-22
 
 ---
@@ -132,13 +134,23 @@ composer audit
 
 ## 8. Cómo contribuir
 
+### Ramas
+
+- `main`: producción. Solo recibe releases/merges revisados desde `develop`; no se pushea directo.
+- `develop`: integración y staging. Base de las ramas de trabajo; el CI corre acá.
+- `feat/HU-XXX-descripcion`, `fix/...`, `chore/...`: ramas cortas creadas desde `develop`.
+- El CD del prototipo se dispara desde `develop`; `main` queda para la versión estable y el deploy de producción.
+- GitHub Free no bloquea push directo a `main` (decisión ADR-003). El cumplimiento del flujo es acordado; no usar el permiso de escritura para saltearlo.
+
+### Pasos
+
 1. Leer el SOP, el backlog y la HU.
-2. Crear rama `feat/HU-XXX-descripcion` o `fix/...`.
+2. Crear rama `feat/HU-XXX-descripcion`, `fix/...` o `chore/...` desde `develop`.
 3. Implementar con tests.
-4. Abrir PR usando la plantilla de la empresa.
+4. Abrir PR usando la plantilla de la empresa, con base `develop`.
 5. CI verde y revisión.
 6. Actualizar documentación y HU.
-7. Integrar con `develop`/`main` según corresponda.
+7. Integrar en `develop`. El release a `main` se hace por PR desde `develop` cuando corresponde.
 
 ## 9. Contactos
 

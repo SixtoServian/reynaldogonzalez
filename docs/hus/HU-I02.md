@@ -20,6 +20,7 @@ Tener una página de prototipo actualizada y auditable, separada de producción.
 ## Contexto
 
 - Destino: `https://cis-for.sytes.net` (VM del Proxmox casero, puerto SSH `22114`).
+- El CD del prototipo se dispara desde `develop` (staging) y también admite ejecución manual; `main` queda para la versión estable.
 - Usuario de deploy dedicado: `deployproto`; solo escribe en `/var/www/prototipo`; no tiene sudo.
 - La llave pública está en `/home/deployproto/.ssh/authorized_keys`.
 - La llave privada está en la máquina local: `~/.ssh/id_ed25519_proto_gh` (no se agrega al repo).
