@@ -1,8 +1,14 @@
 <?php
 
+use App\Http\Controllers\AdminActivityController;
+use App\Http\Controllers\AdminAdvertisementController;
+use App\Http\Controllers\AdminContactSettingsController;
 use App\Http\Controllers\AdminDashboardController;
+use App\Http\Controllers\AdminEventController;
+use App\Http\Controllers\AdminHeroSettingsController;
 use App\Http\Controllers\AdminLoginController;
 use App\Http\Controllers\AdminPasswordController;
+use App\Http\Controllers\AdminSocialLinkController;
 use App\Http\Controllers\ClubController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
@@ -25,4 +31,38 @@ Route::middleware(['auth', 'admin.active', 'admin.password'])
 
         Route::get('/password', [AdminPasswordController::class, 'edit'])->name('password.edit');
         Route::put('/password', [AdminPasswordController::class, 'update'])->name('password.update');
+
+        Route::get('/actividades', [AdminActivityController::class, 'index'])->name('activities.index');
+        Route::get('/actividades/crear', [AdminActivityController::class, 'create'])->name('activities.create');
+        Route::post('/actividades', [AdminActivityController::class, 'store'])->name('activities.store');
+        Route::get('/actividades/{activity}/editar', [AdminActivityController::class, 'edit'])->name('activities.edit');
+        Route::put('/actividades/{activity}', [AdminActivityController::class, 'update'])->name('activities.update');
+        Route::patch('/actividades/{activity}/estado', [AdminActivityController::class, 'toggleStatus'])->name('activities.toggle');
+
+        Route::get('/eventos', [AdminEventController::class, 'index'])->name('events.index');
+        Route::get('/eventos/crear', [AdminEventController::class, 'create'])->name('events.create');
+        Route::post('/eventos', [AdminEventController::class, 'store'])->name('events.store');
+        Route::get('/eventos/{event}/editar', [AdminEventController::class, 'edit'])->name('events.edit');
+        Route::put('/eventos/{event}', [AdminEventController::class, 'update'])->name('events.update');
+        Route::patch('/eventos/{event}/estado', [AdminEventController::class, 'toggleStatus'])->name('events.toggle');
+
+        Route::get('/publicidades', [AdminAdvertisementController::class, 'index'])->name('advertisements.index');
+        Route::get('/publicidades/crear', [AdminAdvertisementController::class, 'create'])->name('advertisements.create');
+        Route::post('/publicidades', [AdminAdvertisementController::class, 'store'])->name('advertisements.store');
+        Route::get('/publicidades/{advertisement}/editar', [AdminAdvertisementController::class, 'edit'])->name('advertisements.edit');
+        Route::put('/publicidades/{advertisement}', [AdminAdvertisementController::class, 'update'])->name('advertisements.update');
+        Route::patch('/publicidades/{advertisement}/estado', [AdminAdvertisementController::class, 'toggleStatus'])->name('advertisements.toggle');
+
+        Route::get('/hero', [AdminHeroSettingsController::class, 'edit'])->name('hero.edit');
+        Route::put('/hero', [AdminHeroSettingsController::class, 'update'])->name('hero.update');
+
+        Route::get('/contacto', [AdminContactSettingsController::class, 'edit'])->name('contact.edit');
+        Route::put('/contacto', [AdminContactSettingsController::class, 'update'])->name('contact.update');
+
+        Route::get('/redes', [AdminSocialLinkController::class, 'index'])->name('social-links.index');
+        Route::get('/redes/crear', [AdminSocialLinkController::class, 'create'])->name('social-links.create');
+        Route::post('/redes', [AdminSocialLinkController::class, 'store'])->name('social-links.store');
+        Route::get('/redes/{socialLink}/editar', [AdminSocialLinkController::class, 'edit'])->name('social-links.edit');
+        Route::put('/redes/{socialLink}', [AdminSocialLinkController::class, 'update'])->name('social-links.update');
+        Route::patch('/redes/{socialLink}/estado', [AdminSocialLinkController::class, 'toggleStatus'])->name('social-links.toggle');
     });

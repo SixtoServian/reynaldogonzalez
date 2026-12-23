@@ -15,9 +15,16 @@
                     Campus de Vóley <span class="font-normal text-slate-500">· Administración</span>
                 </a>
 
-                <nav class="flex flex-wrap items-center gap-2 text-sm font-semibold" aria-label="Navegación del panel">
+                <nav class="flex flex-wrap items-center gap-1 text-sm font-semibold" aria-label="Navegación del panel">
+                    <a href="{{ route('admin.dashboard') }}" class="rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Panel</a>
+                    <a href="{{ route('admin.activities.index') }}" class="rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Actividades</a>
+                    <a href="{{ route('admin.events.index') }}" class="rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Eventos</a>
+                    <a href="{{ route('admin.advertisements.index') }}" class="rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Publicidades</a>
+                    <a href="{{ route('admin.hero.edit') }}" class="rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Hero</a>
+                    <a href="{{ route('admin.contact.edit') }}" class="rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Contacto</a>
+                    <a href="{{ route('admin.social-links.index') }}" class="rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Redes</a>
                     <a href="{{ route('home') }}" class="rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900" target="_blank" rel="noopener">Ver sitio</a>
-                    <a href="{{ route('admin.password.edit') }}" class="rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Cambiar contraseña</a>
+                    <a href="{{ route('admin.password.edit') }}" class="rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Contraseña</a>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" class="rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Salir</button>
@@ -30,6 +37,12 @@
             @if (session('status'))
                 <div class="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-900">
                     {{ session('status') }}
+                </div>
+            @endif
+
+            @if (session('error'))
+                <div class="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-900">
+                    {{ session('error') }}
                 </div>
             @endif
 
