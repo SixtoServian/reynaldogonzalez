@@ -181,7 +181,7 @@ Si un punto no aplica, escribir "No aplica" o "A definir".
 - ¿Se requiere entorno de staging? Sí / No: ___________________________
 - ¿SOP está disponible? Sí / No: ______________________________________
 - Enlace/archivo del SOP: _____________________________________________
-- ¿1.000 usuarios es concurrente o total/mensual? _______________________
+- Capacidad acordada: dos administradores y hasta 1.000 visitantes por mes; sin registro de visitantes. Confirmar: ______
 
 ## N. Contenido inicial y lanzamiento
 

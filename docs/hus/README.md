@@ -7,4 +7,4 @@ El backlog completo sigue en [`docs/04-backlog-hus.md`](../04-backlog-hus.md). A
 | HU-I01 · Repositorio privado y CI | Cerrada | [HU-I01.md](HU-I01.md) |
 | HU-I02 · CD del prototipo / staging | CD del prototipo cerrado; staging de app pendiente | [HU-I02.md](HU-I02.md) |
 
-Las HUs funcionales del sitio (Campus y CIS) siguen condicionadas al cierre del SOW y a la definición de los 1.000 usuarios. Las HUs técnicas de seguridad y traspaso se retoman después.
+Las HUs funcionales del sitio (Campus y CIS) siguen condicionadas al cierre del SOW y a la ficha del cliente. La capacidad acordada es 2 cuentas de administrador y hasta 1.000 visitantes por mes. Las HUs técnicas de seguridad y traspaso se retoman después.

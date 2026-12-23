@@ -3,12 +3,12 @@
 **Cliente:** Campus de Vóley Reynaldo González / Club Independencia Star  
 **Estado:** documentación / preimplementación. El código de producto todavía no empezó. Servidor Cloud configurado, CI y CD del prototipo activos, dominio con HTTPS y página provisional; aplicación Laravel pendiente de deploy.  
 **Prototipo vigente:** v2.1  
-**Backlog vigente:** v0.2 (24 HUs)  
+**Backlog vigente:** v0.3 (24 HUs; Opción B)  
 **Tipo de repositorio:** interno de la empresa. El cliente accede al producto, no a este repositorio.  
 **Sitio:** https://reynaldogonzalez.com.ar (página provisional)  
 **Producción:** `main`  
 **Integración/staging:** `develop`  
-**Última actualización:** 2026-12-22
+**Última actualización:** 2026-12-23
 
 ---
 
@@ -22,7 +22,7 @@ El proyecto incluye:
 - Panel de administración con dos cuentas para el cliente.
 - Gestión de actividades, eventos, publicaciones, agenda, equipos, estadísticas, publicidad, contacto, CV y redes.
 - Protección contra inyección SQL, auditoría de acciones y backups.
-- Preparación para soportar **1.000 usuarios** (supuesto propuesto: usuarios registrados/totales, no 1.000 concurrentes; si la medición lo exige, se escala el servidor).
+- Dos cuentas de administrador y capacidad prevista de hasta **1.000 visitantes por mes**; sin registro de visitantes. Si el tráfico crece, se escala el servidor.
 
 No incluye (por ahora):
 
@@ -114,7 +114,7 @@ composer audit
 
 - Descubrimiento y brief: completos.
 - Prototipo: v2.1 aprobado por el cliente.
-- Backlog: v0.2, con HUs condicionales a cerrar.
+- Backlog: v0.3. Opción B: v1 con Estadísticas; cursos/planilla en v1.1.
 - MER, ADR y SOW: pendientes de cerrar antes de implementar.
 - Repositorio: inicializado.
 - CI: workflow `.github/workflows/ci.yml` activo y en verde (runs #1 y #2).

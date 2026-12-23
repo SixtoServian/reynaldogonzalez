@@ -4,10 +4,10 @@
 **Cliente:** Campus de Vóley Reynaldo González / Club Independencia Star (razón social, CUIT y representante a completar)  
 **Proyecto:** Sitio web del Campus de Vóley Reynaldo González y sección Club Independencia Star  
 **Fecha:** 2026-12-23  
-**Versión:** 0.1 — borrador  
-**Estado:** Borrador para revisión. **No firmar** hasta completar partes, precio, alcance elegido y datos legales.
+**Versión:** 0.2 — borrador  
+**Estado:** Opción B seleccionada; pendiente completar partes, precio y datos legales. **No firmar** todavía.
 
-> Documento para el cliente. El alcance de referencia es el prototipo aprobado v2.1 y el backlog v0.2.
+> Documento para el cliente. El alcance de referencia es el prototipo aprobado v2.1 y el backlog v0.3.
 
 ---
 
@@ -35,17 +35,13 @@ El sitio está pensado para operar con **dos cuentas de administrador** del club
 
 ## 3. Alcance
 
-### 3.1 Decisión de alcance
+### 3.1 Alcance v1 acordado — Opción B
 
-El cliente debe elegir una opción antes de firmar:
+El alcance v1 comprende la base común y el módulo de Estadísticas. Cursos y planilla de inscripción quedan para v1.1 y no están incluidos en este SOW. El plazo estimado es de 2,5 meses desde la firma, el anticipo y la disponibilidad de contenido.
 
-- [ ] **Opción A — Base, 2 meses:** Campus y CIS sin el módulo de Estadísticas y sin cursos/planilla. Ambos pasan a v1.1.
-- [ ] **Opción B — Base + Estadísticas, ~2,5 meses (recomendada):** incluye el módulo de Estadísticas; cursos/planilla pasan a v1.1.
-- [ ] **Opción C — Completa, 3 meses:** incluye Estadísticas y cursos/planilla.
+Quedan descartadas para este SOW las opciones A (sin Estadísticas) y C (con cursos/planilla en v1). Si el cliente las requiere, se cotiza el cambio.
 
-La recomendación del proveedor es la **Opción B**: el pedido del cliente y el menú del CIS incluyen Estadísticas, pero cursos/planilla tienen datos y definición pendientes. El plazo es estimado y corre desde la firma, el anticipo y la disponibilidad de contenido.
-
-### 3.2 Base común a todas las opciones
+### 3.2 Base común del alcance v1
 
 **Campus público**
 
@@ -57,7 +53,7 @@ La recomendación del proveedor es la **Opción B**: el pedido del cliente y el 
 
 **Sección Club Independencia Star (CIS)**
 
-- Inicio y menú: Inicio, Agenda, Actualidad, Equipos, Estadísticas, Inscribirme, Contacto. El ítem Estadísticas se activa cuando se contrata el módulo.
+- Inicio y menú: Inicio, Agenda, Actualidad, Equipos, Estadísticas, Inscribirme, Contacto. Estadísticas está incluida en v1.
 - Agenda: próximos partidos, editable.
 - Actualidad: publicaciones paginadas de 12 por página, sin filtros; fotos/videos desde Instagram, Facebook o YouTube mediante enlaces/embeds; no se alojan fotos ni videos propios en el servidor.
 - Equipos: foto y título (Sub 15, Sub 20, etc.), CRUD.
@@ -83,24 +79,25 @@ La recomendación del proveedor es la **Opción B**: el pedido del cliente y el 
 - HTTPS con certificado y renovación automática.
 - Backups y monitoreo según la sección 5.
 
-### 3.3 Módulos opcionales (v1.1 o Opción C)
-
-**Estadísticas**
+### 3.3 Estadísticas — incluida en v1
 
 - Enlace por cada equipo activo desde la sección Estadísticas.
 - Jugadores, campeonatos vigentes, partidos ganados/perdidos con fechas.
 - Historial de campeonatos con posición final.
 - Carga administrativa de datos; definición de campos, responsables y frecuencia pendiente de la ficha del cliente.
 
-**Cursos y planilla**
+### 3.4 Cursos y planilla — v1.1 (no incluida en v1)
 
-- Sección de cursos/próximos cursos.
-- Planilla de inscripción: modalidad, campos, cupo y responsable de datos a definir. No se incluye formulario público de inscripción sin aprobación expresa y análisis de datos de menores.
+- Sección de cursos/próximos cursos con planilla de inscripción.
+- Modalidad, campos, cupo y responsable de datos a definir.
+- No se incluye formulario público de inscripción sin aprobación expresa y análisis de datos de menores.
+- En v1, las actividades pueden anunciar cursos próximos dentro de las 4 burbujas; no hay formulario ni planilla asociada.
 
-### 3.4 No incluye
+### 3.5 No incluye
 
 - Inscripción online al club, cuotas, pagos y membresías.
 - Formulario público de preinscripción a cursos mientras no se apruebe.
+- Módulo de cursos con planilla de inscripción (v1.1; la v1 puede anunciar cursos próximos dentro de las 4 burbujas).
 - App móvil, multi-club, chat, comentarios o mensajería en tiempo real.
 - WebSockets en v1. El sitio es de contenido y no necesita tiempo real.
 - Subida de fotos/videos propios para Actualidad; se usan enlaces/embeds de IG, Facebook y YouTube.
@@ -108,13 +105,13 @@ La recomendación del proveedor es la **Opción B**: el pedido del cliente y el 
 - Compra, registro o renovación del dominio; el dominio queda a nombre del cliente.
 - Carga de contenido, diseño de banners/publicidades y gestión comercial de sponsors.
 - Servidor dedicado exclusivo (se cotiza aparte si el cliente lo requiere).
-- Garantizar 1.000 usuarios concurrentes. El supuesto es 1.000 usuarios registrados/totales, con picos menores; si la medición exige más capacidad, se escala y se cotiza el cambio.
+- Garantizar un número de visitantes concurrentes. El supuesto es de 2 cuentas de administrador y hasta 1.000 visitantes por mes; no hay cuentas de visitante ni registro público. Si el tráfico crece, se escala y se cotiza el cambio.
 - Cambios de alcance sin presupuesto y aprobación escrita.
 
-### 3.5 Anexos de alcance
+### 3.6 Anexos de alcance
 
 - Prototipo aprobado v2.1.
-- Backlog de HUs v0.2.
+- Backlog de HUs v0.3.
 - Ficha de datos del cliente (a completar).
 - Política de privacidad y autorizaciones de imagen (a completar).
 
@@ -123,7 +120,7 @@ La recomendación del proveedor es la **Opción B**: el pedido del cliente y el 
 | Entregable | Contenido | Condición |
 |---|---|---|
 | Sitio público Campus | Secciones del alcance, responsive, HTTPS | Al aprobar la etapa |
-| Sección CIS | Agenda, Actualidad, Equipos, Inscribirme, Contacto y Estadísticas si se contrata | Al aprobar la etapa |
+| Sección CIS | Agenda, Actualidad, Equipos, Inscribirme, Contacto y Estadísticas | Al aprobar la etapa |
 | Panel de administración | Dos cuentas, CRUD y edición de imágenes | Al aprobar la etapa |
 | Documentación | Manual de administración y operación técnica | Antes del lanzamiento |
 | Capacitación | Sesión remota para los administradores | Antes del lanzamiento |
@@ -145,7 +142,8 @@ La recomendación del proveedor es la **Opción B**: el pedido del cliente y el 
 - El cliente entrega textos, fotos, logos, CV, redes, datos de contacto y autorizaciones en las fechas acordadas.
 - El cliente designa dos administradores y un responsable de aprobaciones.
 - El contenido, el dominio y las autorizaciones de imagen y datos son responsabilidad del cliente.
-- 1.000 usuarios se interpretan como **usuarios registrados/totales**, no concurrentes. Sin WebSockets en v1.
+- El sitio tiene dos cuentas de administrador. La capacidad prevista es de hasta **1.000 visitantes por mes**, sin cuentas de visitante ni registro público. No se garantiza un número de visitantes concurrentes; si el tráfico crece, se escala.
+- Sin WebSockets en v1.
 - Las fotografías y videos de Actualidad se publican mediante embeds o enlaces externos.
 - El cliente no recibe acceso al repositorio ni root del servidor; recibe el producto y los accesos de administrador.
 - El presupuesto se basa en este SOW; todo cambio se cotiza por escrito.
@@ -174,17 +172,17 @@ La recomendación del proveedor es la **Opción B**: el pedido del cliente y el 
 |---|---|---|
 | Firma y anticipo | Día 0 | Inicio del proyecto |
 | Entrega de contenido y datos | Semanas 1–2 | A cargo del cliente |
-| Aprobación de staging | Semana 6–8 | Según opción |
-| Lanzamiento | Semana 8–12 | Según opción |
+| Aprobación de staging | Semana 7–9 | Según avance y contenido |
+| Lanzamiento | Semana 10–12 | Según avance y contenido |
 | Garantía | 60 días | Desde el lanzamiento |
 
-Los plazos se cuentan desde la firma, el anticipo y la disponibilidad de contenido y accesos. Los atrasos del cliente corren el cronograma. La Opción A estima 2 meses; la B, 2,5; la C, 3, a confirmar.
+Los plazos se cuentan desde la firma, el anticipo y la disponibilidad de contenido y accesos. Los atrasos del cliente corren el cronograma. El alcance v1 (Opción B) estima 2,5 meses, a confirmar con el cliente.
 
 ## 9. Precio y forma de pago
 
 ### 9.1 Desarrollo
 
-- **Opción elegida:** A / B / C.
+- **Alcance acordado:** Opción B (base + Estadísticas; cursos/planilla en v1.1).
 - **Precio de desarrollo:** ARS ____________________ (a completar).
 - **Forma de pago propuesta:** 40% al firmar, 30% al aprobar staging, 30% al lanzar.
 - **Facturación:** a definir (IVA, comprobante, condición fiscal).
@@ -217,7 +215,7 @@ Los plazos se cuentan desde la firma, el anticipo y la disponibilidad de conteni
 
 ## 12. Aceptación y firma
 
-- El prototipo v2.1 y el backlog v0.2 son la línea base de alcance.
+- El prototipo v2.1 y el backlog v0.3 son la línea base de alcance.
 - Cada hito se acepta por escrito (email o acta).
 - Si no hay respuesta en ______ días, se coordina una nueva fecha; no se presume aceptación silenciosa.
 - El lanzamiento se considera aceptado al ser verificado en producción y transcurridos ______ días sin observaciones críticas.
@@ -230,7 +228,7 @@ Los plazos se cuentan desde la firma, el anticipo y la disponibilidad de conteni
 ## Anexos
 
 - A. Prototipo aprobado v2.1.
-- B. Backlog de HUs v0.2.
+- B. Backlog de HUs v0.3.
 - C. Ficha de datos del cliente.
 - D. Política de privacidad y autorizaciones.
 - E. Plan de deploy / SLA / backups (a completar).

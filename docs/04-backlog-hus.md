@@ -1,7 +1,7 @@
 # Backlog de HUs — Campus de Vóley Reynaldo González / Club Independencia Star
 
-**Versión:** 0.2 · **Fecha:** 2026-12-22  
-**Estado:** para validar con el cliente antes de pasar a SOW.  
+**Versión:** 0.3 · **Fecha:** 2026-12-23  
+**Estado:** Opción B seleccionada por el proveedor; base del SOW; a validar con el cliente.  
 **Fuente:** feedback del cliente del 2026-12-20 y 2026-12-22 + prototipo v2.1 aprobado.  
 **Formato:** `Como [rol], quiero [acción], para [beneficio]` + criterios de aceptación.
 
@@ -234,7 +234,7 @@
 ### HU-V06 · Estadísticas — sección pública y páginas por equipo
 **Como** visitante, **quiero** ver un enlace por cada equipo y su detalle, **para** consultar jugadores, campeonatos y resultados.
 
-**Prioridad:** M (pedido del cliente) · **Release propuesta:** v1.1  
+**Prioridad:** M (pedido del cliente) · **Release propuesta:** v1 (Opción B)  
 ⚠️ **Impacto de plazo:** este módulo agrega esfuerzo y datos que hoy no existen.
 
 **Criterios de aceptación**
@@ -254,7 +254,7 @@
 ### HU-V07 · Estadísticas — administración desde el panel
 **Como** administrador, **quiero** cargar equipos, jugadores, campeonatos, partidos y posiciones, **para** que las estadísticas públicas se actualicen sin tocar código.
 
-**Prioridad:** M (pedido del cliente) · **Release propuesta:** v1.1
+**Prioridad:** M (pedido del cliente) · **Release propuesta:** v1 (Opción B)
 
 **Criterios de aceptación**
 - [ ] Puedo asignar jugadores a un equipo y editarlos (campos a confirmar).
@@ -464,7 +464,7 @@ El cliente pidió que las burbujas de actividades puedan ser próximos cursos y 
 - **Compatibilidad con el servidor:** PHP 8.5; PostgreSQL 18 en producción (Ubuntu 26.04); local PHP 8.4.27; acordar estándar.
 - **No** se almacenan fotos/videos propios en Actualidad; solo links/embeds.
 - **No** hay formularios públicos de inscripción al club; solo cursos si se aprueba.
-- **Capacidad:** supuesto propuesto para el SOW: **1.000 usuarios registrados/totales, no 1.000 concurrentes**. Sin WebSockets en v1. La arquitectura actual (Nginx + PHP-FPM + PostgreSQL + CDN/caché) se dimensiona para tráfico de club; si el monitoreo o una prueba de carga muestran saturación, se escala verticalmente el Cloud Server y, si hace falta, se suma Redis. Confirmar el supuesto con el cliente en el SOW.
+- **Capacidad:** acordado: **2 cuentas de administrador y hasta 1.000 visitantes por mes**. No hay registro de visitantes ni usuarios públicos. Sin WebSockets en v1. La arquitectura actual (Nginx + PHP-FPM + PostgreSQL + CDN/caché) está holgada para ese volumen; si el tráfico crece, se escala verticalmente el Cloud Server y, si hace falta, se suma Redis.
 - **Seguridad — inyección SQL:** todas las consultas mediante Eloquent/Query Builder con bindings; prohibido concatenar input en SQL; validación; errores SQL no expuestos; usuario de BD con privilegios mínimos; pruebas automáticas con payloads de inyección; si el SOP lo exige, pruebas OWASP.
 - **CI/CD:** CI con GitHub Actions; producción en Cloud Server DonWeb; CD del prototipo en `cis-for.sytes.net`. `main` sin branch protection por GitHub Free (ADR-003).
 
@@ -472,7 +472,7 @@ El cliente pidió que las burbujas de actividades puedan ser próximos cursos y 
 
 ## 9. Fuera de alcance de v1 (a confirmar)
 
-- Módulo de estadísticas (si se pasa a v1.1; el cliente lo pidió y hay que negociarlo).
+- Cursos y planilla de inscripción (pasan a v1.1; las actividades de v1 pueden anunciar cursos próximos sin formulario).
 - Preinscripción a cursos por la web (si se elige la opción B o C).
 - Pagos online, cuotas, membresías.
 - App móvil nativa.
@@ -500,11 +500,7 @@ El cliente pidió que las burbujas de actividades puedan ser próximos cursos y 
 | QA, documentación, capacitación | 25–35 |
 | **Total estimado** | **255–335 h** |
 
-**Lectura:** el alcance completo ya no entra cómodo en 2 meses con un solo desarrollador a tiempo parcial. Hay que elegir:
-
-1. **2 meses** con v1 sin estadísticas ni planilla de cursos (pasan a v1.1), o
-2. **3 meses** para incluir todo, o
-3. mantener 2 meses y recortar otra cosa.
+**Decisión (2026-12-23):** se elige la **Opción B**: v1 con Estadísticas, cursos/planilla en v1.1 y plazo estimado de 2,5 meses. Si el cliente quisiera cursos/planilla en v1, se revisa el plazo y el precio. La opción completa (estadísticas + cursos) quedó estimada en 3 meses.
 
 No cierres el SOW con el precio anterior (4–5 M) sin revisar este alcance: se agregan del orden de **60–100 h** respecto del alcance original.
 
@@ -520,7 +516,7 @@ No cierres el SOW con el precio anterior (4–5 M) sin revisar este alcance: se 
 2. **Cuentas:** ¿los dos usuarios son solo de contenido y el dev tiene un tercer usuario técnico, o el dev entra por servidor? ¿Mismos permisos para los dos administradores?
 3. **Login:** confirmar `/logincampus`; ¿MFA obligatorio? ¿Quién resetea contraseñas? ¿Cloudflare Access/VPN o solo 2FA?
 4. **Cursos/planilla:** ¿formulario online (Opción A), link a WhatsApp (B) o Google Forms (C)? Si es A: campos, cupo, consentimiento, antispam, responsable de datos.
-5. **Estadísticas:** ¿v1 o v1.1? ¿Qué campos de jugador se publican? ¿Quién carga los datos y con qué frecuencia? ¿Hay usuarios por equipo? ¿Los partidos de Agenda alimentan estadísticas?
+5. **Estadísticas:** resuelto: incluidas en v1 (Opción B). Falta definir campos de jugador, quién carga, frecuencia y si los partidos de Agenda alimentan las estadísticas.
 6. **Imágenes editables:** **resuelto** (2026-12-22): logo y fondo del campus y logo/escudo/fondo del CIS se editan desde el panel. Falta confirmar si el logo de Contacto es el mismo archivo y cuáles fotos de Contacto se cambian.
 7. **Imagen y datos de menores:** autorizaciones de padres/tutores; ¿se publican nombres completos en jugadores/posiciones? ¿Quién es el responsable de datos?
 8. **Actualidad:** ¿embed oficial de IG/FB/YouTube o solo enlace? ¿Son cuentas públicas? ¿Cómo se cargan las publicaciones? ¿Se usa una portada?
@@ -531,7 +527,7 @@ No cierres el SOW con el precio anterior (4–5 M) sin revisar este alcance: se 
 13. **Contenido inicial:** quién carga, cuándo, quién entrena a los administradores, fecha de lanzamiento.
 14. **Precio y plazo:** revalidar el SOW por el alcance agregado.
 15. **Nomenclatura:** el cliente dice "administrador"; el dev había pedido "operador". Propongo "Administrador" (contenido) y "Técnico" (dev) o confirmar.
-16. **Capacidad 1.000 usuarios:** supuesto propuesto: registrados/totales, no concurrentes; pico a medir y escalado si hace falta. Confirmar con el cliente en el SOW.
+16. **Capacidad:** acordado: 2 cuentas de administrador y hasta 1.000 visitantes por mes; sin cuentas de visitante ni registro público. No se garantiza un número de visitantes concurrentes.
 
 ### Documentos a completar por el cliente
 1. **Ficha de datos del campus y del CIS** (nombres, contactos, redes, CV, fotos, autorizaciones).
