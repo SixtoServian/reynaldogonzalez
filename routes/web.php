@@ -16,6 +16,16 @@ use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
+
+// El prototipo anterior usaba archivos .html; la app Laravel mantiene las rutas
+// nuevas y redirige las URLs históricas para no romper enlaces o pestañas abiertas.
+Route::permanentRedirect('/index.html', '/');
+Route::permanentRedirect('/prototipo.html', '/');
+Route::permanentRedirect('/diagnostico.html', '/');
+Route::permanentRedirect('/club.html', '/club');
+Route::permanentRedirect('/actividades.html', '/actividades');
+Route::permanentRedirect('/eventos.html', '/eventos');
+Route::permanentRedirect('/admin.html', '/logincampus');
 Route::get('/actividades', [ActivityController::class, 'index'])->name('activities.index');
 Route::get('/eventos', [EventController::class, 'index'])->name('events.index');
 Route::get('/club', [ClubController::class, 'index'])->name('club.index');
