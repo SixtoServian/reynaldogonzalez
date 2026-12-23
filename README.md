@@ -4,6 +4,7 @@
 **Estado:** documentación / preimplementación. El código de producto todavía no empezó. Servidor Cloud configurado, CI y CD del prototipo activos, dominio con HTTPS y página provisional; aplicación Laravel pendiente de deploy.  
 **Prototipo vigente:** v2.1  
 **Backlog vigente:** v0.3 (24 HUs; Opción B)  
+**SOW:** v0.3 — pago recibido; pendiente firma y datos legales.  
 **Tipo de repositorio:** interno de la empresa. El cliente accede al producto, no a este repositorio.  
 **Sitio:** https://reynaldogonzalez.com.ar (página provisional)  
 **Producción:** `main`  

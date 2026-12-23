@@ -1,11 +1,11 @@
 # SOW — Campus de Vóley Reynaldo González / Club Independencia Star
 
 **Proveedor:** Sixto Servian (razón social y CUIT a completar)  
-**Cliente:** Campus de Vóley Reynaldo González / Club Independencia Star (razón social, CUIT y representante a completar)  
+**Cliente:** Campus de Vóley Reynaldo González / Club Independencia Star (razón social y CUIT a completar)  
 **Proyecto:** Sitio web del Campus de Vóley Reynaldo González y sección Club Independencia Star  
 **Fecha:** 2026-12-23  
-**Versión:** 0.2 — borrador  
-**Estado:** Opción B seleccionada; pendiente completar partes, precio y datos legales. **No firmar** todavía.
+**Versión:** 0.3 — para firma  
+**Estado:** Pago recibido; Opción B seleccionada; el cliente no requiere factura. Completar monto/fecha de pago y datos legales antes de la firma.
 
 > Documento para el cliente. El alcance de referencia es el prototipo aprobado v2.1 y el backlog v0.3.
 
@@ -13,17 +13,18 @@
 
 ## 1. Partes
 
-**Proveedor:** ________________________________________________  
+**Proveedor:** Sixto Servian  
 CUIT / condición fiscal: ________________________________________  
 Domicilio / contacto: __________________________________________  
-Email / teléfono: ________________________________________________
+Email: sixtoservian@gmail.com  
+Teléfono: ____________________
 
-**Cliente:** ____________________________________________________  
+**Cliente:** Campus de Vóley Reynaldo González / Club Independencia Star  
 CUIT / condición fiscal: ________________________________________  
-Domicilio / contacto: __________________________________________  
+Domicilio: Formosa, Argentina — dirección a completar: __________________  
 Email / teléfono: ________________________________________________
 
-**Representante del cliente para aprobaciones:** ____________________
+**Representante del cliente para aprobaciones:** Reynaldo González (a confirmar)
 
 ## 2. Antecedentes y objetivo
 
@@ -37,7 +38,7 @@ El sitio está pensado para operar con **dos cuentas de administrador** del club
 
 ### 3.1 Alcance v1 acordado — Opción B
 
-El alcance v1 comprende la base común y el módulo de Estadísticas. Cursos y planilla de inscripción quedan para v1.1 y no están incluidos en este SOW. El plazo estimado es de 2,5 meses desde la firma, el anticipo y la disponibilidad de contenido.
+El alcance v1 comprende la base común y el módulo de Estadísticas. Cursos y planilla de inscripción quedan para v1.1 y no están incluidos en este SOW. El plazo estimado es de 2,5 meses desde la firma, el pago recibido y la disponibilidad de contenido.
 
 Quedan descartadas para este SOW las opciones A (sin Estadísticas) y C (con cursos/planilla en v1). Si el cliente las requiere, se cotiza el cambio.
 
@@ -170,22 +171,23 @@ Quedan descartadas para este SOW las opciones A (sin Estadísticas) y C (con cur
 
 | Hito | Plazo estimado | Condición |
 |---|---|---|
-| Firma y anticipo | Día 0 | Inicio del proyecto |
+| Pago recibido | Ya recibido | Registrar monto y fecha |
+| Firma | Día 0 | Inicio del proyecto |
 | Entrega de contenido y datos | Semanas 1–2 | A cargo del cliente |
 | Aprobación de staging | Semana 7–9 | Según avance y contenido |
 | Lanzamiento | Semana 10–12 | Según avance y contenido |
 | Garantía | 60 días | Desde el lanzamiento |
 
-Los plazos se cuentan desde la firma, el anticipo y la disponibilidad de contenido y accesos. Los atrasos del cliente corren el cronograma. El alcance v1 (Opción B) estima 2,5 meses, a confirmar con el cliente.
+Los plazos se cuentan desde la firma, el pago recibido y la disponibilidad de contenido y accesos. Los atrasos del cliente corren el cronograma. El alcance v1 (Opción B) estima 2,5 meses, a confirmar con el cliente.
 
 ## 9. Precio y forma de pago
 
 ### 9.1 Desarrollo
 
 - **Alcance acordado:** Opción B (base + Estadísticas; cursos/planilla en v1.1).
-- **Precio de desarrollo:** ARS ____________________ (a completar).
-- **Forma de pago propuesta:** 40% al firmar, 30% al aprobar staging, 30% al lanzar.
-- **Facturación:** a definir (IVA, comprobante, condición fiscal).
+- **Precio de desarrollo:** ARS ____________________ (monto abonado; a completar).
+- **Forma de pago:** pago recibido; saldo a confirmar (si el pago cubre el desarrollo, saldo 0).
+- **Facturación:** el cliente manifestó que no requiere factura. Se deja constancia de que ello no modifica las obligaciones fiscales del proveedor.
 - **Moneda y ajuste:** ARS; cláusula de actualización a definir.
 
 ### 9.2 Servicios recurrentes
