@@ -17,9 +17,9 @@ El dueño decidió arrancar con un **Cloud Server de DonWeb de 2 vCPU, 2 GB RAM,
 ## Decisión
 
 1. Contratar el **Cloud Server de DonWeb** de **2 vCPU / 2 GB RAM / 20 GB SSD/NVMe / 1 TB**, con **20 GB de copia de seguridad Standard** incluida y **acceso root/SSH**.
-2. Instalar **Ubuntu Server 24.04 LTS** (Linux, sin Windows).
+2. Instalar **Ubuntu Server 24.04 LTS** con la opción **“Instalación Mínima en Ubuntu 24.04”** (Linux, sin Windows, sin panel ni stack preinstalado).
 3. Base de datos: **PostgreSQL 16+**. No usar MySQL ni MariaDB en este proyecto.
-4. Stack: **Nginx + PHP 8.5 (PHP-FPM) + PostgreSQL + Laravel 13**. Sin NPM, Docker ni Node en producción; los assets se compilan en CI/Proxmox casero.
+4. Stack: **Nginx + PHP 8.5 (PHP-FPM) + PostgreSQL + Laravel 13**. Sin NPM, Docker ni Node en producción; los assets se compilan en CI/Proxmox casero. No elegir las opciones “Laravel en Ubuntu 22.04”, “LEMP”, “LAMP”, CloudPanel/Easypanel/cPanel/Ferozo ni “PostgreSQL en Ubuntu 22.04”: instalan paneles/MySQL o versiones que no queremos.
 5. Usar el **Proxmox casero** para staging/CI/CD y builds. La producción va en el Cloud Server.
 6. Usar el dominio **`reynaldogonzalez.com.ar`** ya comprado, apuntando su DNS a la IP del servidor. El dominio gratis de la promo de DonWeb solo aplica a determinadas extensiones (`.ONLINE`, `.SITE`, `.WEBSITE`, `.STORE`, `.UNO`), no a `.com.ar`; consultar si se puede reclamar para otro dominio/staging.
 7. Cuando aparezca un segundo proyecto o el tráfico lo justifique, migrar a un **Proxmox dedicado** (64 GB RAM / 240 GB SSD) o a una VPS más grande. El Cloud Server puede quedar como staging, backup o servicio secundario.
