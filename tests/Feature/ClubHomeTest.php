@@ -59,6 +59,7 @@ class ClubHomeTest extends TestCase
             'whatsapp' => '+54 9 3704 111 111',
             'address' => 'Formosa, Argentina',
             'hours' => 'Lunes a viernes de 18 a 21',
+            'observations' => 'La inscripción es presencial. Traer DNI y ropa deportiva.',
         ]);
         SocialLink::factory()->create([
             'platform' => 'instagram',
@@ -92,6 +93,9 @@ class ClubHomeTest extends TestCase
 
         $response->assertSee('club@example.com');
         $response->assertSee('https://wa.me/5493704111111');
+        $response->assertSee('Formosa, Argentina');
+        $response->assertSee('Lunes a viernes de 18 a 21');
+        $response->assertSee('La inscripción es presencial. Traer DNI y ropa deportiva.');
         $response->assertSee('https://instagram.com/cis', false);
         $response->assertSee($advertisement->title);
     }

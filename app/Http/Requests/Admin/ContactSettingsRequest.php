@@ -26,6 +26,7 @@ class ContactSettingsRequest extends FormRequest
             'whatsapp' => ['nullable', 'string', 'max:50'],
             'address' => ['nullable', 'string', 'max:255'],
             'hours' => ['nullable', 'string', 'max:255'],
+            'observations' => ['nullable', 'string', 'max:1000'],
         ];
     }
 

@@ -55,6 +55,13 @@
                     <input id="hours" name="hours" type="text" value="{{ old('hours', $contact?->hours) }}" maxlength="255" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-slate-900 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100">
                     @error('hours')<p class="mt-1.5 text-sm font-medium text-red-700">{{ $message }}</p>@enderror
                 </div>
+
+                <div class="md:col-span-2">
+                    <label for="observations" class="mb-1.5 block text-sm font-semibold text-slate-800">Observaciones para la inscripción</label>
+                    <textarea id="observations" name="observations" rows="3" maxlength="1000" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-slate-900 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100">{{ old('observations', $contact?->observations) }}</textarea>
+                    <p class="mt-1 text-xs text-slate-500">Se muestra en la sección “Unirse al club” del CIS. Por ejemplo, si la inscripción es presencial o qué llevar.</p>
+                    @error('observations')<p class="mt-1.5 text-sm font-medium text-red-700">{{ $message }}</p>@enderror
+                </div>
             </div>
         </div>
 

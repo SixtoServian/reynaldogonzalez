@@ -27,6 +27,7 @@ class ContactSettingFactory extends Factory
             'whatsapp' => '+54 9 3704 123 456',
             'address' => 'Formosa, Argentina',
             'hours' => null,
+            'observations' => null,
             'updated_by' => null,
         ];
     }

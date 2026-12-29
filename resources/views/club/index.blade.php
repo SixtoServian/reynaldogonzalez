@@ -180,10 +180,28 @@
                                 <a class="val" href="{{ $contact->whatsappUrl() }}" target="_blank" rel="noopener noreferrer">{{ $contact->whatsapp }}</a>
                             </li>
                         @endif
-                        @if ($contact->phoneUrl() && $contact->phone !== $contact->whatsapp)
+                        @if ($contact->phoneUrl())
                             <li>
                                 <span class="lbl">Teléfono</span>
                                 <a class="val" href="{{ $contact->phoneUrl() }}">{{ $contact->phone }}</a>
+                            </li>
+                        @endif
+                        @if ($contact->address)
+                            <li>
+                                <span class="lbl">Dirección</span>
+                                <span class="val">{{ $contact->address }}</span>
+                            </li>
+                        @endif
+                        @if ($contact->hours)
+                            <li>
+                                <span class="lbl">Horario de atención</span>
+                                <span class="val">{{ $contact->hours }}</span>
+                            </li>
+                        @endif
+                        @if ($contact->observations)
+                            <li>
+                                <span class="lbl">Observaciones</span>
+                                <span class="val" style="white-space:pre-line">{{ $contact->observations }}</span>
                             </li>
                         @endif
                     </ul>

@@ -25,6 +25,7 @@ class ContactSetting extends Model
         'whatsapp',
         'address',
         'hours',
+        'observations',
         'updated_by',
     ];
 
