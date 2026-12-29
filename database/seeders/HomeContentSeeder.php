@@ -44,6 +44,7 @@ class HomeContentSeeder extends Seeder
                 'whatsapp' => '+54 9 3704 123 456',
                 'address' => 'Formosa, Argentina',
                 'hours' => null,
+                'observations' => 'La inscripción al Club Independencia Star se realiza de forma presencial en el campus. Escribinos para coordinar una entrevista.',
             ],
         );
 

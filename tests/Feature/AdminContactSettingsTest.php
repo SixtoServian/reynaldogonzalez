@@ -25,6 +25,7 @@ class AdminContactSettingsTest extends TestCase
             'whatsapp' => '+54 9 3704 111 111',
             'address' => 'Formosa, Argentina',
             'hours' => 'Lunes a viernes de 18 a 21',
+            'observations' => 'La inscripción es presencial. Traer DNI y ropa deportiva.',
             'owner_photo' => UploadedFile::fake()->image('dueño.jpg', 600, 900),
             'cv' => UploadedFile::fake()->create('cv.pdf', 10, 'application/pdf'),
         ]);
@@ -36,6 +37,7 @@ class AdminContactSettingsTest extends TestCase
         $this->assertSame('Reynaldo González', $contact->owner_name);
         $this->assertSame('contacto@example.com', $contact->email);
         $this->assertSame('Formosa, Argentina', $contact->address);
+        $this->assertSame('La inscripción es presencial. Traer DNI y ropa deportiva.', $contact->observations);
         $this->assertNotNull($contact->owner_photo_media_id);
         $this->assertNotNull($contact->cv_media_id);
         $this->assertSame('image/webp', $contact->ownerPhoto->mime);
