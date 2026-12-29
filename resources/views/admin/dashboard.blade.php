@@ -24,6 +24,24 @@
             <p class="mt-2 text-sm leading-6 text-slate-600">Agenda de clínicas, torneos y encuentros del campus.</p>
         </a>
 
+        <a href="{{ route('admin.teams.index') }}" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-emerald-300 hover:shadow-md">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-emerald-700">Club Independencia Star</p>
+            <h2 class="mt-2 text-xl font-bold text-slate-900">Equipos</h2>
+            <p class="mt-2 text-sm leading-6 text-slate-600">Categorías del club, orden y baja lógica. También alimentan Estadísticas.</p>
+        </a>
+
+        <a href="{{ route('admin.matches.index') }}" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-emerald-300 hover:shadow-md">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-emerald-700">Club Independencia Star</p>
+            <h2 class="mt-2 text-xl font-bold text-slate-900">Partidos y agenda</h2>
+            <p class="mt-2 text-sm leading-6 text-slate-600">Partidos programados, jugados y dados de baja. Los jugados suman a las estadísticas.</p>
+        </a>
+
+        <a href="{{ route('admin.posts.index') }}" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-emerald-300 hover:shadow-md">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-emerald-700">Club Independencia Star</p>
+            <h2 class="mt-2 text-xl font-bold text-slate-900">Actualidad</h2>
+            <p class="mt-2 text-sm leading-6 text-slate-600">Publicaciones con enlaces a Instagram, Facebook y YouTube.</p>
+        </a>
+
         <a href="{{ route('admin.advertisements.index') }}" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-emerald-300 hover:shadow-md">
             <p class="text-xs font-bold uppercase tracking-[0.16em] text-emerald-700">Contenido</p>
             <h2 class="mt-2 text-xl font-bold text-slate-900">Publicidades</h2>

@@ -23,7 +23,7 @@ class ClubHomeTest extends TestCase
         $response->assertOk();
         $response->assertSee('Secciones del Club Independencia Star', false);
         $response->assertSee('Inscribirme');
-        $response->assertSee('href="#unirse"', false);
+        $response->assertSee(route('club.index').'#unirse', false);
         $response->assertSee('href="'.route('home').'"', false);
         $response->assertDontSee('Inscribite');
         $response->assertDontSee('hero-cta', false);
@@ -71,6 +71,7 @@ class ClubHomeTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('Próximos partidos');
+        $response->assertSee(route('club.posts.index'), false);
         $response->assertSee('Rival futuro');
         $response->assertDontSee('Rival ganado');
         $response->assertDontSee('Rival perdido');

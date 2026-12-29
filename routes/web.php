@@ -8,9 +8,13 @@ use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminEventController;
 use App\Http\Controllers\AdminHeroSettingsController;
 use App\Http\Controllers\AdminLoginController;
+use App\Http\Controllers\AdminMatchController;
 use App\Http\Controllers\AdminPasswordController;
+use App\Http\Controllers\AdminPostController;
 use App\Http\Controllers\AdminSocialLinkController;
+use App\Http\Controllers\AdminTeamController;
 use App\Http\Controllers\ClubController;
+use App\Http\Controllers\ClubPostController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
@@ -29,6 +33,7 @@ Route::permanentRedirect('/admin.html', '/logincampus');
 Route::get('/actividades', [ActivityController::class, 'index'])->name('activities.index');
 Route::get('/eventos', [EventController::class, 'index'])->name('events.index');
 Route::get('/club', [ClubController::class, 'index'])->name('club.index');
+Route::get('/club/actualidad', [ClubPostController::class, 'index'])->name('club.posts.index');
 
 Route::get('/logincampus', [AdminLoginController::class, 'create'])->name('login');
 Route::post('/logincampus', [AdminLoginController::class, 'store'])
@@ -59,6 +64,27 @@ Route::middleware(['auth', 'admin.active', 'admin.password'])
         Route::get('/eventos/{event}/editar', [AdminEventController::class, 'edit'])->name('events.edit');
         Route::put('/eventos/{event}', [AdminEventController::class, 'update'])->name('events.update');
         Route::patch('/eventos/{event}/estado', [AdminEventController::class, 'toggleStatus'])->name('events.toggle');
+
+        Route::get('/equipos', [AdminTeamController::class, 'index'])->name('teams.index');
+        Route::get('/equipos/crear', [AdminTeamController::class, 'create'])->name('teams.create');
+        Route::post('/equipos', [AdminTeamController::class, 'store'])->name('teams.store');
+        Route::get('/equipos/{team}/editar', [AdminTeamController::class, 'edit'])->name('teams.edit');
+        Route::put('/equipos/{team}', [AdminTeamController::class, 'update'])->name('teams.update');
+        Route::patch('/equipos/{team}/estado', [AdminTeamController::class, 'toggleStatus'])->name('teams.toggle');
+
+        Route::get('/actualidad', [AdminPostController::class, 'index'])->name('posts.index');
+        Route::get('/actualidad/crear', [AdminPostController::class, 'create'])->name('posts.create');
+        Route::post('/actualidad', [AdminPostController::class, 'store'])->name('posts.store');
+        Route::get('/actualidad/{post}/editar', [AdminPostController::class, 'edit'])->name('posts.edit');
+        Route::put('/actualidad/{post}', [AdminPostController::class, 'update'])->name('posts.update');
+        Route::patch('/actualidad/{post}/estado', [AdminPostController::class, 'toggleStatus'])->name('posts.toggle');
+
+        Route::get('/partidos', [AdminMatchController::class, 'index'])->name('matches.index');
+        Route::get('/partidos/crear', [AdminMatchController::class, 'create'])->name('matches.create');
+        Route::post('/partidos', [AdminMatchController::class, 'store'])->name('matches.store');
+        Route::get('/partidos/{matchGame}/editar', [AdminMatchController::class, 'edit'])->name('matches.edit');
+        Route::put('/partidos/{matchGame}', [AdminMatchController::class, 'update'])->name('matches.update');
+        Route::patch('/partidos/{matchGame}/baja', [AdminMatchController::class, 'toggleCancelled'])->name('matches.toggle');
 
         Route::get('/publicidades', [AdminAdvertisementController::class, 'index'])->name('advertisements.index');
         Route::get('/publicidades/crear', [AdminAdvertisementController::class, 'create'])->name('advertisements.create');

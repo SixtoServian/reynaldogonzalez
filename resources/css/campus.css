@@ -309,6 +309,11 @@
   .cis-stats-table th:not(:first-child),.cis-stats-table td:not(:first-child){text-align:center}
   .cis-stats-table tbody tr:last-child td{border-bottom:0}
   .cis-empty{margin:0;font-size:13px;color:var(--muted)}
+  .pagination{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:24px}
+  .pagination a,.pagination span{min-width:38px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:12px;font-weight:700;text-align:center;text-decoration:none;color:var(--ink);background:#fff}
+  .pagination a:hover{border-color:var(--teal-2);color:var(--teal-2)}
+  .pagination-current{background:var(--teal-2)!important;border-color:var(--teal-2)!important;color:#fff!important}
+  .pagination-disabled{opacity:.4}
 
   /* ---------- Responsive ---------- */
   @media (max-width:1120px){
