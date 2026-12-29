@@ -28,6 +28,7 @@
                     <a href="{{ route('admin.hero.edit') }}" class="rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Hero</a>
                     <a href="{{ route('admin.contact.edit') }}" class="rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Contacto</a>
                     <a href="{{ route('admin.social-links.index') }}" class="rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Redes</a>
+                    <a href="{{ route('admin.audit.index') }}" class="rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Auditoría</a>
                     <a href="{{ route('home') }}" class="rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900" target="_blank" rel="noopener">Ver sitio</a>
                     <a href="{{ route('admin.password.edit') }}" class="rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Contraseña</a>
                     <form method="POST" action="{{ route('logout') }}">

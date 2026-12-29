@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\AuditsChanges;
 use Database\Factories\HeroSettingFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -9,6 +10,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class HeroSetting extends Model
 {
+    use AuditsChanges;
+
     /** @use HasFactory<HeroSettingFactory> */
     use HasFactory;
 

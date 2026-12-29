@@ -82,5 +82,6 @@ class AdminContentPagesTest extends TestCase
         $this->get(route('admin.social-links.index'))->assertOk()->assertSee('Redes sociales');
         $this->get(route('admin.social-links.create'))->assertOk()->assertSee('Agregar red social');
         $this->get(route('admin.social-links.edit', $socialLink))->assertOk()->assertSee('Editar red social');
+        $this->get(route('admin.audit.index'))->assertOk()->assertSee('Auditoría de cambios');
     }
 }

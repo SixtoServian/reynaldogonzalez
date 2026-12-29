@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\AuditsChanges;
 use Database\Factories\MatchGameFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -10,6 +11,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class MatchGame extends Model
 {
+    use AuditsChanges;
+
     /** @use HasFactory<MatchGameFactory> */
     use HasFactory;
 
