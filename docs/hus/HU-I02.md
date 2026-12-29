@@ -2,8 +2,8 @@
 
 **Épica:** Infraestructura, CI y seguridad
 **Prioridad:** M · **Release:** v1
-**Estado:** staging de la app Laravel activo en `cis-for.sytes.net`; CD de staging en la rama `chore/staging-cd`; producción pendiente
-**Última actualización:** 2026-12-23
+**Estado:** staging de la app Laravel activo en `cis-for.sytes.net`; producción preparada para el primer deploy, pendiente de secret y publicación
+**Última actualización:** 2026-12-29
 
 ## Como
 
@@ -26,6 +26,8 @@ Tener el entorno de staging actualizado y auditable, separado de producción.
 - La llave pública está en `/home/deployproto/.ssh/authorized_keys`.
 - La llave privada está en la máquina local: `~/.ssh/id_ed25519_proto_gh` (no se agrega al repo).
 - GitHub Actions usa el secret `PROTO_SSH_KEY`.
+- Producción: `https://reynaldogonzalez.com.ar`, SSH `5128`, usuario `deploy`, app en `/var/www/reynaldogonzalez`; el workflow de producción está gateado por CI en verde sobre `main` y admite ejecución manual. Usa el secret `PROD_SSH_KEY`.
+- El entorno de producción ya tiene `.env`, permisos, directorios de storage y límites PHP; la aplicación todavía no fue publicada.
 
 ## Criterios de aceptación
 
@@ -34,9 +36,11 @@ Tener el entorno de staging actualizado y auditable, separado de producción.
 - [x] Deploy con `rsync -az --delete` de un conjunto explícito de archivos web; no se publican capturas ni documentación interna.
 - [x] Ruta y puerto de destino documentados.
 - [x] Secret `PROTO_SSH_KEY` cargado en GitHub.
-- [ ] Primera ejecución en GitHub Actions del workflow de staging, pendiente de mergear la rama.
+- [x] Primera ejecución en GitHub Actions del workflow de staging verificada.
 - [x] Verificación HTTPS posterior al deploy (`cis-for.sytes.net` responde 200).
 - [x] Base de datos y app Laravel en staging (`cis-for.sytes.net`, PostgreSQL 18).
+- [x] Workflow de producción creado y entorno de producción preparado.
+- [ ] Secret `PROD_SSH_KEY` cargado y primer deploy de producción ejecutado.
 - [ ] Producción con backups fuera del servidor, monitoreo y Cloudflare (HU-I03).
 
 ## Evidencia
@@ -48,7 +52,7 @@ Tener el entorno de staging actualizado y auditable, separado de producción.
 
 ## Pendiente operativo
 
-1. Mergear `chore/staging-cd` y validar la primera ejecución del CD de staging.
-2. Deploy de producción de la app y su CD (después de las HUs funcionales).
+1. Cargar `PROD_SSH_KEY`, mergear a `main` y ejecutar el primer deploy de producción.
+2. Crear las dos cuentas de administrador de producción y cargar el contenido inicial.
 3. Backups fuera del servidor, monitoreo y Cloudflare.
 4. Prueba de carga y medición de concurrencia para validar el supuesto de capacidad.

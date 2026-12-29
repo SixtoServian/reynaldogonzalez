@@ -1,9 +1,9 @@
 # ADR-002 — Cloud Server inicial: 2 vCPU / 2 GB / 20 GB, Ubuntu 26.04 LTS y PostgreSQL
 
-**Fecha:** 2026-12-22  
-**Estado:** Servidor configurado y operativo; dominio con HTTPS y página provisional; **pendiente el deploy de la aplicación Laravel y CI/CD**  
-**Proyecto:** Campus de Vóley Reynaldo González / Club Independencia Star  
-**Relacionado:** ADR-001 (infraestructura VM), `docs/sop/README.md`  
+**Fecha:** 2026-12-22
+**Estado:** Servidor configurado y operativo; dominio con HTTPS; **app Laravel pendiente de primer deploy; CD de producción preparado**
+**Proyecto:** Campus de Vóley Reynaldo González / Club Independencia Star
+**Relacionado:** ADR-001 (infraestructura VM), `docs/sop/README.md`
 **Dominio:** `reynaldogonzalez.com.ar` (A `@` → `201.32.138.220`; CNAME `www` → dominio; NS `ns3.hostmar.com` / `ns4.hostmar.com`). El correo no está incluido; si se pide, se cotiza aparte.
 
 ---
@@ -64,7 +64,7 @@ El dueño decidió arrancar con un **Cloud Server de DonWeb de 2 vCPU, 2 GB RAM,
 - DNS: si el dominio está en DonWeb, administrar en **Mis Servicios → Cloud & IaaS → Dominios y DNS**; si está en otro registrador, crear un registro A apuntando a la IP del servidor. Esperar propagación.
 - Verificar el precio final y el plazo de 12 meses antes de pagar.
 
-## Estado de ejecución (2026-12-22)
+## Estado de ejecución (actualizado 2026-12-29)
 
 - Hostname `vps-6818110-x`, IP `201.32.138.220`, SSH en puerto **5128**.
 - Ubuntu 26.04.1 LTS, kernel 7.0.0-48; 2 GB nominales (1.6 GiB visibles), disco 26 GB, swap 2 GB.
@@ -83,7 +83,9 @@ El dueño decidió arrancar con un **Cloud Server de DonWeb de 2 vCPU, 2 GB RAM,
 - [x] Cargar la llave SSH pública en `/root/.ssh/authorized_keys`; autenticación por llave funcionando.
 - [x] Sacar snapshot inicial antes de instalar.
 - [x] Instalar y endurecer Ubuntu 26.04, PHP 8.5, PostgreSQL 18, Nginx.
-- [ ] Deploy de la aplicación Laravel (CI y CD del prototipo ya activos).
+- [x] Entorno de producción preparado: `.env`, permisos, storage y límites PHP.
+- [ ] Deploy de la aplicación Laravel a producción (CD de producción preparado; pendiente de `PROD_SSH_KEY`).
+- [ ] Crear cuentas de administrador y cargar el contenido inicial de producción.
 - [ ] Configurar backup diario/offsite y probar restore.
 - [ ] Configurar monitoreo y alertas.
 - [x] Capacidad definida: 2 administradores y hasta 1.000 visitantes por mes; sin 1.000 concurrentes.
