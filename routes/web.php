@@ -3,6 +3,7 @@
 use App\Http\Controllers\ActivityController;
 use App\Http\Controllers\AdminActivityController;
 use App\Http\Controllers\AdminAdvertisementController;
+use App\Http\Controllers\AdminAuditLogController;
 use App\Http\Controllers\AdminContactSettingsController;
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminEventController;
@@ -52,6 +53,7 @@ Route::middleware(['auth', 'admin.active', 'admin.password'])
     ->name('admin.')
     ->group(function (): void {
         Route::get('/', AdminDashboardController::class)->name('dashboard');
+        Route::get('/auditoria', [AdminAuditLogController::class, 'index'])->name('audit.index');
 
         Route::get('/password', [AdminPasswordController::class, 'edit'])->name('password.edit');
         Route::put('/password', [AdminPasswordController::class, 'update'])->name('password.update');

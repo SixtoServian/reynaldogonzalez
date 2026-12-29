@@ -1,5 +1,5 @@
 @if ($paginator->hasPages())
-    <nav class="pagination" aria-label="Paginación de publicaciones">
+    <nav class="pagination" aria-label="{{ $label ?? 'Paginación' }}">
         @if ($paginator->onFirstPage())
             <span class="pagination-disabled" aria-disabled="true">← Anterior</span>
         @else

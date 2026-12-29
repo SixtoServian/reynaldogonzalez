@@ -78,6 +78,12 @@
             <p class="mt-2 text-sm leading-6 text-slate-600">Links de Instagram, Facebook, YouTube y WhatsApp.</p>
         </a>
 
+        <a href="{{ route('admin.audit.index') }}" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-emerald-300 hover:shadow-md">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-emerald-700">Control</p>
+            <h2 class="mt-2 text-xl font-bold text-slate-900">Auditoría</h2>
+            <p class="mt-2 text-sm leading-6 text-slate-600">Registro de cambios de contenido, configuraciones y archivos.</p>
+        </a>
+
         <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
             <p class="text-xs font-bold uppercase tracking-[0.16em] text-emerald-700">Tu cuenta</p>
             <h2 class="mt-2 text-xl font-bold text-slate-900">Seguridad de acceso</h2>
