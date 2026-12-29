@@ -7,7 +7,10 @@ use App\Models\Advertisement;
 use App\Models\ContactSetting;
 use App\Models\Event;
 use App\Models\HeroSetting;
+use App\Models\MatchGame;
+use App\Models\Post;
 use App\Models\SocialLink;
+use App\Models\Team;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -23,6 +26,9 @@ class AdminContentPagesTest extends TestCase
         $event = Event::factory()->create();
         $advertisement = Advertisement::factory()->create();
         $socialLink = SocialLink::factory()->create();
+        $team = Team::factory()->create();
+        $post = Post::factory()->create();
+        $matchGame = MatchGame::factory()->create();
         HeroSetting::factory()->create();
         ContactSetting::factory()->create();
 
@@ -35,6 +41,18 @@ class AdminContentPagesTest extends TestCase
         $this->get(route('admin.events.index'))->assertOk()->assertSee('Eventos del campus');
         $this->get(route('admin.events.create'))->assertOk()->assertSee('Nuevo evento');
         $this->get(route('admin.events.edit', $event))->assertOk()->assertSee('Editar evento');
+
+        $this->get(route('admin.teams.index'))->assertOk()->assertSee('Equipos del club');
+        $this->get(route('admin.teams.create'))->assertOk()->assertSee('Nuevo equipo');
+        $this->get(route('admin.teams.edit', $team))->assertOk()->assertSee('Editar equipo');
+
+        $this->get(route('admin.posts.index'))->assertOk()->assertSee('Actualidad del club');
+        $this->get(route('admin.posts.create'))->assertOk()->assertSee('Nueva publicación');
+        $this->get(route('admin.posts.edit', $post))->assertOk()->assertSee('Editar publicación');
+
+        $this->get(route('admin.matches.index'))->assertOk()->assertSee('Partidos del club');
+        $this->get(route('admin.matches.create'))->assertOk()->assertSee('Nuevo partido');
+        $this->get(route('admin.matches.edit', $matchGame))->assertOk()->assertSee('Editar partido');
 
         $this->get(route('admin.advertisements.index'))->assertOk()->assertSee('Publicidades laterales');
         $this->get(route('admin.advertisements.create'))->assertOk()->assertSee('Nueva publicidad');

@@ -5,14 +5,7 @@
 @section('nav_label', 'Secciones del Club Independencia Star')
 
 @section('nav')
-    <a href="{{ route('home') }}">Campus</a>
-    <a href="#inicio" class="is-active" aria-current="page">Inicio</a>
-    <a href="#agenda">Agenda</a>
-    <a href="#actualidad">Actualidad</a>
-    <a href="#equipos">Equipos</a>
-    <a href="#estadisticas">Estadísticas</a>
-    <a href="#unirse">Inscribirme</a>
-    <a href="#contacto">Contacto</a>
+    <x-club-nav active="inicio" />
 @endsection
 
 @section('content')
@@ -84,29 +77,13 @@
                         <h2>Últimas del club</h2>
                         <p>Publicaciones y novedades del Club Independencia Star.</p>
                     </div>
+                    <a class="sec-link" href="{{ route('club.posts.index') }}">Ver toda la actualidad →</a>
                 </div>
 
                 @if ($posts->isNotEmpty())
                     <div class="cis-post-grid">
                         @foreach ($posts as $post)
-                            @php
-                                $providerLabel = [
-                                    'instagram' => 'Instagram',
-                                    'facebook' => 'Facebook',
-                                    'youtube' => 'YouTube',
-                                ][$post->provider] ?? ucfirst($post->provider);
-                            @endphp
-
-                            <article class="cis-post">
-                                <p class="cis-post-meta">
-                                    {{ $providerLabel }} · {{ $post->published_at->locale('es')->translatedFormat('d/m/Y') }}
-                                </p>
-                                <h3>{{ $post->title }}</h3>
-                                @if ($post->body)
-                                    <p class="cis-post-body">{{ \Illuminate\Support\Str::limit($post->body, 180) }}</p>
-                                @endif
-                                <a class="cis-post-link" href="{{ $post->external_url }}" target="_blank" rel="noopener noreferrer">Ver publicación original →</a>
-                            </article>
+                            <x-post-card :post="$post" />
                         @endforeach
                     </div>
                 @else
