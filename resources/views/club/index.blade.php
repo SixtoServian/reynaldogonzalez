@@ -144,7 +144,7 @@
                             <tbody>
                                 @foreach ($teams as $team)
                                     <tr>
-                                        <td>{{ $team->name }}</td>
+                                        <td><a class="cis-team-link" href="{{ route('club.team-stats.show', $team) }}">{{ $team->name }}</a></td>
                                         <td>{{ $team->played_matches_count }}</td>
                                         <td>{{ $team->won_matches_count }}</td>
                                         <td>{{ $team->lost_matches_count }}</td>

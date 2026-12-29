@@ -20,7 +20,9 @@
                     <a href="{{ route('admin.activities.index') }}" class="rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Actividades</a>
                     <a href="{{ route('admin.events.index') }}" class="rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Eventos</a>
                     <a href="{{ route('admin.teams.index') }}" class="rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Equipos</a>
+                    <a href="{{ route('admin.players.index') }}" class="rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Jugadores</a>
                     <a href="{{ route('admin.matches.index') }}" class="rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Partidos</a>
+                    <a href="{{ route('admin.tournaments.index') }}" class="rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Campeonatos</a>
                     <a href="{{ route('admin.posts.index') }}" class="rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Actualidad</a>
                     <a href="{{ route('admin.advertisements.index') }}" class="rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Publicidades</a>
                     <a href="{{ route('admin.hero.edit') }}" class="rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900">Hero</a>

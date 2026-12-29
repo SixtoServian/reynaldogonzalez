@@ -8,9 +8,12 @@ use App\Models\ContactSetting;
 use App\Models\Event;
 use App\Models\HeroSetting;
 use App\Models\MatchGame;
+use App\Models\Player;
 use App\Models\Post;
 use App\Models\SocialLink;
 use App\Models\Team;
+use App\Models\TeamPlayer;
+use App\Models\Tournament;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -29,6 +32,9 @@ class AdminContentPagesTest extends TestCase
         $team = Team::factory()->create();
         $post = Post::factory()->create();
         $matchGame = MatchGame::factory()->create();
+        $player = Player::factory()->create();
+        $teamPlayer = TeamPlayer::factory()->create(['team_id' => $team->id]);
+        $tournament = Tournament::factory()->create();
         HeroSetting::factory()->create();
         ContactSetting::factory()->create();
 
@@ -49,6 +55,18 @@ class AdminContentPagesTest extends TestCase
         $this->get(route('admin.posts.index'))->assertOk()->assertSee('Actualidad del club');
         $this->get(route('admin.posts.create'))->assertOk()->assertSee('Nueva publicación');
         $this->get(route('admin.posts.edit', $post))->assertOk()->assertSee('Editar publicación');
+
+        $this->get(route('admin.players.index'))->assertOk()->assertSee('Jugadores');
+        $this->get(route('admin.players.create'))->assertOk()->assertSee('Nuevo jugador');
+        $this->get(route('admin.players.edit', $player))->assertOk()->assertSee('Editar jugador');
+
+        $this->get(route('admin.teams.players.index', $team))->assertOk()->assertSee('Jugadores de');
+        $this->get(route('admin.teams.players.create', $team))->assertOk()->assertSee('Asignar jugador');
+        $this->get(route('admin.teams.players.edit', [$team, $teamPlayer]))->assertOk()->assertSee('Editar ficha');
+
+        $this->get(route('admin.tournaments.index'))->assertOk()->assertSee('Campeonatos');
+        $this->get(route('admin.tournaments.create'))->assertOk()->assertSee('Nuevo campeonato');
+        $this->get(route('admin.tournaments.edit', $tournament))->assertOk()->assertSee('Editar campeonato');
 
         $this->get(route('admin.matches.index'))->assertOk()->assertSee('Partidos del club');
         $this->get(route('admin.matches.create'))->assertOk()->assertSee('Nuevo partido');
