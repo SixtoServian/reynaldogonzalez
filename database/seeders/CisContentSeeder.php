@@ -3,8 +3,10 @@
 namespace Database\Seeders;
 
 use App\Models\MatchGame;
+use App\Models\Player;
 use App\Models\Post;
 use App\Models\Team;
+use App\Models\TeamPlayer;
 use App\Models\Tournament;
 use Illuminate\Database\Seeder;
 
@@ -16,8 +18,10 @@ class CisContentSeeder extends Seeder
     public function run(): void
     {
         $teams = $this->seedTeams();
-        $tournament = $this->seedTournaments();
-        $this->seedMatches($teams, $tournament);
+        $tournaments = $this->seedTournaments();
+        $this->seedTournamentEntries($teams, $tournaments);
+        $this->seedMatches($teams, $tournaments);
+        $this->seedPlayers($teams);
         $this->seedPosts();
     }
 
@@ -46,9 +50,12 @@ class CisContentSeeder extends Seeder
         return $teams;
     }
 
-    private function seedTournaments(): Tournament
+    /**
+     * @return array{current: Tournament, historical: Tournament}
+     */
+    private function seedTournaments(): array
     {
-        return Tournament::query()->updateOrCreate(
+        $current = Tournament::query()->updateOrCreate(
             ['name' => 'Temporada 2027', 'year' => 2027],
             [
                 'is_current' => true,
@@ -56,12 +63,46 @@ class CisContentSeeder extends Seeder
                 'sort_order' => 1,
             ],
         );
+
+        $historical = Tournament::query()->updateOrCreate(
+            ['name' => 'Temporada 2026', 'year' => 2026],
+            [
+                'is_current' => false,
+                'description' => 'Temporada anterior del Club Independencia Star.',
+                'sort_order' => 2,
+            ],
+        );
+
+        return ['current' => $current, 'historical' => $historical];
     }
 
     /**
      * @param  array<string, Team>  $teams
+     * @param  array{current: Tournament, historical: Tournament}  $tournaments
      */
-    private function seedMatches(array $teams, Tournament $tournament): void
+    private function seedTournamentEntries(array $teams, array $tournaments): void
+    {
+        $currentEntries = [];
+
+        foreach ($teams as $team) {
+            $currentEntries[$team->id] = ['position' => null];
+        }
+
+        $tournaments['current']->teams()->sync($currentEntries);
+
+        $tournaments['historical']->teams()->sync([
+            $teams['Sub-16']->id => ['position' => 1],
+            $teams['Primera División']->id => ['position' => 2],
+            $teams['Sub-14']->id => ['position' => 3],
+            $teams['Sub-18']->id => ['position' => 4],
+        ]);
+    }
+
+    /**
+     * @param  array<string, Team>  $teams
+     * @param  array{current: Tournament, historical: Tournament}  $tournaments
+     */
+    private function seedMatches(array $teams, array $tournaments): void
     {
         $matches = [
             [
@@ -132,6 +173,9 @@ class CisContentSeeder extends Seeder
 
         foreach ($matches as $match) {
             $team = $teams[$match['team']];
+            $tournament = str_starts_with($match['played_at'], '2027')
+                ? $tournaments['current']
+                : $tournaments['historical'];
 
             MatchGame::query()->updateOrCreate(
                 [
@@ -146,6 +190,31 @@ class CisContentSeeder extends Seeder
                     'result' => $match['result'],
                 ],
             );
+        }
+    }
+
+    /**
+     * @param  array<string, Team>  $teams
+     */
+    private function seedPlayers(array $teams): void
+    {
+        foreach ($teams as $team) {
+            foreach ([1 => true, 2 => false] as $number => $showName) {
+                $player = Player::query()->updateOrCreate(
+                    ['name' => 'Jugador Demo '.$team->name.' '.$number],
+                    ['show_name' => $showName],
+                );
+
+                TeamPlayer::query()->updateOrCreate(
+                    ['team_id' => $team->id, 'player_id' => $player->id],
+                    [
+                        'number' => $number,
+                        'position' => $number === 1 ? 'Armadora' : 'Central',
+                        'is_active' => true,
+                        'sort_order' => $number,
+                    ],
+                );
+            }
         }
     }
 

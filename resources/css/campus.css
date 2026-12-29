@@ -308,6 +308,20 @@
   .cis-stats-table th,.cis-stats-table td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left}
   .cis-stats-table th:not(:first-child),.cis-stats-table td:not(:first-child){text-align:center}
   .cis-stats-table tbody tr:last-child td{border-bottom:0}
+  .cis-team-link{font-weight:700;color:var(--teal-2);text-decoration:none}
+  .cis-team-link:hover{text-decoration:underline}
+  .cis-note{margin:14px 0 0;font-size:11.5px;line-height:1.5;color:var(--muted)}
+  .cis-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .cis-stat{border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:18px}
+  .cis-stat-label{margin:0 0 6px;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .cis-stat-value{margin:0;font-family:var(--display);font-size:34px;line-height:1;color:var(--ink)}
+  .cis-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .cis-list li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-size:13px}
+  .cis-list strong{color:var(--ink)}
+  .cis-list span{color:var(--muted)}
+  .cis-result{display:inline-flex;align-items:center;border-radius:999px;padding:4px 9px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+  .cis-result--win{background:#dcfce7;color:#166534}
+  .cis-result--loss{background:#fee2e2;color:#991b1b}
   .cis-empty{margin:0;font-size:13px;color:var(--muted)}
   .pagination{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:24px}
   .pagination a,.pagination span{min-width:38px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:12px;font-weight:700;text-align:center;text-decoration:none;color:var(--ink);background:#fff}
@@ -361,7 +375,7 @@
     .cis-post-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
   @media (max-width:900px){
-    .cis-match-grid,.cis-post-grid{grid-template-columns:1fr}
+    .cis-match-grid,.cis-post-grid,.cis-stat-grid{grid-template-columns:1fr}
   }
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}

@@ -47,6 +47,7 @@
                             </td>
                             <td class="px-5 py-4">
                                 <div class="flex flex-wrap justify-end gap-2">
+                                    <a href="{{ route('admin.teams.players.index', $team) }}" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50">Jugadores</a>
                                     <a href="{{ route('admin.teams.edit', $team) }}" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50">Editar</a>
                                     <form method="POST" action="{{ route('admin.teams.toggle', $team) }}">
                                         @csrf

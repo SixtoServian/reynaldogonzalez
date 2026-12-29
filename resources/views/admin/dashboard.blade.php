@@ -30,6 +30,18 @@
             <p class="mt-2 text-sm leading-6 text-slate-600">Categorías del club, orden y baja lógica. También alimentan Estadísticas.</p>
         </a>
 
+        <a href="{{ route('admin.players.index') }}" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-emerald-300 hover:shadow-md">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-emerald-700">Club Independencia Star</p>
+            <h2 class="mt-2 text-xl font-bold text-slate-900">Jugadores</h2>
+            <p class="mt-2 text-sm leading-6 text-slate-600">Datos de jugadores y autorización para publicar su nombre.</p>
+        </a>
+
+        <a href="{{ route('admin.tournaments.index') }}" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-emerald-300 hover:shadow-md">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-emerald-700">Club Independencia Star</p>
+            <h2 class="mt-2 text-xl font-bold text-slate-950">Campeonatos</h2>
+            <p class="mt-2 text-sm leading-6 text-slate-600">Campeonatos vigentes e históricos, equipos participantes y posiciones.</p>
+        </a>
+
         <a href="{{ route('admin.matches.index') }}" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-emerald-300 hover:shadow-md">
             <p class="text-xs font-bold uppercase tracking-[0.16em] text-emerald-700">Club Independencia Star</p>
             <h2 class="mt-2 text-xl font-bold text-slate-900">Partidos y agenda</h2>

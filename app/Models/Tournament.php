@@ -5,6 +5,7 @@ namespace App\Models;
 use Database\Factories\TournamentFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Tournament extends Model
@@ -35,5 +36,17 @@ class Tournament extends Model
     public function matches(): HasMany
     {
         return $this->hasMany(MatchGame::class, 'tournament_id');
+    }
+
+    public function teams(): BelongsToMany
+    {
+        return $this->belongsToMany(Team::class, 'tournament_team')
+            ->withPivot('position')
+            ->withTimestamps();
+    }
+
+    public function tournamentTeams(): HasMany
+    {
+        return $this->hasMany(TournamentTeam::class);
     }
 }

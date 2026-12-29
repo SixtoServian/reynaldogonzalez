@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Team extends Model
@@ -37,6 +38,30 @@ class Team extends Model
     public function matches(): HasMany
     {
         return $this->hasMany(MatchGame::class, 'team_id');
+    }
+
+    public function players(): BelongsToMany
+    {
+        return $this->belongsToMany(Player::class, 'team_player')
+            ->withPivot(['number', 'position', 'is_active', 'sort_order'])
+            ->withTimestamps();
+    }
+
+    public function playerMemberships(): HasMany
+    {
+        return $this->hasMany(TeamPlayer::class);
+    }
+
+    public function tournaments(): BelongsToMany
+    {
+        return $this->belongsToMany(Tournament::class, 'tournament_team')
+            ->withPivot('position')
+            ->withTimestamps();
+    }
+
+    public function tournamentTeams(): HasMany
+    {
+        return $this->hasMany(TournamentTeam::class);
     }
 
     public function createdBy(): BelongsTo
