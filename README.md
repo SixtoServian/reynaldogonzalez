@@ -1,16 +1,16 @@
 # Campus de Vóley Reynaldo González — Club Independencia Star
 
 **Cliente:** Campus de Vóley Reynaldo González / Club Independencia Star
-**Estado:** en desarrollo. Home y panel de administración implementados. Staging de Laravel activo en https://cis-for.sytes.net; producción preparada para el primer deploy.
+**Estado:** sitio y panel implementados. Staging activo en https://cis-for.sytes.net; producción desplegada en https://reynaldogonzalez.com.ar, pendiente de carga de cuentas y contenido.
 **Prototipo vigente:** v2.1
 **Backlog vigente:** v0.3 (24 HUs; Opción B)
 **SOW:** v0.4 — pago recibido; versión para imprimir y completar a mano.
 **MER:** v0.2 — normalización y medios aplicados.
 **Tipo de repositorio:** interno de la empresa. El cliente accede al producto, no a este repositorio.
-**Sitio:** https://reynaldogonzalez.com.ar (página provisional)
+**Sitio:** https://reynaldogonzalez.com.ar (app Laravel en producción; contenido inicial pendiente)
 **Producción:** `main`
 **Integración/staging:** `develop`
-**Última actualización:** 2026-12-29
+**Última actualización:** 2026-12-30
 
 ---
 
@@ -23,7 +23,7 @@ El proyecto incluye:
 - Sitio público del campus y página del Club Independencia Star.
 - Panel de administración con dos cuentas para el cliente.
 - Gestión de actividades, eventos, publicaciones, agenda, equipos, estadísticas, publicidad, contacto, CV y redes.
-- Protección contra inyección SQL, auditoría de acciones y backups.
+- Protección contra inyección SQL, auditoría de acciones y backups del servidor (falta backup offsite).
 - Dos cuentas de administrador y capacidad prevista de hasta **1.000 visitantes por mes**; sin registro de visitantes. Si el tráfico crece, se escala el servidor.
 
 No incluye (por ahora):
@@ -31,7 +31,6 @@ No incluye (por ahora):
 - Inscripción online al club (es presencial).
 - Formulario de preinscripción a cursos sin aprobación expresa.
 - Pagos online, app móvil, multi-club.
-- La producción todavía no está desplegada; el dominio muestra una página provisional. La aplicación está disponible en staging.
 - El staging/CI se hace en el Proxmox casero; producción en el Cloud Server DonWeb.
 
 ## 2. Stack
@@ -43,15 +42,16 @@ No incluye (por ahora):
 - Repositorio GitHub privado.
 - CI con GitHub Actions: PHP 8.5, Node 22, tests SQLite, migraciones PostgreSQL 18, Pint, `composer audit` y build de Vite.
 - CD de staging con GitHub Actions hacia `cis-for.sytes.net` (secret `PROTO_SSH_KEY`); los assets se compilan en CI.
-- CD de producción preparado con GitHub Actions hacia `reynaldogonzalez.com.ar` (secret `PROD_SSH_KEY`); gateado por CI en verde y también ejecutable manualmente.
+- CD de producción activo con GitHub Actions hacia `reynaldogonzalez.com.ar` (secret `PROD_SSH_KEY`); gateado por CI en verde en `main` y también ejecutable manualmente.
 
 ## 3. Documentación
 
 - [`docs/04-backlog-hus.md`](docs/04-backlog-hus.md) — HUs, criterios de aceptación y decisiones.
-- [`docs/hus/`](docs/hus/README.md) — HUs en ejecución (I-01 CI, I-02 staging/CD).
+- [`docs/hus/`](docs/hus/README.md) — HUs en ejecución y cierre (I-01 CI, I-02 staging/CD, I-04 manual/traspaso).
 - [`docs/06-adr-003-github-free.md`](docs/06-adr-003-github-free.md) — decisión de seguir con GitHub Free sin branch protection.
 - [`docs/08-sow-borrador.md`](docs/08-sow-borrador.md) — SOW v0.4 para imprimir y completar a mano.
 - [`docs/09-mer.md`](docs/09-mer.md) — MER y diccionario de datos v0.2.
+- [`docs/10-manual-usuario.md`](docs/10-manual-usuario.md) — manual de usuario del panel; también disponible en [`PDF`](docs/10-manual-usuario.pdf).
 - [`docs/05-ficha-datos-cliente.md`](docs/05-ficha-datos-cliente.md) — datos que debe completar el cliente.
 - [`docs/01-brief-cliente.md`](docs/01-brief-cliente.md) — brief.
 - [`docs/00-fase-0-entrevista.md`](docs/00-fase-0-entrevista.md) — descubrimiento.
@@ -112,7 +112,7 @@ composer audit
 - **Seguridad:** root solo con llave; contraseña SSH deshabilitada; UFW; fail2ban; Postfix deshabilitado.
 - **Dominio:** `reynaldogonzalez.com.ar` y `www` con HTTPS y renovación automática.
 - **Usuario de deploy:** `deploy` (con llave); escribe en `/var/www/reynaldogonzalez`.
-- **App de producción:** `.env` y permisos preparados en `/var/www/reynaldogonzalez`; el primer deploy y la carga inicial de datos están pendientes.
+- **App de producción:** desplegada en `/var/www/reynaldogonzalez`; las cuentas de administrador y el contenido inicial están pendientes.
 - **Staging:** `https://cis-for.sytes.net` (VM del Proxmox casero; app Laravel con PostgreSQL 18 y usuario de CD `deployproto`). El prototipo estático está archivado en `docs/prototipo/`.
 
 ## 6. Estado del proyecto
@@ -124,9 +124,9 @@ composer audit
 - Repositorio: inicializado.
 - CI: workflow `.github/workflows/ci.yml` activo y en verde (runs #1 y #2).
 - CD de staging: workflow `.github/workflows/deploy-staging.yml`; app Laravel desplegada en `cis-for.sytes.net`.
-- CD de producción: workflow `.github/workflows/deploy-production.yml` preparado; pendiente cargar `PROD_SSH_KEY` y ejecutar el primer deploy.
-- Servidor de producción: configurado; página provisional con HTTPS. Entorno, permisos y límites PHP preparados.
-- Aplicación Laravel: desplegada en staging; producción pendiente de publicación y carga inicial.
+- CD de producción: workflow `.github/workflows/deploy-production.yml` activo; primer deploy ejecutado.
+- Servidor de producción: configurado y con HTTPS; entorno, permisos y límites PHP aplicados.
+- Aplicación Laravel: desplegada en producción; cuentas de administrador, contenido inicial, backups offsite y monitoreo pendientes.
 
 ## 7. Seguridad
 
