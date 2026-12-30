@@ -51,8 +51,8 @@ El negocio del proveedor es el servicio recurrente (hosting/mantenimiento) y el 
 - Publicidad lateral: CRUD; los mismos sponsors en campus y CIS.
 - "Unirse" / inscripción: datos de contacto para entrevista personal, sin formulario.
 - Login en `/logincampus`, sin botón visible; dos administradores.
-- **Capacidad:** soportar 1.000 usuarios (definir si concurrentes o totales).
-- **Seguridad:** protección contra inyección SQL; CI/CD en el Proxmox casero; la producción (VM/dedicado) queda diferida.
+- **Capacidad:** dos administradores y hasta 1.000 visitantes por mes; sin cuentas de visitante ni 1.000 concurrentes.
+- **Seguridad:** protección contra inyección SQL; CI en GitHub Actions; CD del prototipo activo; producción en Cloud Server; app Laravel pendiente.
 
 ## 5. Alcance y prioridades
 
@@ -102,7 +102,7 @@ El negocio del proveedor es el servicio recurrente (hosting/mantenimiento) y el 
 | El login oculto no reemplaza autenticación. | Sección 9.1 |
 | El hosting reseller se cobra como servicio; el costo del servidor es interno. | Sección 5.2, 13.7 |
 | Con un solo cliente no se justifica un dedicado. | Sección 5.2, 17.2 |
-| "1.000 usuarios" debe definir concurrencia y probarse. | Sección 8.5 |
+| Capacidad definida: 2 administradores + hasta 1.000 visitantes/mes; no 1.000 concurrentes. | Sección 8.5 |
 | Inyección SQL: bindings, tests y revisión. | Sección 9.2 |
 | El SQL/ORM no se usa con concatenación; el usuario de BD es mínimo. | Sección 9.2 |
 | No hay código sin Fase 2, SOW y anticipo. | Secciones 3, 5 |
@@ -129,10 +129,10 @@ El negocio del proveedor es el servicio recurrente (hosting/mantenimiento) y el 
 
 ## 10. Pendientes antes de código
 
-1. Definir “1.000 usuarios”: concurrentes o totales/mensuales.
+1. Capacidad definida: dos administradores y hasta 1.000 visitantes por mes; no 1.000 concurrentes.
 2. Revisar el SOP de seguridad del cliente, si existe; el SOP de la empresa ya está en `docs/sop/`.
-3. URL y acceso al repositorio GitHub.
-4. Cerrar las HUs condicionales: cursos/planilla, estadísticas v1.1, actualidad embebida, partidos, menores.
+3. Repositorio GitHub privado y acceso de colaboradores: definido.
+4. Cerrar las HUs condicionales: cursos/planilla (v1.1), actualidad embebida, partidos y menores. Estadísticas ya está en v1 (Opción B).
 5. SOW firmado y anticipo.
 6. Configurar CI/CD y staging en el Proxmox casero.
 7. Completar la ficha de datos reales (logo vectorial, fotos, CV, redes, contactos, autorizaciones).

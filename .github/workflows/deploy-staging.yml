@@ -1,0 +1,119 @@
+name: Deploy staging
+
+on:
+  push:
+    branches: [develop]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: mbstring, intl, gd, pdo_pgsql, pgsql, pdo_sqlite, sqlite3, xml, curl, zip, bcmath
+          coverage: none
+          tools: composer:v2
+
+      - name: Install production Composer dependencies
+        run: composer install --no-dev --no-interaction --prefer-dist --no-progress --optimize-autoloader
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Build assets
+        run: npm run build
+
+      - name: Check deploy key
+        id: key
+        env:
+          PROTO_SSH_KEY: ${{ secrets.PROTO_SSH_KEY }}
+        run: |
+          if [ -n "$PROTO_SSH_KEY" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::error::PROTO_SSH_KEY no está configurado; no se puede desplegar el staging."
+            exit 1
+          fi
+
+      - name: Install deploy key
+        if: steps.key.outputs.available == 'true'
+        env:
+          PROTO_SSH_KEY: ${{ secrets.PROTO_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$PROTO_SSH_KEY" > ~/.ssh/staging_deploy
+          chmod 600 ~/.ssh/staging_deploy
+          ssh-keyscan -p 22114 cis-for.sytes.net >> ~/.ssh/known_hosts
+
+      - name: Put app in maintenance mode
+        if: steps.key.outputs.available == 'true'
+        run: |
+          ssh -p 22114 -i ~/.ssh/staging_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            deployproto@cis-for.sytes.net \
+            'cd /var/www/cis-for && php artisan down --retry=30'
+
+      - name: Deploy app
+        if: steps.key.outputs.available == 'true'
+        run: |
+          rsync -az --delete \
+            --exclude='.git' \
+            --exclude='.env' \
+            --exclude='.env.testing' \
+            --exclude='node_modules' \
+            --exclude='tests' \
+            --exclude='docs' \
+            --exclude='.github' \
+            --exclude='.claude' \
+            --exclude='.mcp.json' \
+            --exclude='boost.json' \
+            --exclude='CLAUDE.md' \
+            --exclude='AGENTS.md' \
+            --exclude='database/*.sqlite' \
+            --exclude='database/*.sqlite-*' \
+            --exclude='public/storage' \
+            --exclude='storage' \
+            --exclude='bootstrap/cache/*' \
+            --exclude='.phpunit.cache' \
+            --exclude='.phpunit.result.cache' \
+            -e "ssh -p 22114 -i ~/.ssh/staging_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            ./ deployproto@cis-for.sytes.net:/var/www/cis-for/
+
+      - name: Run migrations and warm caches
+        if: steps.key.outputs.available == 'true'
+        run: |
+          ssh -p 22114 -i ~/.ssh/staging_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            deployproto@cis-for.sytes.net \
+            'cd /var/www/cis-for && php artisan migrate --force && php artisan optimize && php artisan up'
+
+      - name: Verify
+        run: |
+          code=$(curl -sS -o /dev/null -w '%{http_code}' https://cis-for.sytes.net/)
+          test "$code" = "200"
+
+      - name: Bring app back up on failure
+        if: failure() && steps.key.outputs.available == 'true'
+        run: |
+          ssh -p 22114 -i ~/.ssh/staging_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            deployproto@cis-for.sytes.net \
+            'cd /var/www/cis-for && php artisan up' || true

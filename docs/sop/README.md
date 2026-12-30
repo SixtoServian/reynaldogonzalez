@@ -1138,7 +1138,7 @@ Estas son las lecciones que hoy ya están en este SOP. El detalle del proyecto e
 | El cliente quería dos paneles de administración. | El panel es para contenido; el root y la infraestructura son del proveedor; no se dan root por defecto. |
 | El SOW y el prototipo eran la base del negocio. | No codificar sin Fase 2 y SOW firmado; el prototipo y el backlog son anexos. |
 
-**Estado del proyecto al 2026-12-22:** prototipo v2.1 aprobado; backlog v0.2; documentación 00–07; pendiente definir alcance exacto de “1.000 usuarios”; SQLi incorporado; CI/CD en Proxmox casero; producción (VM/dedicado) diferida; hero del campus y del CIS editables; dos administradores y sin root para el campus.
+**Estado del proyecto al 2026-12-23:** prototipo v2.1 aprobado; backlog v0.3 (Opción B: v1 con Estadísticas; cursos/planilla v1.1); SOW v0.4; pago recibido; cliente no requiere factura; MER v0.2; capacidad 2 administradores + hasta 1.000 visitantes por mes; SQLi incorporado; CI en GitHub Actions, CD del prototipo activo y producción en Cloud Server; app Laravel pendiente; `main` sin branch protection por GitHub Free.
 
 ---
 
