@@ -1,7 +1,7 @@
 # Campus de Vóley Reynaldo González — Club Independencia Star
 
 **Cliente:** Campus de Vóley Reynaldo González / Club Independencia Star
-**Estado:** en desarrollo. Home y panel de administración implementados. Staging de Laravel activo en https://cis-for.sytes.net; producción pendiente.
+**Estado:** en desarrollo. Home y panel de administración implementados. Staging de Laravel activo en https://cis-for.sytes.net; producción preparada para el primer deploy.
 **Prototipo vigente:** v2.1
 **Backlog vigente:** v0.3 (24 HUs; Opción B)
 **SOW:** v0.4 — pago recibido; versión para imprimir y completar a mano.
@@ -10,7 +10,7 @@
 **Sitio:** https://reynaldogonzalez.com.ar (página provisional)
 **Producción:** `main`
 **Integración/staging:** `develop`
-**Última actualización:** 2026-12-23
+**Última actualización:** 2026-12-29
 
 ---
 
@@ -43,6 +43,7 @@ No incluye (por ahora):
 - Repositorio GitHub privado.
 - CI con GitHub Actions: PHP 8.5, Node 22, tests SQLite, migraciones PostgreSQL 18, Pint, `composer audit` y build de Vite.
 - CD de staging con GitHub Actions hacia `cis-for.sytes.net` (secret `PROTO_SSH_KEY`); los assets se compilan en CI.
+- CD de producción preparado con GitHub Actions hacia `reynaldogonzalez.com.ar` (secret `PROD_SSH_KEY`); gateado por CI en verde y también ejecutable manualmente.
 
 ## 3. Documentación
 
@@ -110,7 +111,8 @@ composer audit
 - **Base de datos:** `campusvoley`; credenciales en `/root/campusvoley-db.env` (600), fuera del repo.
 - **Seguridad:** root solo con llave; contraseña SSH deshabilitada; UFW; fail2ban; Postfix deshabilitado.
 - **Dominio:** `reynaldogonzalez.com.ar` y `www` con HTTPS y renovación automática.
-- **Usuario de deploy:** `deploy` (con llave).
+- **Usuario de deploy:** `deploy` (con llave); escribe en `/var/www/reynaldogonzalez`.
+- **App de producción:** `.env` y permisos preparados en `/var/www/reynaldogonzalez`; el primer deploy y la carga inicial de datos están pendientes.
 - **Staging:** `https://cis-for.sytes.net` (VM del Proxmox casero; app Laravel con PostgreSQL 18 y usuario de CD `deployproto`). El prototipo estático está archivado en `docs/prototipo/`.
 
 ## 6. Estado del proyecto
@@ -122,9 +124,9 @@ composer audit
 - Repositorio: inicializado.
 - CI: workflow `.github/workflows/ci.yml` activo y en verde (runs #1 y #2).
 - CD de staging: workflow `.github/workflows/deploy-staging.yml`; app Laravel desplegada en `cis-for.sytes.net`.
-- CD y deploy de producción: pendientes.
-- Servidor de producción: configurado; página provisional con HTTPS.
-- Aplicación Laravel: desplegada en staging; producción pendiente.
+- CD de producción: workflow `.github/workflows/deploy-production.yml` preparado; pendiente cargar `PROD_SSH_KEY` y ejecutar el primer deploy.
+- Servidor de producción: configurado; página provisional con HTTPS. Entorno, permisos y límites PHP preparados.
+- Aplicación Laravel: desplegada en staging; producción pendiente de publicación y carga inicial.
 
 ## 7. Seguridad
 

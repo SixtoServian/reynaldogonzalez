@@ -1,0 +1,127 @@
+name: Deploy production
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    if: |
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main')
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: mbstring, intl, gd, pdo_pgsql, pgsql, pdo_sqlite, sqlite3, xml, curl, zip, bcmath
+          coverage: none
+          tools: composer:v2
+
+      - name: Install production Composer dependencies
+        run: composer install --no-dev --no-interaction --prefer-dist --no-progress --optimize-autoloader
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Build assets
+        run: npm run build
+
+      - name: Check deploy key
+        id: key
+        env:
+          PROD_SSH_KEY: ${{ secrets.PROD_SSH_KEY }}
+        run: |
+          if [ -n "$PROD_SSH_KEY" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::error::PROD_SSH_KEY no está configurado; no se puede desplegar producción."
+            exit 1
+          fi
+
+      - name: Install deploy key
+        if: steps.key.outputs.available == 'true'
+        env:
+          PROD_SSH_KEY: ${{ secrets.PROD_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$PROD_SSH_KEY" > ~/.ssh/production_deploy
+          chmod 600 ~/.ssh/production_deploy
+          ssh-keyscan -p 5128 reynaldogonzalez.com.ar >> ~/.ssh/known_hosts
+
+      - name: Put app in maintenance mode
+        if: steps.key.outputs.available == 'true'
+        run: |
+          ssh -p 5128 -i ~/.ssh/production_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            deploy@reynaldogonzalez.com.ar \
+            'cd /var/www/reynaldogonzalez && if [ -f artisan ]; then php artisan down --retry=30; fi'
+
+      - name: Deploy app
+        if: steps.key.outputs.available == 'true'
+        run: |
+          rsync -az --delete \
+            --exclude='.git' \
+            --exclude='.env' \
+            --exclude='.env.testing' \
+            --exclude='node_modules' \
+            --exclude='tests' \
+            --exclude='docs' \
+            --exclude='.github' \
+            --exclude='.claude' \
+            --exclude='.mcp.json' \
+            --exclude='boost.json' \
+            --exclude='CLAUDE.md' \
+            --exclude='AGENTS.md' \
+            --exclude='database/*.sqlite' \
+            --exclude='database/*.sqlite-*' \
+            --exclude='public/storage' \
+            --exclude='storage' \
+            --exclude='bootstrap/cache/*' \
+            --exclude='.phpunit.cache' \
+            --exclude='.phpunit.result.cache' \
+            -e "ssh -p 5128 -i ~/.ssh/production_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            ./ deploy@reynaldogonzalez.com.ar:/var/www/reynaldogonzalez/
+
+      - name: Run migrations and warm caches
+        if: steps.key.outputs.available == 'true'
+        run: |
+          ssh -p 5128 -i ~/.ssh/production_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            deploy@reynaldogonzalez.com.ar \
+            'cd /var/www/reynaldogonzalez && mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs storage/app/private storage/app/public bootstrap/cache && php artisan migrate --force && php artisan optimize && ([ -L public/storage ] || php artisan storage:link) && if [ -f storage/framework/down ]; then php artisan up; fi'
+
+      - name: Verify
+        run: |
+          curl -fsS https://reynaldogonzalez.com.ar/up >/dev/null
+
+      - name: Bring app back up on failure
+        if: failure() && steps.key.outputs.available == 'true'
+        run: |
+          ssh -p 5128 -i ~/.ssh/production_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            deploy@reynaldogonzalez.com.ar \
+            'cd /var/www/reynaldogonzalez && if [ -f artisan ]; then php artisan up; fi' || true
